@@ -32,7 +32,7 @@ contract MintOSFactoryTest {
         require(factory.creatorOf(tokenAddress) == address(this), "creator not recorded");
         require(factory.curveVaultOf(tokenAddress) == vaultAddress, "vault not recorded");
         require(vault.factory() == address(factory), "wrong vault factory");
-        require(vault.token() == tokenAddress, "vault not initialized");
+        require(address(vault.token()) == tokenAddress, "vault not initialized");
         require(token.totalSupply() == 1_000_000_000 ether, "wrong supply");
         require(token.balanceOf(vaultAddress) == token.totalSupply(), "vault lacks full supply");
         require(token.balanceOf(address(this)) == 0, "creator received allocation");
