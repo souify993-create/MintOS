@@ -97,7 +97,7 @@ export function TokenMarket() {
               <Link className="live-token-identity live-token-detail-link" href={"/token/" + token.token_address}>
                 <span className="live-token-avatar">{token.symbol.slice(0, 1) || "?"}</span>
                 <span><strong>{token.name}</strong><small>{token.symbol}</small></span>
-              </div>
+              </Link>
               <div className="live-token-address"><small>CREATOR</small><code>{short(token.creator_address)}</code></div>
               <div className="live-token-address"><small>CURVE VAULT</small><code>{short(token.vault_address)}</code></div>
               <a className="token-explorer-link" href={`https://sepolia.basescan.org/token/${token.token_address}`} target="_blank" rel="noreferrer">BaseScan ↗</a>
