@@ -13,13 +13,13 @@ function native(v:string|null|undefined){if(v==null)return"—";const n=Number(v
 export function TokenDetail({address}:{address:string}){
  const supabase=useMemo(()=>createSupabaseBrowserClient(),[]);
  const [token,setToken]=useState<Token|null>(null),[stats,setStats]=useState<Stats|null>(null),[trades,setTrades]=useState<Trade[]>([]);
- const [loading,setLoading]=useState(Boolean(supabase)),[error,setError]=useState<string|null>(null);
+ const [loading,setLoading]=useState(Boolean(supabase)),[error,setError]=useState<string|null>(null),[dataWarning,setDataWarning]=useState<string|null>(null);
  useEffect(()=>{if(!supabase||!isAddress(address))return;let active=true;
  const load=async()=>{
   const {data:t,error:e}=await supabase.from("tokens").select("id,token_address,vault_address,creator_address,name,symbol,description,decimals,total_supply_raw,creation_tx_hash,created_at").eq("chain_key","base").eq("token_address",address.toLowerCase()).eq("is_listed",true).in("status",["active","graduating","graduated"]).maybeSingle();
-  if(!active)return;if(e){setError(e.message);setLoading(false);return;}if(!t){setToken(null);setLoading(false);return;}setToken(t as Token);
+  if(!active)return;if(e){if(!token)setError(e.message);else setDataWarning("Token details could not be refreshed. Showing the last loaded token information.");setLoading(false);return;}if(!t){setToken(null);setLoading(false);return;}setToken(t as Token);
   const [s,tr]=await Promise.all([supabase.from("token_stats").select("price_native,market_cap_native,volume_24h_native,unique_traders_24h,trades_24h").eq("token_id",t.id).maybeSingle(),supabase.from("trades").select("tx_hash,trader_address,side,token_amount_raw,occurred_at").eq("token_id",t.id).order("occurred_at",{ascending:false}).limit(20)]);
-  if(!active)return;if(s.error)setError(s.error.message);else setStats(s.data as Stats|null);if(tr.error)setError(tr.error.message);else setTrades((tr.data??[]) as Trade[]);setLoading(false);
+  if(!active)return;const warnings:string[]=[];if(s.error)warnings.push("Market statistics are temporarily unavailable.");else setStats(s.data as Stats|null);if(tr.error)warnings.push("Recent trades are temporarily unavailable.");else setTrades((tr.data??[]) as Trade[]);setDataWarning(warnings.length?warnings.join(" "):null);setLoading(false);
  };
  void load();const timer=window.setInterval(()=>void load(),20000);return()=>{active=false;window.clearInterval(timer);};
  },[supabase,address]);
