@@ -10,7 +10,13 @@ contract MintOSCurveVaultUnauthorizedCaller {
     }
 }
 
+interface VmMintOSVaultTest {
+    function deal(address account, uint256 newBalance) external;
+}
+
 contract MintOSCurveVaultTest {
+    VmMintOSVaultTest private constant vm =
+        VmMintOSVaultTest(address(uint160(uint256(keccak256("hevm cheat code")))));
     function testFactoryCanInitializeVaultOnlyOnce() public {
         MintOSCurveVault vault = new MintOSCurveVault();
         address token = address(0xBEEF);
@@ -48,6 +54,7 @@ contract MintOSCurveVaultTest {
 
     function testVaultRejectsDirectEthTransfers() public {
         MintOSCurveVault vault = new MintOSCurveVault();
+        vm.deal(address(this), 1 wei);
 
         (bool success,) = address(vault).call{value: 1 wei}("");
         require(!success, "creation-stage vault accepted ETH");
