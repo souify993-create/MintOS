@@ -37,8 +37,8 @@ contract MintOSFactory {
         string calldata name_,
         string calldata symbol_
     ) external returns (address tokenAddress, address vaultAddress) {
-        bytes calldata nameBytes = bytes(name_);
-        bytes calldata symbolBytes = bytes(symbol_);
+        bytes memory nameBytes = bytes(name_);
+        bytes memory symbolBytes = bytes(symbol_);
 
         if (nameBytes.length == 0) revert EmptyName();
         if (symbolBytes.length == 0) revert EmptySymbol();
