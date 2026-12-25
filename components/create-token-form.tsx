@@ -19,7 +19,7 @@ type CreateTokenFormProps = {
 export function CreateTokenForm({ factoryAddress }: CreateTokenFormProps) {
   const [name, setName] = useState("");
   const [symbol, setSymbol] = useState("");
-  const { address, isConnected } = useAccount();
+  const { isConnected } = useAccount();
   const chainId = useChainId();
   const { switchChain, isPending: isSwitching } = useSwitchChain();
   const {
