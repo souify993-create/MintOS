@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { WalletButton } from "@/components/wallet-button";
 import { CreateTokenForm } from "@/components/create-token-form";
+import { TokenMarket } from "@/components/token-market";
 import {
-  ArrowDownUp, ArrowRight, ArrowUpRight, BadgeCheck, BarChart3, ChevronDown,
+  ArrowDownUp, ArrowRight, ArrowUpRight, BadgeCheck, ChevronDown,
   CircleHelp, Compass, Flame, Globe2, Menu, Plus, Search, ShieldCheck,
   Sparkles, Wallet, Zap
 } from "lucide-react";
@@ -66,7 +67,7 @@ export default function Home() {
         </div>
         <div className="table-wrap">
           <div className="token-table-head"><span>TOKEN</span><span>PRICE</span><span>24H VOLUME</span><span>MARKET CAP</span><span>PROGRESS</span><span /></div>
-          <div className="empty-market"><div className="empty-icon"><BarChart3 size={22} /></div><strong>The market is warming up.</strong><p>No tokens have launched on MintOS yet.<br />Be among the first to bring an idea on-chain.</p><a href="#create">Create the first token <ArrowRight size={15} /></a></div>
+          <TokenMarket factoryAddress={process.env.NEXT_PUBLIC_MINTOS_FACTORY_ADDRESS} />
         </div>
         <div className="market-footnote"><span><CircleHelp size={14} /> Token data is indexed from on-chain events.</span><span>Testnet preview <i className="status-indicator" /></span></div>
       </section>
