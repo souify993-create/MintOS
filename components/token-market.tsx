@@ -12,7 +12,7 @@ type TokenListing = {
   name: string;
   symbol: string;
   created_at: string;
-  token_stats: { price_native: string | null; volume_24h_native: string; market_cap_native: string | null; graduation_progress: number } | null;
+  token_stats: { price_native: string | null; volume_24h_native: string; market_cap_native: string | null; graduation_progress: number }[] | null;
 };
 
 const PAGE_SIZE = 50;
@@ -134,9 +134,9 @@ export function TokenMarket() {
                 <span><strong>{token.name}</strong><small>{token.symbol}</small></span>
               </Link>
               <div className="live-token-address"><small>CREATOR</small><code>{short(token.creator_address)}</code></div>
-              <div className="live-token-address"><small>PRICE</small><strong>{eth(token.token_stats?.price_native)}</strong></div>
-              <div className="live-token-address"><small>24H VOLUME</small><strong>{eth(token.token_stats?.volume_24h_native)}</strong></div>
-              <div className="live-token-address"><small>GRADUATION</small><strong>{token.token_stats ? Math.min(100, Math.max(0, Number(token.token_stats.graduation_progress) || 0)).toFixed(1) + "%" : "—"}</strong></div>
+              <div className="live-token-address"><small>PRICE</small><strong>{eth(token.token_stats?.[0]?.price_native)}</strong></div>
+              <div className="live-token-address"><small>24H VOLUME</small><strong>{eth(token.token_stats?.[0]?.volume_24h_native)}</strong></div>
+              <div className="live-token-address"><small>GRADUATION</small><strong>{token.token_stats?.[0] ? Math.min(100, Math.max(0, Number(token.token_stats[0].graduation_progress) || 0)).toFixed(1) + "%" : "—"}</strong></div>
               <a className="token-explorer-link" href={`https://sepolia.basescan.org/token/${token.token_address}`} target="_blank" rel="noreferrer">BaseScan ↗</a>
             </article>
           ))}
