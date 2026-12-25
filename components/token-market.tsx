@@ -1,58 +1,81 @@
 "use client";
 
-import { isAddress, zeroAddress, type Address } from "viem";
-import { useReadContract } from "wagmi";
-import { MINTOS_FACTORY_ABI, MINTOS_FACTORY_CHAIN_ID } from "@/lib/abis/mintos-factory";
+import { useEffect, useMemo, useState } from "react";
+import { createSupabaseBrowserClient } from "@/lib/supabase";
 
-const tokenMetadataAbi = [
-  { type: "function", name: "name", stateMutability: "view", inputs: [], outputs: [{ type: "string" }] },
-  { type: "function", name: "symbol", stateMutability: "view", inputs: [], outputs: [{ type: "string" }] }
-] as const;
+type TokenListing = {
+  token_address: string;
+  vault_address: string | null;
+  creator_address: string;
+  name: string;
+  symbol: string;
+  created_at: string;
+};
 
-type TokenRowProps = { token: Address; factory: Address };
-
-function TokenRow({ token, factory }: TokenRowProps) {
-  const name = useReadContract({ address: token, abi: tokenMetadataAbi, functionName: "name", chainId: MINTOS_FACTORY_CHAIN_ID });
-  const symbol = useReadContract({ address: token, abi: tokenMetadataAbi, functionName: "symbol", chainId: MINTOS_FACTORY_CHAIN_ID });
-  const creator = useReadContract({ address: factory, abi: MINTOS_FACTORY_ABI, functionName: "creatorOf", args: [token], chainId: MINTOS_FACTORY_CHAIN_ID });
-  const vault = useReadContract({ address: factory, abi: MINTOS_FACTORY_ABI, functionName: "curveVaultOf", args: [token], chainId: MINTOS_FACTORY_CHAIN_ID });
-
-  const short = (value?: string) => value ? value.slice(0, 6) + "…" + value.slice(-4) : "—";
-  return (
-    <article className="live-token-row">
-      <div className="live-token-identity">
-        <span className="live-token-avatar">{symbol.data?.slice(0, 1) || "?"}</span>
-        <span><strong>{name.data || (name.isLoading ? "Loading token…" : "Unknown token")}</strong><small>{symbol.data || "—"}</small></span>
-      </div>
-      <div className="live-token-address"><small>CREATOR</small><code>{short(creator.data)}</code></div>
-      <div className="live-token-address"><small>CURVE VAULT</small><code>{short(vault.data)}</code></div>
-      <a className="token-explorer-link" href={`https://sepolia.basescan.org/token/${token}`} target="_blank" rel="noreferrer">BaseScan ↗</a>
-    </article>
-  );
+function short(value?: string | null) {
+  return value ? value.slice(0, 6) + "…" + value.slice(-4) : "—";
 }
 
-export function TokenMarket({ factoryAddress }: { factoryAddress?: string }) {
-  const validFactory = factoryAddress && isAddress(factoryAddress) ? factoryAddress as Address : undefined;
-  const launches = useReadContract({
-    address: validFactory ?? zeroAddress,
-    abi: MINTOS_FACTORY_ABI,
-    functionName: "getTokens",
-    args: [0n, 50n],
-    chainId: MINTOS_FACTORY_CHAIN_ID,
-    query: { enabled: Boolean(validFactory), refetchInterval: 15_000 }
-  });
+export function TokenMarket() {
+  const supabase = useMemo(() => createSupabaseBrowserClient(), []);
+  const [tokens, setTokens] = useState<TokenListing[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  if (!validFactory) {
-    return <div className="empty-market"><strong>Marketplace preview</strong><p>The on-chain token registry will appear here after the Base Sepolia factory is deployed and verified.</p><a href="#create">Prepare your first launch →</a></div>;
+  useEffect(() => {
+    if (!supabase) {
+      setLoading(false);
+      return;
+    }
+
+    let active = true;
+    const load = async () => {
+      const { data, error: queryError } = await supabase
+        .from("tokens")
+        .select("token_address,vault_address,creator_address,name,symbol,created_at")
+        .eq("chain_key", "base")
+        .eq("is_listed", true)
+        .in("status", ["active", "graduating", "graduated"])
+        .order("created_at", { ascending: false })
+        .limit(50);
+
+      if (!active) return;
+      if (queryError) {
+        setError(queryError.message);
+      } else {
+        setError(null);
+        setTokens((data ?? []) as TokenListing[]);
+      }
+      setLoading(false);
+    };
+
+    void load();
+    const interval = window.setInterval(() => void load(), 15_000);
+    return () => {
+      active = false;
+      window.clearInterval(interval);
+    };
+  }, [supabase]);
+
+  if (!supabase) {
+    return <div className="empty-market"><strong>Marketplace preview</strong><p>Connect the MintOS Supabase project to load indexed Base Sepolia launches.</p><a href="#create">Prepare your first launch →</a></div>;
   }
-  if (launches.isLoading) return <div className="empty-market"><strong>Loading Base Sepolia launches…</strong><p>Reading the factory’s on-chain token registry.</p></div>;
-  if (launches.isError) return <div className="empty-market"><strong>Could not load token launches.</strong><p>{launches.error.message.slice(0, 180)}</p></div>;
-
-  const tokens = launches.data ?? [];
-  if (tokens.length === 0) return <div className="empty-market"><strong>The market is warming up.</strong><p>No tokens have launched on MintOS yet.<br />Be among the first to bring an idea on-chain.</p><a href="#create">Create the first token →</a></div>;
+  if (loading) return <div className="empty-market"><strong>Loading indexed launches…</strong><p>Reading verified token listings from the MintOS database.</p></div>;
+  if (error) return <div className="empty-market"><strong>Could not load token listings.</strong><p>{error.slice(0, 180)}</p></div>;
+  if (tokens.length === 0) return <div className="empty-market"><strong>The market is warming up.</strong><p>No indexed Base launches yet.<br />New factory launches appear here after the indexer confirms them.</p><a href="#create">Prepare your first launch →</a></div>;
 
   return <div className="live-token-list">
-    {tokens.map((token) => <TokenRow key={token} token={token} factory={validFactory} />)}
-    <p className="market-data-note">Showing the first {tokens.length} launches from the on-chain factory registry. Token ownership remains on-chain.</p>
+    {tokens.map((token) => (
+      <article className="live-token-row" key={token.token_address}>
+        <div className="live-token-identity">
+          <span className="live-token-avatar">{token.symbol.slice(0, 1) || "?"}</span>
+          <span><strong>{token.name}</strong><small>{token.symbol}</small></span>
+        </div>
+        <div className="live-token-address"><small>CREATOR</small><code>{short(token.creator_address)}</code></div>
+        <div className="live-token-address"><small>CURVE VAULT</small><code>{short(token.vault_address)}</code></div>
+        <a className="token-explorer-link" href={`https://sepolia.basescan.org/token/${token.token_address}`} target="_blank" rel="noreferrer">BaseScan ↗</a>
+      </article>
+    ))}
+    <p className="market-data-note">Showing the latest {tokens.length} indexed Base Sepolia launches. On-chain data remains authoritative.</p>
   </div>;
 }
