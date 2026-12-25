@@ -96,6 +96,7 @@
 .token-trade-row code{color:#929dad;font-size:9px}
 .trade-buy{color:var(--green);font-weight:800}.trade-sell{color:#ff9b9b;font-weight:800}
 .token-detail-disclaimer{font-size:10px;line-height:1.6;color:#8591a2;margin:16px 0}
+.token-data-warning{font-size:10px;line-height:1.6;color:#f2c879;background:#f2c87910;border:1px solid #f2c87930;border-radius:9px;padding:10px 12px;margin:14px 0}
 .live-token-detail-link{text-decoration:none;color:inherit}
 .live-token-detail-link:hover strong{color:var(--green)}
 @media(max-width:760px){.token-detail-hero{align-items:flex-start;flex-direction:column;padding:35px 0 22px}.token-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.token-detail-grid{grid-template-columns:1fr}.token-detail-shell{padding-left:18px;padding-right:18px}.token-detail-panel{padding:15px}}
