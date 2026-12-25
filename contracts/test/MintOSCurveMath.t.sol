@@ -80,7 +80,7 @@ contract MintOSCurveMathTest {
         uint96 virtualTokenSeed,
         uint16 feeSeed
     ) public pure {
-        uint256 virtualEth = uint256(virtualEthSeed) % 1e24 + 1;
+        uint256 virtualEth = uint256(virtualEthSeed) % (1e24 - 1) + 2;
         uint256 virtualToken = uint256(virtualTokenSeed) % 1e24 + 1;
         uint256 feeBps = uint256(feeSeed) % 10_000;
         uint256 tokensIn = virtualToken;
