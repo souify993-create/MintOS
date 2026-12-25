@@ -28,12 +28,15 @@ Implemented:
 - Parameterized constant-product bonding-curve research simulator.
 - Interactive economics lab at `/simulator`, comparing virtual ETH reserves and graduation targets.
 - Fixed-supply ERC-20 token contract based on OpenZeppelin; 1 billion tokens are minted to the supplied curve-holder address, with no creator allocation or privileged mint function.
-- Foundry tests for fixed supply, decimals, initial allocation, transfers and zero-address rejection.
+- Permissionless creation-stage factory: deploys a dedicated vault and token, assigns the entire supply to that vault, and records creator/token/vault registry data.
+- Paginated on-chain token registry and validation for token name and symbol.
+- Creation-stage vault is intentionally non-trading and has no ETH deposit or withdrawal path.
+- Foundry tests for fixed supply, decimals, initial allocation, transfers, factory registration, independent launches, pagination and metadata validation.
 - CI workflow for Solidity tests, dependency audit, type checking, simulator tests, lint and production build.
 
 Not yet implemented:
-- Permissionless token factory and production bonding-curve contracts (token contract foundation exists; factory and trading are not implemented).
-- On-chain creation and trading.
+- Bonding-curve buy/sell contracts and on-chain trading.
+- DEX graduation and LP lock integration.
 - Chain event indexer and live marketplace data.
 - DEX graduation and LP lock integration.
 - Admin moderation interface.
