@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { WalletButton } from "@/components/wallet-button";
 import {
   ArrowDownUp, ArrowRight, ArrowUpRight, BadgeCheck, BarChart3, ChevronDown,
@@ -16,11 +17,11 @@ export default function Home() {
   return (
     <main className="site-shell">
       <header className="topbar">
-        <a className="brand" href="/" aria-label="MintOS home"><span className="brand-mark"><span /></span><span>mint<span className="brand-os">os</span></span></a>
+        <Link className="brand" href="/" aria-label="MintOS home"><span className="brand-mark"><span /></span><span>mint<span className="brand-os">os</span></span></Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           <a className="nav-link active" href="#discover"><Compass size={16} /> Discover</a>
           <a className="nav-link" href="#how-it-works">How it works</a>
-          <a className="nav-link" href="/simulator">Economics lab</a>
+          <Link className="nav-link" href="/simulator">Economics lab</Link>
           <a className="nav-link" href="#networks">Networks <ChevronDown size={14} /></a>
         </nav>
         <div className="top-actions">
@@ -85,7 +86,7 @@ export default function Home() {
       </section>
 
       <footer className="footer">
-        <a className="brand footer-brand" href="/"><span className="brand-mark"><span /></span><span>mint<span className="brand-os">os</span></span></a>
+        <Link className="brand footer-brand" href="/"><span className="brand-mark"><span /></span><span>mint<span className="brand-os">os</span></span></Link>
         <span>Built for ideas that move on-chain.</span>
         <div><a href="#how-it-works">How it works</a><a href="#networks">Networks</a><a href="https://base.org" target="_blank" rel="noreferrer">Base <ArrowUpRight size={12} /></a></div>
         <small>© {new Date().getFullYear()} MintOS. Testnet preview.</small>
