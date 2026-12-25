@@ -56,9 +56,9 @@ contract MintOSCurveMathTest {
         uint96 virtualTokenSeed,
         uint16 feeSeed
     ) public pure {
-        uint256 gross = uint256(grossSeed) % 1e24 + 1e12;
-        uint256 virtualEth = uint256(virtualEthSeed) % 1e18 + 1;
-        uint256 virtualToken = uint256(virtualTokenSeed) % 1e18 + 1;
+        uint256 gross = uint256(grossSeed) % 1e18 + 1;
+        uint256 virtualEth = uint256(virtualEthSeed) % 1e18 + 1e18;
+        uint256 virtualToken = uint256(virtualTokenSeed) % 1e18 + 1e18;
         uint256 feeBps = uint256(feeSeed) % 10_000;
 
         (, uint256 net, uint256 tokensOut) = MintOSCurveMath.quoteBuy(
