@@ -93,7 +93,7 @@ contract MintOSCurveVaultTradingTest {
         require(vault.accruedFees() == 0, "failed buy accrued fees");
     }
 
-    function testFailedFeeWithdrawalKeepsFeesAccrued() public {
+    function testRejectingFeeRecipientKeepsFeesAccrued() public {
         RejectingMintOSFeeRecipient rejecting = new RejectingMintOSFeeRecipient();
         MintOSVaultFactoryHarness harness = new MintOSVaultFactoryHarness();
         (MintOSCurveVault vault,) = harness.create(1 ether, 10 ether, 100, address(rejecting));
