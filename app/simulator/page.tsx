@@ -98,7 +98,6 @@ function compact(value: string, digits = 4) {
 export default function SimulatorPage() {
   const [virtualEth, setVirtualEth] = useState("0.1");
   const [target, setTarget] = useState("10");
-  const [error, setError] = useState("");
 
   const result = useMemo(() => {
     try {
@@ -122,7 +121,6 @@ export default function SimulatorPage() {
 
   function updateVirtual(value: string) {
     setVirtualEth(value);
-    setError("");
   }
 
   function updateTarget(value: string) {
