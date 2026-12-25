@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { WalletButton } from "@/components/wallet-button";
+import { CreateTokenForm } from "@/components/create-token-form";
 import {
   ArrowDownUp, ArrowRight, ArrowUpRight, BadgeCheck, BarChart3, ChevronDown,
   CircleHelp, Compass, Flame, Globe2, Menu, Plus, Search, ShieldCheck,
@@ -73,7 +74,7 @@ export default function Home() {
       <section className="create-banner" id="create">
         <div className="banner-orb" /><div className="banner-icon"><Zap size={20} /></div>
         <div className="banner-copy"><span className="eyebrow">YOUR IDEA, YOUR TOKEN</span><h2>Ready to make it real?</h2><p>Token creation has no MintOS platform fee. You only pay the network gas required to deploy.</p></div>
-        <button className="primary-button banner-button" type="button" disabled title="Token factory is being built">Create a token <ArrowUpRight size={17} /></button>
+        <div className="banner-form-wrap"><CreateTokenForm factoryAddress={process.env.NEXT_PUBLIC_MINTOS_FACTORY_ADDRESS} /></div>
       </section>
 
       <section className="steps-section" id="how-it-works">
