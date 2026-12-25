@@ -23,6 +23,8 @@ A fair-launch token launchpad and discovery marketplace, starting with Base.
 Implemented:
 - Responsive MintOS marketplace landing page with a Base Sepolia token-creation form.
 - Read-only live marketplace registry: fetches the first 50 launches from the configured Base Sepolia factory and reads each token's name, symbol, creator and curve-vault address; refreshes periodically and links to BaseScan.
+- Base Sepolia launch indexer foundation: scans confirmed `TokenCreated` logs in bounded block chunks, writes token projections idempotently, and checkpoints the last processed block in Supabase.
+- Supabase token schema extended with curve-vault address and creation log index for launch provenance.
 - Base Sepolia wallet connection (injected wallets and Coinbase Wallet).
 - Typed factory ABI and wallet transaction flow, gated until a verified factory address is configured; shows transaction status and BaseScan link.
 - Multi-chain configuration registry (Base active; BNB and Solana planned).
@@ -103,3 +105,17 @@ The graduation target and curve constants remain intentionally undecided until s
 4. Independent smart-contract security review.
 5. Base Sepolia end-to-end testing.
 6. Mainnet deployment only after explicit approval.
+
+
+## Base Sepolia launch indexer
+
+The launch indexer is intentionally read-only against the chain and writes only the public token projection in Supabase. It indexes factory `TokenCreated` events after the configured deployment block, waits for confirmations, scans bounded block ranges, and checkpoints progress. Duplicate events are ignored by the database unique key, so reruns do not overwrite moderator visibility decisions.
+
+Required GitHub Actions configuration (add only after the factory has been deployed and verified):
+
+- Secrets: `BASE_SEPOLIA_RPC_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`.
+- Repository variables: `MINTOS_FACTORY_ADDRESS`, `MINTOS_INDEXER_START_BLOCK` (the factory deployment block).
+
+Optional runtime tuning: `MINTOS_INDEXER_CONFIRMATIONS` (default 5), `MINTOS_INDEXER_CHUNK_SIZE` (default 1,000 blocks), and `MINTOS_INDEXER_MAX_BLOCKS_PER_RUN` (default 10,000 blocks).
+
+Run locally with `npm run indexer:base` after exporting those variables. The GitHub Actions workflow can be started manually; its scheduled five-minute runs become active when the workflow is present on the repository's default branch. If configuration is missing, it exits safely without contacting the chain or database. Never put the service-role key in a `NEXT_PUBLIC_*` variable or commit it to the repository.
