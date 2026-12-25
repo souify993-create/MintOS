@@ -76,6 +76,40 @@ contract MintOSCurveVault is ReentrancyGuard {
         emit Initialized(token_, virtualEthReserve_, graduationTarget_, feeBps_, feeRecipient_);
     }
 
+    /// @notice Read-only buy quote using the vault's current reserves and inventory.
+    function quoteBuy(uint256 grossEthIn)
+        external
+        view
+        returns (uint256 fee, uint256 netEthIn, uint256 tokensOut)
+    {
+        if (!initialized || graduated) revert TradingNotOpen();
+        (fee, netEthIn, tokensOut) = MintOSCurveMath.quoteBuy(
+            grossEthIn,
+            feeBps,
+            virtualEthReserve,
+            virtualTokenReserve,
+            token.balanceOf(address(this))
+        );
+        if (netEthIn > graduationTarget - realEthReserve) revert GraduationTargetExceeded();
+    }
+
+    /// @notice Read-only sell quote using the vault's current reserves and sold-token accounting.
+    function quoteSell(uint256 tokensIn)
+        external
+        view
+        returns (uint256 grossEthOut, uint256 fee, uint256 netEthOut)
+    {
+        if (!initialized || graduated) revert TradingNotOpen();
+        return MintOSCurveMath.quoteSell(
+            tokensIn,
+            feeBps,
+            virtualEthReserve,
+            virtualTokenReserve,
+            tokensSold,
+            realEthReserve
+        );
+    }
+
     function buy() external payable nonReentrant returns (uint256 tokensOut) {
         if (!initialized || graduated) revert TradingNotOpen();
 

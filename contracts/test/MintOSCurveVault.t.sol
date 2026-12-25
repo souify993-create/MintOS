@@ -34,6 +34,24 @@ contract MintOSCurveVaultTradingTest {
         vm.deal(address(this), 100 ether);
     }
 
+    function testQuoteViewsMatchExecutedBuyAndSell() public {
+        (MintOSCurveVault vault, MintOSToken token) = _newVault(10 ether);
+        (uint256 buyFee, uint256 netEthIn, uint256 quotedTokensOut) = vault.quoteBuy(1 ether);
+        require(buyFee == 0.01 ether, "wrong quoted buy fee");
+        require(netEthIn == 0.99 ether, "wrong quoted net input");
+
+        uint256 bought = vault.buy{value: 1 ether}();
+        require(bought == quotedTokensOut, "buy quote mismatch");
+
+        (uint256 grossEthOut, uint256 sellFee, uint256 quotedNetOut) = vault.quoteSell(bought);
+        require(grossEthOut > sellFee, "invalid sell quote");
+        require(quotedNetOut == grossEthOut - sellFee, "wrong quoted net output");
+
+        token.approve(address(vault), bought);
+        uint256 actualNetOut = vault.sell(bought);
+        require(actualNetOut == quotedNetOut, "sell quote mismatch");
+    }
+
     function testBuyAccountsForFeeAndMovesOnlyNetEthIntoCurveReserve() public {
         (MintOSCurveVault vault, MintOSToken token) = _newVault(10 ether);
         uint256 output = vault.buy{value: 1 ether}();
