@@ -34,15 +34,18 @@ Implemented:
 - Fixed-supply ERC-20 token contract based on OpenZeppelin; 1 billion tokens are minted to the supplied curve-holder address, with no creator allocation or privileged mint function.
 - Permissionless creation-stage factory: deploys a dedicated vault and token, assigns the entire supply to that vault, and records creator/token/vault registry data.
 - Paginated on-chain token registry and validation for token name and symbol.
-- Configurable constant-product buy/sell vaults with 1% fees, separate fee accounting, exact 10 ETH test graduation threshold, reserve caps and post-graduation trade stop.\n- Factory fixes the initial virtual ETH reserve and fee recipient at deployment; the test configuration uses 1 ETH only in unit tests and is not approved as a deployment setting.
+- Configurable constant-product buy/sell vaults with 1% fees, separate fee accounting, exact 10 ETH test graduation threshold, reserve caps and post-graduation trade stop.
+- Buy/sell quote views and transaction-level slippage protection.
+- Base Sepolia trade-event indexer for buys and sells, with bounded RPC concurrency and duplicate-safe database writes.
+- Database triggers for price, volume, trader counts, trade counts and current graduation progress.\n- Factory fixes the initial virtual ETH reserve and fee recipient at deployment; the test configuration uses 1 ETH only in unit tests and is not approved as a deployment setting.
 - Foundry tests for fixed supply, decimals, initial allocation, transfers, factory registration, independent launches, pagination and metadata validation.
 - CI workflow for Solidity tests, dependency audit, type checking, simulator tests, lint and production build.
 
 Not yet implemented:
-- DEX graduation and LP lock integration.
-- DEX graduation and LP lock integration.
-- Historical trade/event indexer, price/volume statistics and searchable/paginated marketplace data.
+- DEX graduation, liquidity-pool creation and verifiable LP locking.
 - Admin moderation interface.
+- Full marketplace presentation of indexed price, volume and graduation statistics (the database calculations exist; the UI still needs completion).
+- Complete Base Sepolia end-to-end testing with deployed contracts and real testnet transactions.
 
 ## Local development
 

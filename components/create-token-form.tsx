@@ -113,7 +113,7 @@ export function CreateTokenForm({ factoryAddress }: CreateTokenFormProps) {
       {!isConnected && configuredAddress && <p className="create-token-hint">Connect your wallet to create a token.</p>}
       {hash && <div className="create-token-result"><span>{isConfirmed ? <CheckCircle2 size={16} /> : <LoaderCircle size={16} className="spin-icon" />}{isConfirmed ? "Transaction confirmed" : "Transaction submitted"}</span><a href={`https://sepolia.basescan.org/tx/${hash}`} target="_blank" rel="noreferrer">View transaction <ArrowUpRight size={13} /></a></div>}
       {(error || receiptError) && <p className="create-token-error">{friendlyTransactionError((error || receiptError)?.message)}</p>}
-      <p className="create-token-footnote">MintOS charges no creation fee. You pay Base Sepolia testnet gas only. This creation-only contract does not enable trading yet.</p>
+      <p className="create-token-footnote">MintOS charges no creation fee. You pay Base Sepolia testnet gas only. After a verified Base Sepolia deployment, each launch receives its own bonding-curve vault for testnet trading.</p>
     </div>
   );
 }
