@@ -21,8 +21,9 @@ A fair-launch token launchpad and discovery marketplace, starting with Base.
 **Development/testnet foundation only. No production contracts are deployed.**
 
 Implemented:
-- Responsive MintOS marketplace landing page.
+- Responsive MintOS marketplace landing page with a Base Sepolia token-creation form.
 - Base Sepolia wallet connection (injected wallets and Coinbase Wallet).
+- Typed factory ABI and wallet transaction flow, gated until a verified factory address is configured; shows transaction status and BaseScan link.
 - Multi-chain configuration registry (Base active; BNB and Solana planned).
 - Supabase schema for profiles, tokens, trades, token statistics, indexer cursors and moderator wallets.
 - Parameterized constant-product bonding-curve research simulator.
@@ -51,7 +52,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Set the Supabase project URL and publishable key in `.env.local`. Never expose a Supabase service-role key, wallet private key or seed phrase in browser code.
+Set the Supabase project URL and publishable key in `.env.local`. Set `NEXT_PUBLIC_MINTOS_FACTORY_ADDRESS` only after the factory has been deployed and verified on Base Sepolia. Until then, the creation form remains safely disabled. Never expose a Supabase service-role key, wallet private key or seed phrase in browser code.
 
 Useful checks:
 
