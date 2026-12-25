@@ -74,7 +74,7 @@ contract MintOSCurveVaultTradingTest {
 
     function testBuyAccountsForFeeAndMovesOnlyNetEthIntoCurveReserve() public {
         (MintOSCurveVault vault, MintOSToken token) = _newVault(10 ether);
-        uint256 output = vault.buy{value: 1 ether}();
+        uint256 output = vault.buy{value: 1 ether}(0);
 
         require(output > 0, "no tokens bought");
         require(vault.realEthReserve() == 0.99 ether, "wrong real reserve");
@@ -86,11 +86,11 @@ contract MintOSCurveVaultTradingTest {
 
     function testSellReturnsNetEthAndRestoresTokenInventory() public {
         (MintOSCurveVault vault, MintOSToken token) = _newVault(10 ether);
-        uint256 bought = vault.buy{value: 1 ether}();
+        uint256 bought = vault.buy{value: 1 ether}(0);
         uint256 reserveBefore = vault.realEthReserve();
         token.approve(address(vault), bought);
         uint256 balanceBefore = address(this).balance;
-        uint256 netOut = vault.sell(bought);
+        uint256 netOut = vault.sell(bought, 0);
 
         require(netOut > 0, "no ETH returned");
         require(vault.realEthReserve() < reserveBefore, "reserve did not decrease");
@@ -101,7 +101,7 @@ contract MintOSCurveVaultTradingTest {
 
     function testGraduationStopsFurtherTradingAtExactTarget() public {
         (MintOSCurveVault vault,) = _newVault(0.99 ether);
-        vault.buy{value: 1 ether}();
+        vault.buy{value: 1 ether}(0);
         require(vault.graduated(), "target did not graduate");
         require(vault.realEthReserve() == 0.99 ether, "wrong graduation reserve");
 
@@ -125,7 +125,7 @@ contract MintOSCurveVaultTradingTest {
 
     function testBuyCannotOvershootGraduationTarget() public {
         (MintOSCurveVault vault,) = _newVault(0.5 ether);
-        (bool success,) = address(vault).call{value: 1 ether}(abi.encodeCall(vault.buy, ()));
+        (bool success,) = address(vault).call{value: 1 ether}(abi.encodeCall(vault.buy, (0)));
         require(!success, "overshoot accepted");
         require(vault.realEthReserve() == 0, "failed buy changed reserve");
         require(vault.accruedFees() == 0, "failed buy accrued fees");
@@ -136,7 +136,7 @@ contract MintOSCurveVaultTradingTest {
         MintOSVaultFactoryHarness harness = new MintOSVaultFactoryHarness();
         (MintOSCurveVault vault,) = harness.create(1 ether, 10 ether, 100, address(rejecting));
         vm.deal(address(this), 2 ether);
-        vault.buy{value: 1 ether}();
+        vault.buy{value: 1 ether}(0);
         uint256 feesBefore = vault.accruedFees();
 
         (bool success,) = address(rejecting).call(abi.encodeCall(rejecting.withdraw, (vault)));
@@ -146,7 +146,7 @@ contract MintOSCurveVaultTradingTest {
 
     function testOnlyFeeRecipientCanWithdrawAccruedFees() public {
         (MintOSCurveVault vault,) = _newVault(10 ether);
-        vault.buy{value: 1 ether}();
+        vault.buy{value: 1 ether}(0);
         uint256 fees = vault.accruedFees();
         MintOSVaultAttacker attacker = new MintOSVaultAttacker();
         (bool success,) = address(attacker).call(abi.encodeCall(attacker.withdraw, (vault)));
