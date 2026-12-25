@@ -16,6 +16,10 @@ contract MintOSVaultFactoryHarness {
         token = new MintOSToken("Vault Test", "VTEST", address(vault));
         vault.initialize(address(token), virtualEthReserve, target, feeBps, feeRecipient);
     }
+
+    function initializeAgain(MintOSCurveVault vault, address token, address feeRecipient) external {
+        vault.initialize(token, 1 ether, 10 ether, 100, feeRecipient);
+    }
 }
 
 contract MintOSCurveVaultTradingTest {
@@ -65,6 +69,20 @@ contract MintOSCurveVaultTradingTest {
 
         (bool success,) = address(vault).call{value: 0.01 ether}(abi.encodeCall(vault.buy, ()));
         require(!success, "buy allowed after graduation");
+
+        (success,) = address(vault).call(abi.encodeCall(vault.sell, (1)));
+        require(!success, "sell allowed after graduation");
+    }
+
+    function testInitializeCanOnlySucceedOnce() public {
+        MintOSVaultFactoryHarness harness = new MintOSVaultFactoryHarness();
+        (MintOSCurveVault vault, MintOSToken token) = harness.create(
+            1 ether, 10 ether, 100, address(this)
+        );
+        (bool success,) = address(harness).call(
+            abi.encodeCall(harness.initializeAgain, (vault, address(token), address(this)))
+        );
+        require(!success, "second initialization succeeded");
     }
 
     function testBuyCannotOvershootGraduationTarget() public {
@@ -73,6 +91,19 @@ contract MintOSCurveVaultTradingTest {
         require(!success, "overshoot accepted");
         require(vault.realEthReserve() == 0, "failed buy changed reserve");
         require(vault.accruedFees() == 0, "failed buy accrued fees");
+    }
+
+    function testFailedFeeWithdrawalKeepsFeesAccrued() public {
+        RejectingMintOSFeeRecipient rejecting = new RejectingMintOSFeeRecipient();
+        MintOSVaultFactoryHarness harness = new MintOSVaultFactoryHarness();
+        (MintOSCurveVault vault,) = harness.create(1 ether, 10 ether, 100, address(rejecting));
+        vm.deal(address(this), 2 ether);
+        vault.buy{value: 1 ether}();
+        uint256 feesBefore = vault.accruedFees();
+
+        (bool success,) = address(rejecting).call(abi.encodeCall(rejecting.withdraw, (vault)));
+        require(!success, "withdrawal to rejecting recipient succeeded");
+        require(vault.accruedFees() == feesBefore, "failed withdrawal cleared fees");
     }
 
     function testOnlyFeeRecipientCanWithdrawAccruedFees() public {
@@ -93,5 +124,15 @@ contract MintOSCurveVaultTradingTest {
 contract MintOSVaultAttacker {
     function withdraw(MintOSCurveVault vault) external {
         vault.withdrawFees();
+    }
+}
+
+contract RejectingMintOSFeeRecipient {
+    function withdraw(MintOSCurveVault vault) external {
+        vault.withdrawFees();
+    }
+
+    receive() external payable {
+        revert("reject ETH");
     }
 }
