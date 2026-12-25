@@ -37,7 +37,8 @@ Implemented:
 - Configurable constant-product buy/sell vaults with 1% fees, separate fee accounting, exact 10 ETH test graduation threshold, reserve caps and post-graduation trade stop.
 - Buy/sell quote views and transaction-level slippage protection.
 - Base Sepolia trade-event indexer for buys and sells, with bounded RPC concurrency and duplicate-safe database writes.
-- Database triggers for price, volume, trader counts, trade counts and current graduation progress.\n- Factory fixes the initial virtual ETH reserve and fee recipient at deployment; the Base Sepolia deployment script uses the user-approved 5 ETH virtual reserve.
+- Database triggers for price, volume, trader counts, trade counts and current graduation progress.
+- Factory fixes the initial virtual ETH reserve and fee recipient at deployment; the Base Sepolia deployment script uses the user-approved 5 ETH virtual reserve.
 - Foundry tests for fixed supply, decimals, initial allocation, transfers, factory registration, independent launches, pagination and metadata validation.
 - CI workflow for Solidity tests, dependency audit, type checking, simulator tests, lint and production build.
 
@@ -70,15 +71,15 @@ npm run build
 
 ## Base Sepolia factory deployment (manual, testnet only)
 
-The repository includes a deployment script that refuses to run unless the connected chain ID is Base Sepolia (84532). It deploys the configured factory and trading vault system. This is testnet-only; DEX graduation and LP locking are not yet implemented.
+The repository includes a deployment script that refuses to run unless the connected chain ID is Base Sepolia (84532). It also requires the deployer address and fee recipient to match exactly. It deploys the configured factory and trading vault system. This is testnet-only; DEX graduation and LP locking are not yet implemented.
 
-1. Install Foundry and create an encrypted local keystore account with `cast wallet import mintos-testnet-deployer`.
+1. Install Foundry and create an encrypted local keystore account with `cast wallet import mintos-testnet-deployer`. Import the wallet locally; never paste its private key or recovery phrase into chat or repository files.
 2. Fund that account with Base Sepolia ETH from a testnet faucet.
-3. Set `BASE_SEPOLIA_RPC_URL` and `MINTOS_FEE_RECIPIENT` in your local shell. The testnet deployment script fixes the approved initial virtual ETH reserve at 5 ETH (5e18 wei); the factory also fixes the 10 ETH net graduation target and 1% trading fee. These are testnet settings only.
+3. Export the public wallet address as both `MINTOS_DEPLOYER_ADDRESS` and `MINTOS_FEE_RECIPIENT`. They must both be the approved MetaMask address. Set `BASE_SEPOLIA_RPC_URL` in your local shell. The deployment script fixes the approved initial virtual ETH reserve at 5 ETH (5e18 wei); the factory also fixes the 10 ETH net graduation target and 1% trading fee. These are testnet settings only.
 4. From the repository root, run:
 
 ```bash
-forge script contracts/script/DeployMintOS.s.sol:DeployMintOS --rpc-url "$BASE_SEPOLIA_RPC_URL" --account mintos-testnet-deployer --broadcast
+forge script contracts/script/DeployMintOS.s.sol:DeployMintOS --rpc-url "$BASE_SEPOLIA_RPC_URL" --account mintos-testnet-deployer --sender "$MINTOS_DEPLOYER_ADDRESS" --broadcast
 ```
 
 5. Record the deployed factory address from the transaction receipt, verify the factory on BaseScan, and independently confirm its bytecode and ownership-free configuration.
@@ -109,13 +110,11 @@ The initial Base Sepolia test configuration is a 5 ETH virtual ETH reserve and a
 5. Base Sepolia end-to-end testing.
 6. Mainnet deployment only after explicit approval.
 
-
 ## Base Sepolia launch indexer
 
 The launch indexer is intentionally read-only against the chain and writes only the public token projection in Supabase. It indexes factory `TokenCreated` events after the configured deployment block, waits for confirmations, scans bounded block ranges, and checkpoints progress. Duplicate events are ignored by the database unique key, so reruns do not overwrite moderator visibility decisions.
 
 Required GitHub Actions configuration (add only after the factory has been deployed and verified):
-
 - Secrets: `BASE_SEPOLIA_RPC_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`.
 - Repository variables: `MINTOS_FACTORY_ADDRESS`, `MINTOS_INDEXER_START_BLOCK` (the factory deployment block).
 
