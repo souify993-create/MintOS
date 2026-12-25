@@ -6,23 +6,23 @@ import {MintOSCurveVault} from "./MintOSCurveVault.sol";
 
 /// @title MintOSFactory
 /// @notice Permissionless creation registry for fixed-supply MintOS tokens.
-/// @dev Creation only: vaults cannot trade, receive ETH, or graduate yet.
+/// @dev Trading configuration is immutable for the lifetime of this factory.
 contract MintOSFactory {
     uint256 public constant MAX_NAME_BYTES = 32;
     uint256 public constant MAX_SYMBOL_BYTES = 12;
 
-    uint256 public totalLaunches;
+    uint256 public constant FEE_BPS = 100;\n    uint256 public constant GRADUATION_TARGET = 10 ether;\n    uint256 public immutable virtualEthReserve;\n    address public immutable feeRecipient;\n\n    uint256 public totalLaunches;
     mapping(address token => bool) public isMintOSToken;
     mapping(address token => address) public curveVaultOf;
     mapping(address token => address) public creatorOf;
     address[] private _tokens;
 
-    error EmptyName();
+    error InvalidConfiguration();\n    error EmptyName();
     error EmptySymbol();
     error NameTooLong();
     error SymbolTooLong();
 
-    event TokenCreated(
+    constructor(uint256 virtualEthReserve_, address feeRecipient_) {\n        if (virtualEthReserve_ == 0 || feeRecipient_ == address(0)) revert InvalidConfiguration();\n        virtualEthReserve = virtualEthReserve_;\n        feeRecipient = feeRecipient_;\n    }\n\n    event TokenCreated(
         address indexed token,
         address indexed curveVault,
         address indexed creator,
@@ -47,7 +47,7 @@ contract MintOSFactory {
 
         MintOSCurveVault vault = new MintOSCurveVault();
         MintOSToken token = new MintOSToken(name_, symbol_, address(vault));
-        vault.initialize(address(token));
+        vault.initialize(address(token), virtualEthReserve, GRADUATION_TARGET, FEE_BPS, feeRecipient);
 
         tokenAddress = address(token);
         vaultAddress = address(vault);

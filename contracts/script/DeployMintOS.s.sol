@@ -5,7 +5,7 @@ import {MintOSFactory} from "../src/MintOSFactory.sol";
 
 interface Vm {
     function startBroadcast() external;
-    function stopBroadcast() external;
+    function stopBroadcast() external;\n    function envUint(string calldata name) external returns (uint256);\n    function envAddress(string calldata name) external returns (address);
 }
 
 /// @notice Deploys the creation-only MintOS factory to Base Sepolia.
@@ -22,7 +22,7 @@ contract DeployMintOS {
         if (block.chainid != 84532) revert UnsupportedChain(block.chainid);
 
         vm.startBroadcast();
-        factory = new MintOSFactory();
+        factory = new MintOSFactory(vm.envUint("MINTOS_VIRTUAL_ETH_RESERVE"), vm.envAddress("MINTOS_FEE_RECIPIENT"));
         vm.stopBroadcast();
 
         emit FactoryDeployed(address(factory), block.chainid);

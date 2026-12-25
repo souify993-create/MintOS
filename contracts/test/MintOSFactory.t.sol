@@ -21,7 +21,7 @@ contract MintOSFactoryTest {
     VmMintOSFactoryTest private constant vm =
         VmMintOSFactoryTest(address(uint160(uint256(keccak256("hevm cheat code")))));
     function testPermissionlessCreationAssignsAllSupplyToVault() public {
-        MintOSFactory factory = new MintOSFactory();
+        MintOSFactory factory = new MintOSFactory(1 ether, address(this));
         (address tokenAddress, address vaultAddress) = factory.createToken("MintOS Demo", "MDEMO");
 
         MintOSToken token = MintOSToken(tokenAddress);

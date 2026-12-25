@@ -34,12 +34,12 @@ Implemented:
 - Fixed-supply ERC-20 token contract based on OpenZeppelin; 1 billion tokens are minted to the supplied curve-holder address, with no creator allocation or privileged mint function.
 - Permissionless creation-stage factory: deploys a dedicated vault and token, assigns the entire supply to that vault, and records creator/token/vault registry data.
 - Paginated on-chain token registry and validation for token name and symbol.
-- Creation-stage vault is intentionally non-trading and has no ETH deposit or withdrawal path.
+- Configurable constant-product buy/sell vaults with 1% fees, separate fee accounting, exact 10 ETH test graduation threshold, reserve caps and post-graduation trade stop.\n- Factory fixes the initial virtual ETH reserve and fee recipient at deployment; the test configuration uses 1 ETH only in unit tests and is not approved as a deployment setting.
 - Foundry tests for fixed supply, decimals, initial allocation, transfers, factory registration, independent launches, pagination and metadata validation.
 - CI workflow for Solidity tests, dependency audit, type checking, simulator tests, lint and production build.
 
 Not yet implemented:
-- Bonding-curve buy/sell contracts and on-chain trading.
+- DEX graduation and LP lock integration.
 - DEX graduation and LP lock integration.
 - Historical trade/event indexer, price/volume statistics and searchable/paginated marketplace data.
 - Admin moderation interface.
@@ -67,11 +67,11 @@ npm run build
 
 ## Base Sepolia factory deployment (manual, testnet only)
 
-The repository includes a deployment script that refuses to run unless the connected chain ID is Base Sepolia (84532). It deploys only the current creation-stage factory; it does not enable trading.
+The repository includes a deployment script that refuses to run unless the connected chain ID is Base Sepolia (84532). It deploys the configured factory and trading vault system. This is testnet-only; DEX graduation and LP locking are not yet implemented.
 
 1. Install Foundry and create an encrypted local keystore account with `cast wallet import mintos-testnet-deployer`.
 2. Fund that account with Base Sepolia ETH from a testnet faucet.
-3. Set `BASE_SEPOLIA_RPC_URL` in your local shell (do not commit it).
+3. Set `BASE_SEPOLIA_RPC_URL`, `MINTOS_VIRTUAL_ETH_RESERVE` (in wei), and `MINTOS_FEE_RECIPIENT` in your local shell. The virtual reserve determines the initial price and must be deliberately selected; no production value is approved.
 4. From the repository root, run:
 
 ```bash
@@ -87,7 +87,7 @@ This script is not a mainnet deployment path. Never paste a private key or seed 
 
 - **Web:** Next.js App Router, React, Wagmi and viem.
 - **Data:** Supabase Postgres stores indexed projections; the blockchain remains authoritative for token ownership, balances, reserves, trades and graduation.
-- **Contracts:** planned non-upgradeable Solidity token factory, ERC-20, curve controller, fee accounting and graduation coordinator.
+- **Contracts:** non-upgradeable Solidity token factory, ERC-20 and configurable bonding-curve vault; DEX graduation and LP lock remain future work.
 - **Indexing:** trusted chain indexer verifies receipts and logs before updating marketplace projections.
 - **Networks:** Base and BNB share EVM tooling but require separate deployments; Solana requires its own program and transaction adapter.
 
