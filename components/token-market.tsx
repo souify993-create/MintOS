@@ -12,12 +12,19 @@ type TokenListing = {
   name: string;
   symbol: string;
   created_at: string;
+  token_stats: { price_native: string | null; volume_24h_native: string; market_cap_native: string | null; graduation_progress: number } | null;
 };
 
 const PAGE_SIZE = 50;
 
 function short(value?: string | null) {
   return value ? value.slice(0, 6) + "…" + value.slice(-4) : "—";
+}
+
+function eth(value?: string | number | null) {
+  if (value == null) return "—";
+  const amount = Number(value);
+  return Number.isFinite(amount) ? amount.toLocaleString(undefined, { maximumFractionDigits: 5 }) + " ETH" : "—";
 }
 
 export function TokenMarket() {
@@ -37,7 +44,7 @@ export function TokenMarket() {
     const load = async () => {
       let query = supabase
         .from("tokens")
-        .select("token_address,vault_address,creator_address,name,symbol,created_at")
+        .select("token_address,vault_address,creator_address,name,symbol,created_at,token_stats(price_native,volume_24h_native,market_cap_native,graduation_progress)")
         .eq("chain_key", "base")
         .eq("is_listed", true)
         .in("status", ["active", "graduating", "graduated"]);
@@ -127,7 +134,9 @@ export function TokenMarket() {
                 <span><strong>{token.name}</strong><small>{token.symbol}</small></span>
               </Link>
               <div className="live-token-address"><small>CREATOR</small><code>{short(token.creator_address)}</code></div>
-              <div className="live-token-address"><small>CURVE VAULT</small><code>{short(token.vault_address)}</code></div>
+              <div className="live-token-address"><small>PRICE</small><strong>{eth(token.token_stats?.price_native)}</strong></div>
+              <div className="live-token-address"><small>24H VOLUME</small><strong>{eth(token.token_stats?.volume_24h_native)}</strong></div>
+              <div className="live-token-address"><small>GRADUATION</small><strong>{token.token_stats ? Math.min(100, Math.max(0, Number(token.token_stats.graduation_progress) || 0)).toFixed(1) + "%" : "—"}</strong></div>
               <a className="token-explorer-link" href={`https://sepolia.basescan.org/token/${token.token_address}`} target="_blank" rel="noreferrer">BaseScan ↗</a>
             </article>
           ))}
