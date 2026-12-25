@@ -76,8 +76,9 @@ contract MintOSFactory {
         uint256 length = _tokens.length;
         if (offset >= length || limit == 0) return new address[](0);
 
-        uint256 end = offset + limit;
-        if (end > length) end = length;
+        // Subtract before adding so an untrusted, very large limit cannot overflow.
+        uint256 remaining = length - offset;
+        uint256 end = limit >= remaining ? length : offset + limit;
 
         page = new address[](end - offset);
         for (uint256 i = offset; i < end; i++) {
