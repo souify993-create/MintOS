@@ -23,6 +23,8 @@ jobs:
         run: npm audit --omit=dev --audit-level=high
       - name: Type check
         run: npm run typecheck
+      - name: Bonding curve simulator tests
+        run: npm run test:simulator
       - name: Lint
         run: npm run lint
       - name: Build
