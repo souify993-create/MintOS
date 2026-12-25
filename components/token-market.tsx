@@ -87,10 +87,10 @@ export function TokenMarket() {
       {supabase && !loading && !error && tokens.length === 0 ? (
         <div className="empty-market"><strong>The market is warming up.</strong><p>No indexed Base launches yet.<br />New factory launches appear here after the indexer confirms them.</p><a href="#create">Prepare your first launch →</a></div>
       ) : null}
-      {supabase && !loading && !error && tokens.length > 0 && visibleTokens.length === 0 ? (
+      {supabase && !loading && tokens.length > 0 && visibleTokens.length === 0 ? (
         <div className="empty-market"><strong>No matching tokens.</strong><p>Try another name or ticker.</p></div>
       ) : null}
-      {supabase && !loading && !error && visibleTokens.length > 0 ? (
+      {supabase && !loading && visibleTokens.length > 0 ? (
         <div className="live-token-list">
           {visibleTokens.map((token) => (
             <article className="live-token-row" key={token.token_address}>
