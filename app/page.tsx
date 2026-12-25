@@ -4,7 +4,7 @@ import { CreateTokenForm } from "@/components/create-token-form";
 import { TokenMarket } from "@/components/token-market";
 import {
   ArrowDownUp, ArrowRight, ArrowUpRight, BadgeCheck, ChevronDown,
-  CircleHelp, Compass, Flame, Globe2, Menu, Plus, Search, ShieldCheck,
+  CircleHelp, Compass, Globe2, Menu, Plus, ShieldCheck,
   Sparkles, Wallet, Zap
 } from "lucide-react";
 
@@ -13,7 +13,6 @@ const networks = [
   { name: "BNB Chain", symbol: "BNB", status: "Coming later", color: "bnb", active: false },
   { name: "Solana", symbol: "SOL", status: "Coming later", color: "sol", active: false }
 ];
-const filters = ["Trending", "New", "Graduating"];
 
 export default function Home() {
   return (
@@ -61,10 +60,6 @@ export default function Home() {
 
       <section className="market-section">
         <div className="section-heading"><div><div className="eyebrow"><span className="tiny-spark"><Sparkles size={13} /></span> THE MARKET</div><h2>Find your next <span>signal.</span></h2><p>Explore tokens launched through MintOS. Every launch starts with the same rules.</p></div><a className="view-all" href="#discover">View all tokens <ArrowUpRight size={15} /></a></div>
-        <div className="market-toolbar">
-          <div className="market-tabs">{filters.map((filter, index) => <button key={filter} className={index === 0 ? "filter-tab selected" : "filter-tab"} type="button">{index === 0 && <Flame size={15} />}{filter}</button>)}</div>
-          <label className="search-field"><Search size={16} /><input placeholder="Search tokens" aria-label="Search tokens" /><kbd>⌘ K</kbd></label>
-        </div>
         <div className="table-wrap">
           <div className="token-table-head"><span>TOKEN</span><span>PRICE</span><span>24H VOLUME</span><span>MARKET CAP</span><span>PROGRESS</span><span /></div>
           <TokenMarket />
