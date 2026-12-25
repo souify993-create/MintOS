@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowUpRight, ExternalLink, ShieldCheck } from "lucide-react";
 import { isAddress } from "viem";
 import { createSupabaseBrowserClient } from "@/lib/supabase";
+import { WalletButton } from "@/components/wallet-button";
+import { CurveTradePanel } from "@/components/curve-trade-panel";
 type Token={id:string;token_address:string;vault_address:string|null;creator_address:string;name:string;symbol:string;description:string|null;decimals:number;total_supply_raw:string;creation_tx_hash:string|null;created_at:string};
 type Stats={price_native:string|null;market_cap_native:string|null;volume_24h_native:string;unique_traders_24h:number;trades_24h:number};
 type Trade={tx_hash:string;trader_address:string;side:"buy"|"sell";token_amount_raw:string;occurred_at:string};
@@ -24,7 +26,7 @@ export function TokenDetail({address}:{address:string}){
  void load();const timer=window.setInterval(()=>void load(),20000);return()=>{active=false;window.clearInterval(timer);};
  },[supabase,address,retryCount]);
  return <main className="site-shell token-detail-shell">
-  <header className="topbar"><Link className="brand" href="/"><span className="brand-mark"><span/></span><span>mint<span className="brand-os">os</span></span></Link><Link className="token-back-link" href="/"><ArrowLeft size={15}/> Back to market</Link></header>
+  <header className="topbar"><Link className="brand" href="/"><span className="brand-mark"><span/></span><span>mint<span className="brand-os">os</span></span></Link><div className="token-detail-actions"><WalletButton/><Link className="token-back-link" href="/"><ArrowLeft size={15}/> Back to market</Link></div></header>
   {!isAddress(address)?<section className="token-state"><h1>Invalid token address</h1><p>The URL does not contain a valid EVM address.</p></section>:null}
   {isAddress(address)&&!supabase?<section className="token-state"><h1>Marketplace data unavailable</h1><p>MintOS is not connected to its Supabase data service. Try again later.</p></section>:null}
   {isAddress(address)&&supabase&&loading?<section className="token-state"><h1>Loading token…</h1><p>Fetching indexed Base Sepolia data.</p></section>:null}
@@ -32,7 +34,7 @@ export function TokenDetail({address}:{address:string}){
   {isAddress(address)&&supabase&&!loading&&!error&&!token?<section className="token-state"><h1>Token not found</h1><p>This token is not listed in the MintOS Base marketplace.</p><Link className="primary-button" href="/">Return to market</Link></section>:null}
   {token&&!loading?<><section className="token-detail-hero"><div className="token-detail-identity"><span className="token-detail-avatar">{token.symbol.slice(0,1)||"?"}</span><div><span className="eyebrow">BASE SEPOLIA TOKEN</span><h1>{token.name} <span>{"$"+token.symbol}</span></h1><p>{token.description||"A token launched through the MintOS fair-launch factory."}</p></div></div><span className="token-verified"><ShieldCheck size={14}/> Factory-indexed</span></section>
   <section className="token-stat-grid"><article><small>PRICE</small><strong>{native(stats?.price_native)}</strong><span>Latest indexed snapshot</span></article><article><small>MARKET CAP</small><strong>{native(stats?.market_cap_native)}</strong><span>Indexed snapshot only</span></article><article><small>24H VOLUME</small><strong>{native(stats?.volume_24h_native)}</strong><span>{stats?.trades_24h??0} indexed trades</span></article><article><small>24H TRADERS</small><strong>{stats?.unique_traders_24h??"—"}</strong><span>Unique wallet addresses</span></article></section>
-  <section className="token-detail-grid"><div className="token-detail-panel"><div className="token-panel-heading"><h2>Token information</h2><span>ON-CHAIN</span></div><dl>
+  <CurveTradePanel vaultAddress={token.vault_address} tokenAddress={token.token_address} tokenSymbol={token.symbol} tokenDecimals={token.decimals}/><section className="token-detail-grid"><div className="token-detail-panel"><div className="token-panel-heading"><h2>Token information</h2><span>ON-CHAIN</span></div><dl>
    <div><dt>Token address</dt><dd><code>{short(token.token_address)}</code><a href={"https://sepolia.basescan.org/token/"+token.token_address} target="_blank" rel="noreferrer" aria-label="Open token on BaseScan"><ExternalLink size={14}/></a></dd></div>
    <div><dt>Creator</dt><dd><code>{short(token.creator_address)}</code><a href={"https://sepolia.basescan.org/address/"+token.creator_address} target="_blank" rel="noreferrer" aria-label="Open creator on BaseScan"><ExternalLink size={14}/></a></dd></div>
    <div><dt>Curve vault</dt><dd><code>{short(token.vault_address)}</code>{token.vault_address&&<a href={"https://sepolia.basescan.org/address/"+token.vault_address} target="_blank" rel="noreferrer" aria-label="Open vault on BaseScan"><ExternalLink size={14}/></a>}</dd></div>
