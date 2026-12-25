@@ -125,7 +125,7 @@ test("buy and sell fees are tracked separately from the real curve reserve", () 
   assert.equal(buy.nextState.realEthReserve, ETH - ETH / 100n);
   assert.equal(buy.nextState.platformFeesCollected, ETH / 100n);
 
-  const sell = quoteSell(buy.tokensOut / 4n, buy.tokensOut / 4n, FEE_BPS);
+  const sell = quoteSell(buy.nextState, buy.tokensOut / 4n, FEE_BPS);
   assert.ok(sell.platformFee > 0n);
   assert.equal(
     sell.nextState.platformFeesCollected,
