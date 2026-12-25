@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { formatUnits, isAddress, parseEther, parseUnits } from "viem";
 import { useAccount, useChainId, useReadContract, useSwitchChain, useWaitForTransactionReceipt, useWriteContract } from "wagmi";
-import { ArrowDownUp, LoaderCircle, ShieldAlert } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
 import { MINTOS_CURVE_VAULT_ABI, MINTOS_ERC20_TRADE_ABI } from "@/lib/abis/mintos-curve-vault";
 
 const CHAIN_ID = 84532;
@@ -73,9 +73,8 @@ export function CurveTradePanel({ vaultAddress, tokenAddress, tokenSymbol, token
       void balanceQuery.refetch();
       void buyQuery.refetch();
       void sellQuery.refetch();
-      setAction(null);
     }
-  }, [isConfirmed]);
+  }, [isConfirmed, allowanceQuery.refetch, balanceQuery.refetch, buyQuery.refetch, sellQuery.refetch]);
 
   function beginBuy() {
     if (!vault || !buyWei || buyWei <= 0n || !isConnected || wrongNetwork || busy) return;
@@ -119,7 +118,7 @@ export function CurveTradePanel({ vaultAddress, tokenAddress, tokenSymbol, token
         </div>
       </div>
       {!isConnected ? <p className="curve-trade-muted">Connect your wallet to buy or sell. A quote preview is read-only.</p> : null}
-      {isConnected && !wrongNetwork && !graduatedQuery.data ? <p className="curve-trade-muted">Quotes update from the vault's current on-chain reserves. Selling requires a one-time token approval for the amount entered.</p> : null}
+      {isConnected && !wrongNetwork && !graduatedQuery.data ? <p className="curve-trade-muted">Quotes update from the vault&apos;s current on-chain reserves. Selling requires a one-time token approval for the amount entered.</p> : null}
       {hash ? <p className="curve-trade-tx">{isConfirmed ? "Transaction confirmed" : "Transaction submitted"} · <a href={`https://sepolia.basescan.org/tx/${hash}`} target="_blank" rel="noreferrer">View on BaseScan ↗</a>{action === "approve" && isConfirmed ? " · Approval complete; press Sell again." : ""}</p> : null}
       {(error || receiptError || buyQuery.error || sellQuery.error) ? <p className="curve-trade-error">{(error || receiptError)?.message?.slice(0, 180) || "The quote is unavailable for this amount or the curve is closed."}</p> : null}
       {busy ? <p className="curve-trade-muted"><LoaderCircle className="spin-icon" size={14}/> Waiting for wallet / network confirmation…</p> : null}
