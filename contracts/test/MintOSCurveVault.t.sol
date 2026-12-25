@@ -2,64 +2,96 @@
 pragma solidity ^0.8.24;
 
 import {MintOSCurveVault} from "../src/MintOSCurveVault.sol";
+import {MintOSToken} from "../src/MintOSToken.sol";
 
-/// @dev Exercises the creation-stage vault's initialization and custody boundaries.
-contract MintOSCurveVaultUnauthorizedCaller {
-    function initializeVault(MintOSCurveVault vault, address token) external {
-        vault.initialize(token);
-    }
-}
-
-interface VmMintOSVaultTest {
+interface VmMintOSCurveVaultTest {
     function deal(address account, uint256 newBalance) external;
 }
 
-contract MintOSCurveVaultTest {
-    VmMintOSVaultTest private constant vm =
-        VmMintOSVaultTest(address(uint160(uint256(keccak256("hevm cheat code")))));
-    function testFactoryCanInitializeVaultOnlyOnce() public {
-        MintOSCurveVault vault = new MintOSCurveVault();
-        address token = address(0xBEEF);
-
-        vault.initialize(token);
-        require(vault.token() == token, "token not initialized");
-
-        (bool success,) = address(vault).call(
-            abi.encodeCall(vault.initialize, (address(0xCAFE)))
-        );
-        require(!success, "vault initialized twice");
-        require(vault.token() == token, "token changed after reinitialization");
+contract MintOSVaultFactoryHarness {
+    function create(uint256 virtualEthReserve, uint256 target, uint256 feeBps, address feeRecipient)
+        external returns (MintOSCurveVault vault, MintOSToken token)
+    {
+        vault = new MintOSCurveVault();
+        token = new MintOSToken("Vault Test", "VTEST", address(vault));
+        vault.initialize(address(token), virtualEthReserve, target, feeBps, feeRecipient);
     }
+}
 
-    function testNonFactoryCannotInitializeVault() public {
-        MintOSCurveVault vault = new MintOSCurveVault();
-        MintOSCurveVaultUnauthorizedCaller caller = new MintOSCurveVaultUnauthorizedCaller();
-
-        (bool success,) = address(caller).call(
-            abi.encodeCall(caller.initializeVault, (vault, address(0xBEEF)))
-        );
-        require(!success, "non-factory initialized vault");
-        require(vault.token() == address(0), "unauthorized token was stored");
-    }
-
-    function testZeroTokenCannotInitializeVault() public {
-        MintOSCurveVault vault = new MintOSCurveVault();
-
-        (bool success,) = address(vault).call(
-            abi.encodeCall(vault.initialize, (address(0)))
-        );
-        require(!success, "zero token accepted");
-        require(vault.token() == address(0), "zero token state changed");
-    }
-
-    function testVaultRejectsDirectEthTransfers() public {
-        MintOSCurveVault vault = new MintOSCurveVault();
-        vm.deal(address(this), 1 wei);
-
-        (bool success,) = address(vault).call{value: 1 wei}("");
-        require(!success, "creation-stage vault accepted ETH");
-        require(address(vault).balance == 0, "ETH unexpectedly held by vault");
-    }
+contract MintOSCurveVaultTradingTest {
+    VmMintOSCurveVaultTest private constant vm =
+        VmMintOSCurveVaultTest(address(uint160(uint256(keccak256("hevm cheat code")))));
 
     receive() external payable {}
+
+    function _newVault(uint256 target) private returns (MintOSCurveVault vault, MintOSToken token) {
+        MintOSVaultFactoryHarness harness = new MintOSVaultFactoryHarness();
+        (vault, token) = harness.create(1 ether, target, 100, address(this));
+        vm.deal(address(this), 100 ether);
+    }
+
+    function testBuyAccountsForFeeAndMovesOnlyNetEthIntoCurveReserve() public {
+        (MintOSCurveVault vault, MintOSToken token) = _newVault(10 ether);
+        uint256 output = vault.buy{value: 1 ether}();
+
+        require(output > 0, "no tokens bought");
+        require(vault.realEthReserve() == 0.99 ether, "wrong real reserve");
+        require(vault.accruedFees() == 0.01 ether, "wrong fee");
+        require(vault.tokensSold() == output, "wrong sold amount");
+        require(token.balanceOf(address(this)) == output, "buyer did not receive tokens");
+        require(address(vault).balance == 1 ether, "vault ETH accounting mismatch");
+    }
+
+    function testSellReturnsNetEthAndRestoresTokenInventory() public {
+        (MintOSCurveVault vault, MintOSToken token) = _newVault(10 ether);
+        uint256 bought = vault.buy{value: 1 ether}();
+        uint256 reserveBefore = vault.realEthReserve();
+        token.approve(address(vault), bought);
+        uint256 balanceBefore = address(this).balance;
+        uint256 netOut = vault.sell(bought);
+
+        require(netOut > 0, "no ETH returned");
+        require(vault.realEthReserve() < reserveBefore, "reserve did not decrease");
+        require(vault.tokensSold() == 0, "sold token accounting not restored");
+        require(token.balanceOf(address(vault)) == token.totalSupply(), "inventory not restored");
+        require(address(this).balance > balanceBefore, "seller did not receive ETH");
+    }
+
+    function testGraduationStopsFurtherTradingAtExactTarget() public {
+        (MintOSCurveVault vault,) = _newVault(0.99 ether);
+        vault.buy{value: 1 ether}();
+        require(vault.graduated(), "target did not graduate");
+        require(vault.realEthReserve() == 0.99 ether, "wrong graduation reserve");
+
+        (bool success,) = address(vault).call{value: 0.01 ether}(abi.encodeCall(vault.buy, ()));
+        require(!success, "buy allowed after graduation");
+    }
+
+    function testBuyCannotOvershootGraduationTarget() public {
+        (MintOSCurveVault vault,) = _newVault(0.5 ether);
+        (bool success,) = address(vault).call{value: 1 ether}(abi.encodeCall(vault.buy, ()));
+        require(!success, "overshoot accepted");
+        require(vault.realEthReserve() == 0, "failed buy changed reserve");
+        require(vault.accruedFees() == 0, "failed buy accrued fees");
+    }
+
+    function testOnlyFeeRecipientCanWithdrawAccruedFees() public {
+        (MintOSCurveVault vault,) = _newVault(10 ether);
+        vault.buy{value: 1 ether}();
+        uint256 fees = vault.accruedFees();
+        MintOSVaultAttacker attacker = new MintOSVaultAttacker();
+        (bool success,) = address(attacker).call(abi.encodeCall(attacker.withdraw, (vault)));
+        require(!success, "unauthorized fee withdrawal succeeded");
+
+        uint256 balanceBefore = address(this).balance;
+        vault.withdrawFees();
+        require(vault.accruedFees() == 0, "fees not cleared");
+        require(address(this).balance == balanceBefore + fees, "fee recipient not paid");
+    }
+}
+
+contract MintOSVaultAttacker {
+    function withdraw(MintOSCurveVault vault) external {
+        vault.withdrawFees();
+    }
 }
