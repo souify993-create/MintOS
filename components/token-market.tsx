@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Search } from "lucide-react";
+import Link from "next/link";
 import { createSupabaseBrowserClient } from "@/lib/supabase";
 
 type TokenListing = {
@@ -93,7 +94,7 @@ export function TokenMarket() {
         <div className="live-token-list">
           {visibleTokens.map((token) => (
             <article className="live-token-row" key={token.token_address}>
-              <div className="live-token-identity">
+              <Link className="live-token-identity live-token-detail-link" href={"/token/" + token.token_address}>
                 <span className="live-token-avatar">{token.symbol.slice(0, 1) || "?"}</span>
                 <span><strong>{token.name}</strong><small>{token.symbol}</small></span>
               </div>
