@@ -5,6 +5,13 @@ import {MintOSFactory} from "../src/MintOSFactory.sol";
 import {MintOSToken} from "../src/MintOSToken.sol";
 import {MintOSCurveVault} from "../src/MintOSCurveVault.sol";
 
+/// @dev A second, unrelated caller used to verify permissionless access.
+contract MintOSExternalCreator {
+    function create(MintOSFactory factory) external returns (address token, address vault) {
+        return factory.createToken("External Launch", "EXT");
+    }
+}
+
 /// @dev Plain Foundry tests; intentionally no test-framework dependency.
 contract MintOSFactoryTest {
     function testPermissionlessCreationAssignsAllSupplyToVault() public {
@@ -25,6 +32,17 @@ contract MintOSFactoryTest {
         require(token.balanceOf(address(this)) == 0, "creator received allocation");
     }
 
+    function testAnyExternalAccountCanCreateAndIsRecordedAsCreator() public {
+        MintOSFactory factory = new MintOSFactory();
+        MintOSExternalCreator externalCreator = new MintOSExternalCreator();
+
+        (address tokenAddress,) = externalCreator.create(factory);
+
+        require(factory.totalLaunches() == 1, "external launch not counted");
+        require(factory.creatorOf(tokenAddress) == address(externalCreator), "wrong external creator");
+        require(factory.isMintOSToken(tokenAddress), "external token not registered");
+    }
+
     function testMultipleLaunchesAreIndependentlyRegistered() public {
         MintOSFactory factory = new MintOSFactory();
         (address first,) = factory.createToken("First Token", "FIRST");
@@ -40,7 +58,7 @@ contract MintOSFactoryTest {
         require(page[0] == first && page[1] == second, "wrong page contents");
     }
 
-    function testTokenListPaginationHandlesBounds() public {
+    function testTokenListPaginationHandlesBoundsAndMaximumLimit() public {
         MintOSFactory factory = new MintOSFactory();
         (address first,) = factory.createToken("First Token", "FIRST");
 
@@ -52,6 +70,9 @@ contract MintOSFactoryTest {
 
         page = factory.getTokens(0, 1);
         require(page.length == 1 && page[0] == first, "first page incorrect");
+
+        page = factory.getTokens(0, type(uint256).max);
+        require(page.length == 1 && page[0] == first, "maximum limit overflowed");
     }
 
     function testEmptyNameIsRejected() public {
