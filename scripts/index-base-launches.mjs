@@ -1,3 +1,4 @@
+/* global process, console */
 import { createClient } from "@supabase/supabase-js";
 import { createPublicClient, http, parseAbiItem } from "viem";
 import { baseSepolia } from "viem/chains";
