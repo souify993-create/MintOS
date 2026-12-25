@@ -22,7 +22,7 @@ A fair-launch token launchpad and discovery marketplace, starting with Base.
 
 Implemented:
 - Responsive MintOS marketplace landing page with a Base Sepolia token-creation form.
-- Read-only marketplace view backed by indexed Supabase token listings; refreshes periodically and displays each token's name, symbol, creator and curve-vault address with a BaseScan link.
+- Marketplace view backed by indexed Supabase token listings; refreshes periodically and displays token price, 24-hour volume, market cap and graduation progress alongside BaseScan links.
 - Base Sepolia launch indexer: scans confirmed `TokenCreated` logs in bounded block chunks, writes token projections idempotently, and checkpoints the last processed block in Supabase. The indexer is idle until deployment configuration is supplied.
 - Supabase token schema extended with curve-vault address and creation log index for launch provenance.
 - Base Sepolia wallet connection (injected wallets and Coinbase Wallet).
@@ -37,7 +37,7 @@ Implemented:
 - Configurable constant-product buy/sell vaults with 1% fees, separate fee accounting, exact 10 ETH test graduation threshold, reserve caps and post-graduation trade stop.
 - Buy/sell quote views and transaction-level slippage protection.
 - Base Sepolia trade-event indexer for buys and sells, with bounded RPC concurrency and duplicate-safe database writes.
-- Database triggers for price, volume, trader counts, trade counts and current graduation progress.\n- Factory fixes the initial virtual ETH reserve and fee recipient at deployment; the test configuration uses 1 ETH only in unit tests and is not approved as a deployment setting.
+- Database triggers for price, volume, trader counts, trade counts and current graduation progress.\n- Factory fixes the initial virtual ETH reserve and fee recipient at deployment; the Base Sepolia deployment script uses the user-approved 5 ETH virtual reserve.
 - Foundry tests for fixed supply, decimals, initial allocation, transfers, factory registration, independent launches, pagination and metadata validation.
 - CI workflow for Solidity tests, dependency audit, type checking, simulator tests, lint and production build.
 
@@ -74,7 +74,7 @@ The repository includes a deployment script that refuses to run unless the conne
 
 1. Install Foundry and create an encrypted local keystore account with `cast wallet import mintos-testnet-deployer`.
 2. Fund that account with Base Sepolia ETH from a testnet faucet.
-3. Set `BASE_SEPOLIA_RPC_URL`, `MINTOS_VIRTUAL_ETH_RESERVE` (in wei), and `MINTOS_FEE_RECIPIENT` in your local shell. The virtual reserve determines the initial price and must be deliberately selected; no production value is approved.
+3. Set `BASE_SEPOLIA_RPC_URL` and `MINTOS_FEE_RECIPIENT` in your local shell. The testnet deployment script fixes the approved initial virtual ETH reserve at 5 ETH (5e18 wei); the factory also fixes the 10 ETH net graduation target and 1% trading fee. These are testnet settings only.
 4. From the repository root, run:
 
 ```bash
@@ -98,7 +98,7 @@ This script is not a mainnet deployment path. Never paste a private key or seed 
 
 The simulator uses integer arithmetic and virtual reserves. It is not production contract code and must not be used to quote or submit live trades.
 
-The initial Base Sepolia test graduation target is 10 ETH net. Virtual reserve / initial price, DEX choice, LP lock mechanism and unpaired-token treatment remain open. No mainnet economics are approved. The token amount paired with ETH must preserve the terminal curve price. Any unpaired token inventory requires an explicit, disclosed burn or lock policy.
+The initial Base Sepolia test configuration is a 5 ETH virtual ETH reserve and a 10 ETH net graduation target. Mainnet economics, DEX choice, LP lock mechanism and unpaired-token treatment remain open. No mainnet economics are approved. The token amount paired with ETH must preserve the terminal curve price. Any unpaired token inventory requires an explicit, disclosed burn or lock policy.
 
 ## Security and release gates
 
