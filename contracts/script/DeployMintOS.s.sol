@@ -5,7 +5,9 @@ import {MintOSFactory} from "../src/MintOSFactory.sol";
 
 interface Vm {
     function startBroadcast() external;
-    function stopBroadcast() external;\n    function envUint(string calldata name) external returns (uint256);\n    function envAddress(string calldata name) external returns (address);
+    function stopBroadcast() external;
+    function envUint(string calldata name) external returns (uint256);
+    function envAddress(string calldata name) external returns (address);
 }
 
 /// @notice Deploys the creation-only MintOS factory to Base Sepolia.

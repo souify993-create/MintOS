@@ -39,7 +39,7 @@ contract MintOSFactoryTest {
     }
 
     function testFactoryCreatedVaultRejectsUnexpectedEth() public {
-        MintOSFactory factory = new MintOSFactory();
+        MintOSFactory factory = new MintOSFactory(1 ether, address(this));
         (, address vaultAddress) = factory.createToken("No ETH Vault", "NEV");
         MintOSCurveVault vault = MintOSCurveVault(vaultAddress);
         vm.deal(address(this), 1 wei);
@@ -50,7 +50,7 @@ contract MintOSFactoryTest {
     }
 
     function testAnyExternalAccountCanCreateAndIsRecordedAsCreator() public {
-        MintOSFactory factory = new MintOSFactory();
+        MintOSFactory factory = new MintOSFactory(1 ether, address(this));
         MintOSExternalCreator externalCreator = new MintOSExternalCreator();
 
         (address tokenAddress,) = externalCreator.create(factory);
@@ -61,7 +61,7 @@ contract MintOSFactoryTest {
     }
 
     function testMultipleLaunchesAreIndependentlyRegistered() public {
-        MintOSFactory factory = new MintOSFactory();
+        MintOSFactory factory = new MintOSFactory(1 ether, address(this));
         (address first,) = factory.createToken("First Token", "FIRST");
         (address second,) = factory.createToken("Second Token", "SECOND");
 
@@ -76,7 +76,7 @@ contract MintOSFactoryTest {
     }
 
     function testTokenListPaginationHandlesBoundsAndMaximumLimit() public {
-        MintOSFactory factory = new MintOSFactory();
+        MintOSFactory factory = new MintOSFactory(1 ether, address(this));
         (address first,) = factory.createToken("First Token", "FIRST");
 
         address[] memory page = factory.getTokens(1, 10);
@@ -93,7 +93,7 @@ contract MintOSFactoryTest {
     }
 
     function testEmptyNameIsRejected() public {
-        MintOSFactory factory = new MintOSFactory();
+        MintOSFactory factory = new MintOSFactory(1 ether, address(this));
         try factory.createToken("", "VALID") {
             revert("empty name accepted");
         } catch (bytes memory reason) {
@@ -102,7 +102,7 @@ contract MintOSFactoryTest {
     }
 
     function testEmptySymbolIsRejected() public {
-        MintOSFactory factory = new MintOSFactory();
+        MintOSFactory factory = new MintOSFactory(1 ether, address(this));
         try factory.createToken("Valid Name", "") {
             revert("empty symbol accepted");
         } catch (bytes memory reason) {
@@ -111,7 +111,7 @@ contract MintOSFactoryTest {
     }
 
     function testOverlongNameAndSymbolAreRejected() public {
-        MintOSFactory factory = new MintOSFactory();
+        MintOSFactory factory = new MintOSFactory(1 ether, address(this));
         string memory longName = "123456789012345678901234567890123";
         string memory longSymbol = "1234567890123";
 

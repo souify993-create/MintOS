@@ -11,18 +11,30 @@ contract MintOSFactory {
     uint256 public constant MAX_NAME_BYTES = 32;
     uint256 public constant MAX_SYMBOL_BYTES = 12;
 
-    uint256 public constant FEE_BPS = 100;\n    uint256 public constant GRADUATION_TARGET = 10 ether;\n    uint256 public immutable virtualEthReserve;\n    address public immutable feeRecipient;\n\n    uint256 public totalLaunches;
+    uint256 public constant FEE_BPS = 100;
+    uint256 public constant GRADUATION_TARGET = 10 ether;
+    uint256 public immutable virtualEthReserve;
+    address public immutable feeRecipient;
+
+    uint256 public totalLaunches;
     mapping(address token => bool) public isMintOSToken;
     mapping(address token => address) public curveVaultOf;
     mapping(address token => address) public creatorOf;
     address[] private _tokens;
 
-    error InvalidConfiguration();\n    error EmptyName();
+    error InvalidConfiguration();
+    error EmptyName();
     error EmptySymbol();
     error NameTooLong();
     error SymbolTooLong();
 
-    constructor(uint256 virtualEthReserve_, address feeRecipient_) {\n        if (virtualEthReserve_ == 0 || feeRecipient_ == address(0)) revert InvalidConfiguration();\n        virtualEthReserve = virtualEthReserve_;\n        feeRecipient = feeRecipient_;\n    }\n\n    event TokenCreated(
+    constructor(uint256 virtualEthReserve_, address feeRecipient_) {
+        if (virtualEthReserve_ == 0 || feeRecipient_ == address(0)) revert InvalidConfiguration();
+        virtualEthReserve = virtualEthReserve_;
+        feeRecipient = feeRecipient_;
+    }
+
+    event TokenCreated(
         address indexed token,
         address indexed curveVault,
         address indexed creator,
