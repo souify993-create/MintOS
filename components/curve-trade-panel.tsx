@@ -24,6 +24,7 @@ function display(value: bigint | undefined, decimals: number, digits = 5) {
 export function CurveTradePanel({ vaultAddress, tokenAddress, tokenSymbol, tokenDecimals }: Props) {
   const [buyAmount, setBuyAmount] = useState("0.01");
   const [sellAmount, setSellAmount] = useState("");
+  const [slippage, setSlippage] = useState("1");
   const [action, setAction] = useState<"buy" | "approve" | "sell" | null>(null);
   const { address, isConnected } = useAccount();
   const chainId = useChainId();
@@ -66,6 +67,10 @@ export function CurveTradePanel({ vaultAddress, tokenAddress, tokenSymbol, token
   const needsApproval = sellRaw !== null && sellRaw > 0n && (allowanceQuery.data ?? 0n) < sellRaw;
   const hasSellBalance = sellRaw !== null && sellRaw > 0n && (balanceQuery.data ?? 0n) >= sellRaw;
   const busy = isPending || isConfirming;
+  const slippageBps = Number(slippage) * 100;
+  const validSlippage = Number.isFinite(slippageBps) && slippageBps >= 10 && slippageBps <= 1000;
+  const minTokensOut = buyQuery.data && validSlippage ? buyQuery.data[2] * BigInt(Math.floor(10000 - slippageBps)) / 10000n : 0n;
+  const minEthOut = sellQuery.data && validSlippage ? sellQuery.data[2] * BigInt(Math.floor(10000 - slippageBps)) / 10000n : 0n;
 
   useEffect(() => {
     if (isConfirmed) {
@@ -79,17 +84,17 @@ export function CurveTradePanel({ vaultAddress, tokenAddress, tokenSymbol, token
   function beginBuy() {
     if (!vault || !buyWei || buyWei <= 0n || !isConnected || wrongNetwork || busy) return;
     reset(); setAction("buy");
-    writeContract({ address: vault, abi: MINTOS_CURVE_VAULT_ABI, functionName: "buy", value: buyWei, chainId: CHAIN_ID });
+    if (!validSlippage || !buyQuery.data) return;\n    writeContract({ address: vault, abi: MINTOS_CURVE_VAULT_ABI, functionName: "buy", args: [minTokensOut], value: buyWei, chainId: CHAIN_ID });
   }
   function beginSell() {
-    if (!vault || !token || !sellRaw || sellRaw <= 0n || !isConnected || wrongNetwork || busy || !hasSellBalance) return;
+    if (!vault || !token || !sellRaw || sellRaw <= 0n || !isConnected || wrongNetwork || busy || !hasSellBalance || !validSlippage || !sellQuery.data) return;
     reset();
     if (needsApproval) {
       setAction("approve");
       writeContract({ address: token, abi: MINTOS_ERC20_TRADE_ABI, functionName: "approve", args: [vault, sellRaw], chainId: CHAIN_ID });
     } else {
       setAction("sell");
-      writeContract({ address: vault, abi: MINTOS_CURVE_VAULT_ABI, functionName: "sell", args: [sellRaw], chainId: CHAIN_ID });
+      writeContract({ address: vault, abi: MINTOS_CURVE_VAULT_ABI, functionName: "sell", args: [sellRaw, minEthOut], chainId: CHAIN_ID });
     }
   }
 
@@ -102,18 +107,18 @@ export function CurveTradePanel({ vaultAddress, tokenAddress, tokenSymbol, token
       <div className="token-panel-heading"><h2>Trade {tokenSymbol}</h2><span>BASE SEPOLIA</span></div>
       {graduatedQuery.data ? <p className="curve-trade-notice">This curve has graduated. Trading on the curve is closed.</p> : null}
       {wrongNetwork ? <button className="primary-button curve-trade-network" type="button" onClick={() => switchChain({ chainId: CHAIN_ID })} disabled={isSwitching}>{isSwitching ? "Switching…" : "Switch to Base Sepolia"}</button> : null}
-      <div className="curve-trade-grid">
+      <label>Slippage tolerance (%)<input inputMode="decimal" value={slippage} onChange={e => setSlippage(e.target.value)} aria-label="Slippage tolerance percentage" /></label>\n      {!validSlippage ? <p className="curve-trade-error">Enter slippage from 0.1% to 10%.</p> : null}\n      <div className="curve-trade-grid">
         <div className="curve-trade-side">
           <label>Buy with ETH<input inputMode="decimal" value={buyAmount} onChange={e => setBuyAmount(e.target.value)} placeholder="0.01" /></label>
           <div className="curve-trade-quote"><span>Estimated tokens</span><strong>{buyQuery.data ? display(buyQuery.data[2], tokenDecimals, 2) + " " + tokenSymbol : "—"}</strong></div>
-          <div className="curve-trade-quote"><span>Platform fee (1%)</span><strong>{buyQuery.data ? display(buyQuery.data[0], 18, 6) + " ETH" : "—"}</strong></div>
-          <button className="primary-button" type="button" onClick={beginBuy} disabled={!isConnected || wrongNetwork || busy || graduatedQuery.data === true || !buyQuery.data || Boolean(buyQuery.error)}>{busy && action === "buy" ? "Confirming…" : "Buy"}</button>
+          <div className="curve-trade-quote"><span>Platform fee (1%)</span><strong>{buyQuery.data ? display(buyQuery.data[0], 18, 6) + " ETH" : "—"}</strong></div>\n          <div className="curve-trade-quote"><span>Minimum tokens (after slippage)</span><strong>{buyQuery.data && validSlippage ? display(minTokensOut, tokenDecimals, 2) + " " + tokenSymbol : "—"}</strong></div>
+          <button className="primary-button" type="button" onClick={beginBuy} disabled={!isConnected || wrongNetwork || busy || graduatedQuery.data === true || !buyQuery.data || !validSlippage || Boolean(buyQuery.error)}>{busy && action === "buy" ? "Confirming…" : "Buy"}</button>
         </div>
         <div className="curve-trade-side">
           <label>Sell {tokenSymbol}<input inputMode="decimal" value={sellAmount} onChange={e => setSellAmount(e.target.value)} placeholder="Token amount" /></label>
           <div className="curve-trade-quote"><span>Estimated ETH</span><strong>{sellQuery.data ? display(sellQuery.data[2], 18, 6) + " ETH" : "—"}</strong></div>
-          <div className="curve-trade-quote"><span>Platform fee (1%)</span><strong>{sellQuery.data ? display(sellQuery.data[1], 18, 6) + " ETH" : "—"}</strong></div>
-          <button className="primary-button" type="button" onClick={beginSell} disabled={!isConnected || wrongNetwork || busy || graduatedQuery.data === true || !sellQuery.data || !hasSellBalance || Boolean(sellQuery.error)}>{busy && (action === "approve" || action === "sell") ? action === "approve" ? "Approving…" : "Selling…" : needsApproval ? "Approve tokens" : "Sell"}</button>
+          <div className="curve-trade-quote"><span>Platform fee (1%)</span><strong>{sellQuery.data ? display(sellQuery.data[1], 18, 6) + " ETH" : "—"}</strong></div>\n          <div className="curve-trade-quote"><span>Minimum ETH (after slippage)</span><strong>{sellQuery.data && validSlippage ? display(minEthOut, 18, 6) + " ETH" : "—"}</strong></div>
+          <button className="primary-button" type="button" onClick={beginSell} disabled={!isConnected || wrongNetwork || busy || graduatedQuery.data === true || !sellQuery.data || !hasSellBalance || !validSlippage || Boolean(sellQuery.error)}>{busy && (action === "approve" || action === "sell") ? action === "approve" ? "Approving…" : "Selling…" : needsApproval ? "Approve tokens" : "Sell"}</button>
           {isConnected ? <small className="curve-trade-balance">Wallet balance: {display(balanceQuery.data, tokenDecimals, 3)} {tokenSymbol}</small> : null}
         </div>
       </div>

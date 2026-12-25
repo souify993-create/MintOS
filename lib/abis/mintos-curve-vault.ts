@@ -3,8 +3,8 @@ import type { Abi } from "viem";
 export const MINTOS_CURVE_VAULT_ABI = [
   { type: "function", name: "quoteBuy", stateMutability: "view", inputs: [{ name: "grossEthIn", type: "uint256" }], outputs: [{ name: "fee", type: "uint256" }, { name: "netEthIn", type: "uint256" }, { name: "tokensOut", type: "uint256" }] },
   { type: "function", name: "quoteSell", stateMutability: "view", inputs: [{ name: "tokensIn", type: "uint256" }], outputs: [{ name: "grossEthOut", type: "uint256" }, { name: "fee", type: "uint256" }, { name: "netEthOut", type: "uint256" }] },
-  { type: "function", name: "buy", stateMutability: "payable", inputs: [], outputs: [{ name: "tokensOut", type: "uint256" }] },
-  { type: "function", name: "sell", stateMutability: "nonpayable", inputs: [{ name: "tokensIn", type: "uint256" }], outputs: [{ name: "netEthOut", type: "uint256" }] },
+  { type: "function", name: "buy", stateMutability: "payable", inputs: [{ name: "minTokensOut", type: "uint256" }], outputs: [{ name: "tokensOut", type: "uint256" }] },
+  { type: "function", name: "sell", stateMutability: "nonpayable", inputs: [{ name: "tokensIn", type: "uint256" }, { name: "minEthOut", type: "uint256" }], outputs: [{ name: "netEthOut", type: "uint256" }] },
   { type: "function", name: "graduated", stateMutability: "view", inputs: [], outputs: [{ type: "bool" }] },
   { type: "function", name: "realEthReserve", stateMutability: "view", inputs: [], outputs: [{ type: "uint256" }] },
   { type: "function", name: "graduationTarget", stateMutability: "view", inputs: [], outputs: [{ type: "uint256" }] }

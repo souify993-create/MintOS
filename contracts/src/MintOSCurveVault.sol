@@ -36,6 +36,7 @@ contract MintOSCurveVault is ReentrancyGuard {
     error GraduationTargetExceeded();
     error EthTransferFailed();
     error NoFeesToWithdraw();
+    error SlippageExceeded();
 
     event Initialized(address indexed token, uint256 virtualEthReserve, uint256 graduationTarget, uint256 feeBps, address feeRecipient);
     event Bought(address indexed buyer, uint256 grossEthIn, uint256 fee, uint256 tokensOut, uint256 realEthReserve);
@@ -110,7 +111,7 @@ contract MintOSCurveVault is ReentrancyGuard {
         );
     }
 
-    function buy() external payable nonReentrant returns (uint256 tokensOut) {
+    function buy(uint256 minTokensOut) external payable nonReentrant returns (uint256 tokensOut) {
         if (!initialized || graduated) revert TradingNotOpen();
 
         (uint256 fee, uint256 netEthIn, uint256 output) = MintOSCurveMath.quoteBuy(
@@ -121,6 +122,7 @@ contract MintOSCurveVault is ReentrancyGuard {
             token.balanceOf(address(this))
         );
         if (netEthIn > graduationTarget - realEthReserve) revert GraduationTargetExceeded();
+        if (output < minTokensOut) revert SlippageExceeded();
 
         virtualEthReserve += netEthIn;
         virtualTokenReserve -= output;
@@ -134,7 +136,7 @@ contract MintOSCurveVault is ReentrancyGuard {
         _markGraduatedIfReady();
     }
 
-    function sell(uint256 tokensIn) external nonReentrant returns (uint256 netEthOut) {
+    function sell(uint256 tokensIn, uint256 minEthOut) external nonReentrant returns (uint256 netEthOut) {
         if (!initialized || graduated) revert TradingNotOpen();
 
         (uint256 grossEthOut, uint256 fee, uint256 netOutput) = MintOSCurveMath.quoteSell(
@@ -145,6 +147,8 @@ contract MintOSCurveVault is ReentrancyGuard {
             tokensSold,
             realEthReserve
         );
+
+        if (netOutput < minEthOut) revert SlippageExceeded();
 
         token.safeTransferFrom(msg.sender, address(this), tokensIn);
         virtualEthReserve -= grossEthOut;

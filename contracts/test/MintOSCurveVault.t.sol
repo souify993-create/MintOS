@@ -40,7 +40,7 @@ contract MintOSCurveVaultTradingTest {
         require(buyFee == 0.01 ether, "wrong quoted buy fee");
         require(netEthIn == 0.99 ether, "wrong quoted net input");
 
-        uint256 bought = vault.buy{value: 1 ether}();
+        uint256 bought = vault.buy{value: 1 ether}(0);
         require(bought == quotedTokensOut, "buy quote mismatch");
 
         (uint256 grossEthOut, uint256 sellFee, uint256 quotedNetOut) = vault.quoteSell(bought);
@@ -48,8 +48,28 @@ contract MintOSCurveVaultTradingTest {
         require(quotedNetOut == grossEthOut - sellFee, "wrong quoted net output");
 
         token.approve(address(vault), bought);
-        uint256 actualNetOut = vault.sell(bought);
+        uint256 actualNetOut = vault.sell(bought, 0);
         require(actualNetOut == quotedNetOut, "sell quote mismatch");
+    }
+
+    function testBuyRevertsWhenMinimumTokensNotMet() public {
+        (MintOSCurveVault vault,) = _newVault(10 ether);
+        (bool success,) = address(vault).call{value: 1 ether}(
+            abi.encodeCall(vault.buy, (type(uint256).max))
+        );
+        require(!success, "buy ignored minimum output");
+        require(vault.realEthReserve() == 0, "failed slippage buy changed reserve");
+    }
+
+    function testSellRevertsWhenMinimumEthNotMet() public {
+        (MintOSCurveVault vault, MintOSToken token) = _newVault(10 ether);
+        uint256 bought = vault.buy{value: 1 ether}(0);
+        token.approve(address(vault), bought);
+        (bool success,) = address(vault).call(
+            abi.encodeCall(vault.sell, (bought, type(uint256).max))
+        );
+        require(!success, "sell ignored minimum output");
+        require(vault.tokensSold() == bought, "failed slippage sell changed sold amount");
     }
 
     function testBuyAccountsForFeeAndMovesOnlyNetEthIntoCurveReserve() public {
@@ -85,10 +105,10 @@ contract MintOSCurveVaultTradingTest {
         require(vault.graduated(), "target did not graduate");
         require(vault.realEthReserve() == 0.99 ether, "wrong graduation reserve");
 
-        (bool success,) = address(vault).call{value: 0.01 ether}(abi.encodeCall(vault.buy, ()));
+        (bool success,) = address(vault).call{value: 0.01 ether}(abi.encodeCall(vault.buy, (0)));
         require(!success, "buy allowed after graduation");
 
-        (success,) = address(vault).call(abi.encodeCall(vault.sell, (1)));
+        (success,) = address(vault).call(abi.encodeCall(vault.sell, (1, 0)));
         require(!success, "sell allowed after graduation");
     }
 
