@@ -49,4 +49,54 @@ contract MintOSCurveMathTest {
     function sellTooManyTokens() external pure {
         MintOSCurveMath.quoteSell(2 ether, 100, 10 ether, 1_000 ether, 1 ether, 1 ether);
     }
+    /// @dev Fuzz the invariant-preserving buy rounding across a broad bounded range.
+    function testFuzzBuyRoundingNeverBreaksInvariant(
+        uint96 grossSeed,
+        uint96 virtualEthSeed,
+        uint96 virtualTokenSeed,
+        uint16 feeSeed
+    ) public pure {
+        uint256 gross = uint256(grossSeed) % 1e24 + 1;
+        uint256 virtualEth = uint256(virtualEthSeed) % 1e24 + 1;
+        uint256 virtualToken = uint256(virtualTokenSeed) % 1e24 + 1;
+        uint256 feeBps = uint256(feeSeed) % 10_000;
+
+        (, uint256 net, uint256 tokensOut) = MintOSCurveMath.quoteBuy(
+            gross, feeBps, virtualEth, virtualToken, virtualToken
+        );
+
+        uint256 nextVirtualEth = virtualEth + net;
+        uint256 nextVirtualToken = virtualToken - tokensOut;
+        require(tokensOut > 0 && tokensOut < virtualToken, "invalid buy output");
+        require(
+            nextVirtualEth * nextVirtualToken >= virtualEth * virtualToken,
+            "buy reduced invariant"
+        );
+    }
+
+    /// @dev Fuzz sell rounding and ensure the quote never exceeds real ETH custody.
+    function testFuzzSellRoundingPreservesInvariantAndSolvency(
+        uint96 virtualEthSeed,
+        uint96 virtualTokenSeed,
+        uint16 feeSeed
+    ) public pure {
+        uint256 virtualEth = uint256(virtualEthSeed) % 1e24 + 1;
+        uint256 virtualToken = uint256(virtualTokenSeed) % 1e24 + 1;
+        uint256 feeBps = uint256(feeSeed) % 10_000;
+        uint256 tokensIn = virtualToken;
+
+        (uint256 gross, uint256 fee, uint256 net) = MintOSCurveMath.quoteSell(
+            tokensIn, feeBps, virtualEth, virtualToken, tokensIn, virtualEth
+        );
+
+        uint256 nextVirtualToken = virtualToken + tokensIn;
+        uint256 nextVirtualEth = virtualEth - gross;
+        require(gross > 0 && gross <= virtualEth, "invalid sell gross output");
+        require(fee <= gross && net == gross - fee, "invalid sell fee accounting");
+        require(
+            nextVirtualEth * nextVirtualToken >= virtualEth * virtualToken,
+            "sell reduced invariant"
+        );
+    }
+
 }
