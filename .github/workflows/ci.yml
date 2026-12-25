@@ -1,0 +1,43 @@
+name: MintOS CI
+
+concurrency:
+  group: mintos-${{ github.ref }}
+  cancel-in-progress: false
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "feat/**"]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Setup Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Solidity contract tests
+        run: forge test -vv
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+      - name: Validate indexer script syntax
+        run: node --check scripts/index-base-launches.mjs
+      - name: Type check
+        run: npm run typecheck
+      - name: Bonding curve simulator tests
+        run: npm run test:simulator
+      - name: Lint
+        run: npm run lint
+      - name: Build
+        run: npm run build

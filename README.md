@@ -1,0 +1,121 @@
+# MintOS
+
+A fair-launch token launchpad and discovery marketplace, starting with Base.
+
+## Product rules
+
+- Base first; BNB Chain and Solana are planned, not enabled.
+- Fixed supply: 1,000,000,000 tokens per launch.
+- Fair launch: no presale and no creator/team allocation.
+- Token creation has no MintOS platform fee; creators pay their own network gas.
+- ETH-denominated bonding-curve trading on Base.
+- 1% platform fee on buys and sells.
+- Graduation is intended to be permissionless.
+- 100% of eligible net curve ETH is intended for DEX liquidity.
+- LP liquidity must be verifiably locked.
+- Public browsing requires no account; a wallet is needed only for on-chain actions.
+- Admin moderation controls MintOS listing visibility, never on-chain ownership.
+
+## Current development status
+
+**Development/testnet foundation only. No production contracts are deployed.**
+
+Implemented:
+- Responsive MintOS marketplace landing page with a Base Sepolia token-creation form.
+- Read-only marketplace view backed by indexed Supabase token listings; refreshes periodically and displays each token's name, symbol, creator and curve-vault address with a BaseScan link.
+- Base Sepolia launch indexer: scans confirmed `TokenCreated` logs in bounded block chunks, writes token projections idempotently, and checkpoints the last processed block in Supabase. The indexer is idle until deployment configuration is supplied.
+- Supabase token schema extended with curve-vault address and creation log index for launch provenance.
+- Base Sepolia wallet connection (injected wallets and Coinbase Wallet).
+- Typed factory ABI and wallet transaction flow, gated until a verified factory address is configured; shows transaction status and BaseScan link.
+- Multi-chain configuration registry (Base active; BNB and Solana planned).
+- Supabase schema for profiles, tokens, trades, token statistics, indexer cursors and moderator wallets.
+- Parameterized constant-product bonding-curve research simulator.
+- Interactive economics lab at `/simulator`, comparing virtual ETH reserves and graduation targets.
+- Fixed-supply ERC-20 token contract based on OpenZeppelin; 1 billion tokens are minted to the supplied curve-holder address, with no creator allocation or privileged mint function.
+- Permissionless creation-stage factory: deploys a dedicated vault and token, assigns the entire supply to that vault, and records creator/token/vault registry data.
+- Paginated on-chain token registry and validation for token name and symbol.
+- Configurable constant-product buy/sell vaults with 1% fees, separate fee accounting, exact 10 ETH test graduation threshold, reserve caps and post-graduation trade stop.\n- Factory fixes the initial virtual ETH reserve and fee recipient at deployment; the test configuration uses 1 ETH only in unit tests and is not approved as a deployment setting.
+- Foundry tests for fixed supply, decimals, initial allocation, transfers, factory registration, independent launches, pagination and metadata validation.
+- CI workflow for Solidity tests, dependency audit, type checking, simulator tests, lint and production build.
+
+Not yet implemented:
+- DEX graduation and LP lock integration.
+- DEX graduation and LP lock integration.
+- Historical trade/event indexer, price/volume statistics and searchable/paginated marketplace data.
+- Admin moderation interface.
+
+## Local development
+
+Requirements: Node.js 22 or newer and npm.
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Set the Supabase project URL and publishable key in `.env.local`. Set `NEXT_PUBLIC_MINTOS_FACTORY_ADDRESS` only after the factory has been deployed and verified on Base Sepolia. Until then, the creation form remains safely disabled. Never expose a Supabase service-role key, wallet private key or seed phrase in browser code.
+
+Useful checks:
+
+```bash
+npm run typecheck
+npm run test:simulator
+npm run lint
+npm run build
+```
+
+## Base Sepolia factory deployment (manual, testnet only)
+
+The repository includes a deployment script that refuses to run unless the connected chain ID is Base Sepolia (84532). It deploys the configured factory and trading vault system. This is testnet-only; DEX graduation and LP locking are not yet implemented.
+
+1. Install Foundry and create an encrypted local keystore account with `cast wallet import mintos-testnet-deployer`.
+2. Fund that account with Base Sepolia ETH from a testnet faucet.
+3. Set `BASE_SEPOLIA_RPC_URL`, `MINTOS_VIRTUAL_ETH_RESERVE` (in wei), and `MINTOS_FEE_RECIPIENT` in your local shell. The virtual reserve determines the initial price and must be deliberately selected; no production value is approved.
+4. From the repository root, run:
+
+```bash
+forge script contracts/script/DeployMintOS.s.sol:DeployMintOS --rpc-url "$BASE_SEPOLIA_RPC_URL" --account mintos-testnet-deployer --broadcast
+```
+
+5. Record the deployed factory address from the transaction receipt, verify the factory on BaseScan, and independently confirm its bytecode and ownership-free configuration.
+6. Only then set `NEXT_PUBLIC_MINTOS_FACTORY_ADDRESS` in the web app's deployment environment and redeploy the frontend.
+
+This script is not a mainnet deployment path. Never paste a private key or seed phrase into chat, source code, or frontend environment variables. Do not deploy until the testnet account and RPC are intentionally configured.
+
+## Architecture
+
+- **Web:** Next.js App Router, React, Wagmi and viem.
+- **Data:** Supabase Postgres stores indexed projections; the blockchain remains authoritative for token ownership, balances, reserves, trades and graduation.
+- **Contracts:** non-upgradeable Solidity token factory, ERC-20 and configurable bonding-curve vault; DEX graduation and LP lock remain future work.
+- **Indexing:** trusted chain indexer verifies receipts and logs before updating marketplace projections.
+- **Networks:** Base and BNB share EVM tooling but require separate deployments; Solana requires its own program and transaction adapter.
+
+## Economic model — research only
+
+The simulator uses integer arithmetic and virtual reserves. It is not production contract code and must not be used to quote or submit live trades.
+
+The initial Base Sepolia test graduation target is 10 ETH net. Virtual reserve / initial price, DEX choice, LP lock mechanism and unpaired-token treatment remain open. No mainnet economics are approved. The token amount paired with ETH must preserve the terminal curve price. Any unpaired token inventory requires an explicit, disclosed burn or lock policy.
+
+## Security and release gates
+
+1. Unit, fuzz, invariant and integration tests.
+2. Verify fee accounting, reserve solvency, rounding and reentrancy protections.
+3. Test DEX pool initialization and LP position locking.
+4. Independent smart-contract security review.
+5. Base Sepolia end-to-end testing.
+6. Mainnet deployment only after explicit approval.
+
+
+## Base Sepolia launch indexer
+
+The launch indexer is intentionally read-only against the chain and writes only the public token projection in Supabase. It indexes factory `TokenCreated` events after the configured deployment block, waits for confirmations, scans bounded block ranges, and checkpoints progress. Duplicate events are ignored by the database unique key, so reruns do not overwrite moderator visibility decisions.
+
+Required GitHub Actions configuration (add only after the factory has been deployed and verified):
+
+- Secrets: `BASE_SEPOLIA_RPC_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`.
+- Repository variables: `MINTOS_FACTORY_ADDRESS`, `MINTOS_INDEXER_START_BLOCK` (the factory deployment block).
+
+Optional runtime tuning: `MINTOS_INDEXER_CONFIRMATIONS` (default 5), `MINTOS_INDEXER_CHUNK_SIZE` (default 1,000 blocks), and `MINTOS_INDEXER_MAX_BLOCKS_PER_RUN` (default 10,000 blocks).
+
+Run locally with `npm run indexer:base` after exporting those variables. The GitHub Actions workflow can be started manually; its scheduled five-minute runs become active when the workflow is present on the repository's default branch. If configuration is missing, it exits safely without contacting the chain or database. Never put the service-role key in a `NEXT_PUBLIC_*` variable or commit it to the repository.

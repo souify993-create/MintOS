@@ -1,0 +1,141 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { Search } from "lucide-react";
+import Link from "next/link";
+import { createSupabaseBrowserClient } from "@/lib/supabase";
+
+type TokenListing = {
+  token_address: string;
+  vault_address: string | null;
+  creator_address: string;
+  name: string;
+  symbol: string;
+  created_at: string;
+};
+
+const PAGE_SIZE = 50;
+
+function short(value?: string | null) {
+  return value ? value.slice(0, 6) + "…" + value.slice(-4) : "—";
+}
+
+export function TokenMarket() {
+  const supabase = useMemo(() => createSupabaseBrowserClient(), []);
+  const [tokens, setTokens] = useState<TokenListing[]>([]);
+  const [loading, setLoading] = useState(Boolean(supabase));
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [hasMore, setHasMore] = useState(false);
+  const [offset, setOffset] = useState(0);
+  const [error, setError] = useState<string | null>(null);
+  const [search, setSearch] = useState("");
+
+  useEffect(() => {
+    if (!supabase) return;
+
+    let active = true;
+    const load = async () => {
+      let query = supabase
+        .from("tokens")
+        .select("token_address,vault_address,creator_address,name,symbol,created_at")
+        .eq("chain_key", "base")
+        .eq("is_listed", true)
+        .in("status", ["active", "graduating", "graduated"]);
+
+      const term = search.trim().replace(/[,%()]/g, "");
+      if (term) query = query.or(`name.ilike.%${term}%,symbol.ilike.%${term}%`);
+
+      const { data, error: queryError } = await query
+        .order("created_at", { ascending: false })
+        .range(offset, offset + PAGE_SIZE - 1);
+
+      if (!active) return;
+      if (queryError) {
+        setError(queryError.message);
+      } else {
+        const rows = (data ?? []) as TokenListing[];
+        setError(null);
+        setHasMore(rows.length === PAGE_SIZE);
+        if (offset === 0) setTokens(rows);
+        else {
+          setTokens((current) => {
+            const known = new Set(current.map((token) => token.token_address));
+            return [...current, ...rows.filter((token) => !known.has(token.token_address))];
+          });
+        }
+      }
+      setLoading(false);
+      setLoadingMore(false);
+    };
+
+    void load();
+    const interval = offset === 0 ? window.setInterval(() => void load(), 15_000) : null;
+    return () => {
+      active = false;
+      if (interval) window.clearInterval(interval);
+    };
+  }, [supabase, search, offset]);
+
+  const changeSearch = (value: string) => {
+    setSearch(value);
+    setOffset(0);
+    setTokens([]);
+    setError(null);
+    setHasMore(false);
+    setLoading(Boolean(supabase));
+  };
+
+  const loadMore = () => {
+    if (!loadingMore && hasMore) {
+      setLoadingMore(true);
+      setOffset((current) => current + PAGE_SIZE);
+    }
+  };
+
+  return (
+    <>
+      <div className="market-toolbar">
+        <div className="market-tabs">
+          <button className="filter-tab selected" type="button">New</button>
+          <button className="filter-tab" type="button" disabled title="Trending becomes available when on-chain trade data is indexed">Trending</button>
+          <button className="filter-tab" type="button" disabled title="Graduation progress becomes available when bonding-curve trading is live">Graduating</button>
+        </div>
+        <label className="search-field">
+          <Search size={16} />
+          <input value={search} onChange={(event) => changeSearch(event.target.value)} placeholder="Search tokens" aria-label="Search tokens" />
+        </label>
+      </div>
+
+      {!supabase ? (
+        <div className="empty-market"><strong>Marketplace preview</strong><p>Connect the MintOS Supabase project to load indexed Base Sepolia launches.</p><a href="#create">Prepare your first launch →</a></div>
+      ) : null}
+      {supabase && loading && tokens.length === 0 ? (
+        <div className="empty-market"><strong>Loading indexed launches…</strong><p>Reading verified token listings from the MintOS database.</p></div>
+      ) : null}
+      {supabase && !loading && error && tokens.length === 0 ? (
+        <div className="empty-market"><strong>Could not load token listings.</strong><p>{error.slice(0, 180)}</p></div>
+      ) : null}
+      {supabase && !loading && !error && tokens.length === 0 ? (
+        <div className="empty-market"><strong>{search.trim() ? "No matching tokens." : "The market is warming up."}</strong><p>{search.trim() ? "Try another name or ticker." : <>No indexed Base launches yet.<br />New factory launches appear here after the indexer confirms them.</>}</p>{!search.trim() ? <a href="#create">Prepare your first launch →</a> : null}</div>
+      ) : null}
+      {supabase && tokens.length > 0 ? (
+        <div className="live-token-list">
+          {tokens.map((token) => (
+            <article className="live-token-row" key={token.token_address}>
+              <Link className="live-token-identity live-token-detail-link" href={"/token/" + token.token_address}>
+                <span className="live-token-avatar">{token.symbol.slice(0, 1) || "?"}</span>
+                <span><strong>{token.name}</strong><small>{token.symbol}</small></span>
+              </Link>
+              <div className="live-token-address"><small>CREATOR</small><code>{short(token.creator_address)}</code></div>
+              <div className="live-token-address"><small>CURVE VAULT</small><code>{short(token.vault_address)}</code></div>
+              <a className="token-explorer-link" href={`https://sepolia.basescan.org/token/${token.token_address}`} target="_blank" rel="noreferrer">BaseScan ↗</a>
+            </article>
+          ))}
+          <p className="market-data-note">Showing {tokens.length} indexed Base Sepolia launches. On-chain data remains authoritative.</p>
+          {error ? <p className="market-data-note" role="status">Refresh failed. Showing the last successfully loaded listings.</p> : null}
+          {hasMore ? <button className="primary-button" type="button" onClick={loadMore} disabled={loadingMore}>{loadingMore ? "Loading…" : "Load more tokens"}</button> : null}
+        </div>
+      ) : null}
+    </>
+  );
+}
