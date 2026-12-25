@@ -31,6 +31,8 @@ jobs:
         run: forge test -vv
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
+      - name: Validate indexer script syntax
+        run: node --check scripts/index-base-launches.mjs
       - name: Type check
         run: npm run typecheck
       - name: Bonding curve simulator tests
