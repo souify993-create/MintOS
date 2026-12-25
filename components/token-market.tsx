@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { Search } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase";
 
 type TokenListing = {
@@ -21,6 +22,7 @@ export function TokenMarket() {
   const [tokens, setTokens] = useState<TokenListing[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [search, setSearch] = useState("");
 
   useEffect(() => {
     if (!supabase) {
@@ -76,6 +78,6 @@ export function TokenMarket() {
         <a className="token-explorer-link" href={`https://sepolia.basescan.org/token/${token.token_address}`} target="_blank" rel="noreferrer">BaseScan ↗</a>
       </article>
     ))}
-    <p className="market-data-note">Showing the latest {tokens.length} indexed Base Sepolia launches. On-chain data remains authoritative.</p>
+    <p className="market-data-note">Showing {visibleTokens.length} of {tokens.length} indexed Base Sepolia launches. On-chain data remains authoritative.</p>
   </div>;
 }
