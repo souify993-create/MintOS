@@ -3,7 +3,7 @@
 create or replace function public.refresh_mintos_token_stats()
 returns trigger
 language plpgsql
-security definer
+security invoker
 set search_path = ''
 as $$
 declare
