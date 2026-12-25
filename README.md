@@ -1,33 +1,81 @@
 # MintOS
 
-A multi-chain token launchpad and bonding-curve marketplace.
+A fair-launch token launchpad and discovery marketplace, starting with Base.
 
-## Product direction
+## Product rules
 
-- Base first; BNB Chain and Solana are planned network adapters.
-- Open token creation with a fixed 1,000,000,000 token supply.
-- Fair launches: no creator allocation or presale.
+- Base first; BNB Chain and Solana are planned, not enabled.
+- Fixed supply: 1,000,000,000 tokens per launch.
+- Fair launch: no presale and no creator/team allocation.
+- Token creation has no MintOS platform fee; creators pay their own network gas.
 - ETH-denominated bonding-curve trading on Base.
 - 1% platform fee on buys and sells.
-- Permissionless graduation to a Base DEX with locked liquidity.
-- Public marketplace; wallet connection is only required for on-chain actions.
-- Admin moderation affects MintOS listing visibility, never token ownership.
+- Graduation is intended to be permissionless.
+- 100% of eligible net curve ETH is intended for DEX liquidity.
+- LP liquidity must be verifiably locked.
+- Public browsing requires no account; a wallet is needed only for on-chain actions.
+- Admin moderation controls MintOS listing visibility, never on-chain ownership.
 
-## Development safety
+## Current development status
 
-The first release is developed and tested on Base Sepolia. Mainnet deployment, real-money trading, liquidity migration, and fee collection are out of scope until simulations, contract tests, and an independent security review are complete.
+**Development/testnet foundation only. No production contracts are deployed.**
+
+Implemented:
+- Responsive MintOS marketplace landing page.
+- Base Sepolia wallet connection (injected wallets and Coinbase Wallet).
+- Multi-chain configuration registry (Base active; BNB and Solana planned).
+- Supabase schema for profiles, tokens, trades, token statistics, indexer cursors and moderator wallets.
+- Parameterized constant-product bonding-curve research simulator.
+- Interactive economics lab at `/simulator`, comparing virtual ETH reserves and graduation targets.
+- CI workflow for dependency audit, type checking, simulator tests, lint and production build.
+
+Not yet implemented:
+- Solidity factory, token and bonding-curve contracts.
+- On-chain creation and trading.
+- Chain event indexer and live marketplace data.
+- DEX graduation and LP lock integration.
+- Admin moderation interface.
+
+## Local development
+
+Requirements: Node.js 22 or newer and npm.
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Set the Supabase project URL and publishable key in `.env.local`. Never expose a Supabase service-role key, wallet private key or seed phrase in browser code.
+
+Useful checks:
+
+```bash
+npm run typecheck
+npm run test:simulator
+npm run lint
+npm run build
+```
 
 ## Architecture
 
-- Next.js application for discovery, token pages, creation, and admin moderation.
-- Supabase Postgres for indexed metadata, listings, trades, and aggregate statistics.
-- Solidity contracts for the Base token factory, fixed-supply ERC-20 tokens, bonding curves, and graduation.
-- Chain-specific adapters so BNB Chain and Solana can be added without pretending their execution models are identical.
+- **Web:** Next.js App Router, React, Wagmi and viem.
+- **Data:** Supabase Postgres stores indexed projections; the blockchain remains authoritative for token ownership, balances, reserves, trades and graduation.
+- **Contracts:** planned non-upgradeable Solidity token factory, ERC-20, curve controller, fee accounting and graduation coordinator.
+- **Indexing:** trusted chain indexer verifies receipts and logs before updating marketplace projections.
+- **Networks:** Base and BNB share EVM tooling but require separate deployments; Solana requires its own program and transaction adapter.
 
-## Important economic parameters
+## Economic model — research only
 
-The graduation threshold and bonding-curve parameters remain intentionally unset until simulation results are reviewed. Liquidity migration must account for all user liabilities and fees before allocating 100% of eligible net curve ETH to the DEX liquidity position.
+The simulator uses integer arithmetic and virtual reserves. It is not production contract code and must not be used to quote or submit live trades.
 
-## Status
+The graduation target and curve constants remain intentionally undecided until scenario outputs and edge cases are reviewed. The token amount paired with ETH must preserve the terminal curve price. Any unpaired token inventory requires an explicit, disclosed burn or lock policy.
 
-Initial project setup. No production smart contracts have been deployed.
+## Security and release gates
+
+1. Unit, fuzz, invariant and integration tests.
+2. Verify fee accounting, reserve solvency, rounding and reentrancy protections.
+3. Test DEX pool initialization and LP position locking.
+4. Independent smart-contract security review.
+5. Base Sepolia end-to-end testing.
+6. Mainnet deployment only after explicit approval.
