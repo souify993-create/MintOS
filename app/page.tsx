@@ -1,7 +1,8 @@
+import { WalletButton } from "@/components/wallet-button";
 import {
   ArrowDownUp, ArrowRight, ArrowUpRight, BadgeCheck, BarChart3, ChevronDown,
   CircleHelp, Compass, Flame, Globe2, Menu, Plus, Search, ShieldCheck,
-  Sparkles, Wallet, Zap
+  Sparkles,, Zap
 } from "lucide-react";
 
 const networks = [
