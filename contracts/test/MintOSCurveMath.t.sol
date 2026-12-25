@@ -99,4 +99,49 @@ contract MintOSCurveMathTest {
         );
     }
 
+    function testBuyRejectsInsufficientTokenInventory() public {
+        (bool success,) = address(this).call(abi.encodeCall(this.buyWithInsufficientInventory, ()));
+        require(!success, "buy exceeded vault inventory");
+    }
+
+    function buyWithInsufficientInventory() external pure {
+        MintOSCurveMath.quoteBuy(1 ether, 100, 10 ether, 1_000 ether, 1);
+    }
+
+    function testSellRejectsInsufficientEthReserve() public {
+        (bool success,) = address(this).call(abi.encodeCall(this.sellWithInsufficientReserve, ()));
+        require(!success, "sell exceeded ETH reserve");
+    }
+
+    function sellWithInsufficientReserve() external pure {
+        MintOSCurveMath.quoteSell(50 ether, 100, 11 ether, 1_000 ether, 50 ether, 0.1 ether);
+    }
+
+    function testBuyRejectsZeroAmount() public {
+        (bool success,) = address(this).call(abi.encodeCall(this.buyWithZeroAmount, ()));
+        require(!success, "zero-amount buy accepted");
+    }
+
+    function buyWithZeroAmount() external pure {
+        MintOSCurveMath.quoteBuy(0, 100, 10 ether, 1_000 ether, 1_000 ether);
+    }
+
+    function testSellRejectsZeroAmount() public {
+        (bool success,) = address(this).call(abi.encodeCall(this.sellWithZeroAmount, ()));
+        require(!success, "zero-amount sell accepted");
+    }
+
+    function sellWithZeroAmount() external pure {
+        MintOSCurveMath.quoteSell(0, 100, 10 ether, 1_000 ether, 0, 1 ether);
+    }
+
+    function testBuyRejectsZeroVirtualReserve() public {
+        (bool success,) = address(this).call(abi.encodeCall(this.buyWithZeroReserve, ()));
+        require(!success, "zero virtual reserve accepted");
+    }
+
+    function buyWithZeroReserve() external pure {
+        MintOSCurveMath.quoteBuy(1 ether, 100, 0, 1_000 ether, 1_000 ether);
+    }
+
 }
