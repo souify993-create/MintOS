@@ -16,6 +16,23 @@ type CreateTokenFormProps = {
   factoryAddress?: string;
 };
 
+function friendlyTransactionError(message?: string) {
+  const value = message?.toLowerCase() ?? "";
+  if (value.includes("user rejected") || value.includes("user denied")) {
+    return "You cancelled the transaction in your wallet.";
+  }
+  if (value.includes("insufficient funds")) {
+    return "Your wallet does not have enough testnet ETH to pay gas.";
+  }
+  if (value.includes("chain") || value.includes("network")) {
+    return "Your wallet is on the wrong network. Switch to Base Sepolia and try again.";
+  }
+  if (value.includes("reverted") || value.includes("execution")) {
+    return "The transaction was rejected by the contract. Check the token details and try again.";
+  }
+  return "The transaction could not be completed. Check your wallet and network, then try again.";
+}
+
 export function CreateTokenForm({ factoryAddress }: CreateTokenFormProps) {
   const [name, setName] = useState("");
   const [symbol, setSymbol] = useState("");
@@ -95,7 +112,7 @@ export function CreateTokenForm({ factoryAddress }: CreateTokenFormProps) {
 
       {!isConnected && configuredAddress && <p className="create-token-hint">Connect your wallet to create a token.</p>}
       {hash && <div className="create-token-result"><span>{isConfirmed ? <CheckCircle2 size={16} /> : <LoaderCircle size={16} className="spin-icon" />}{isConfirmed ? "Transaction confirmed" : "Transaction submitted"}</span><a href={`https://sepolia.basescan.org/tx/${hash}`} target="_blank" rel="noreferrer">View transaction <ArrowUpRight size={13} /></a></div>}
-      {(error || receiptError) && <p className="create-token-error">{(error || receiptError)?.message}</p>}
+      {(error || receiptError) && <p className="create-token-error">{friendlyTransactionError((error || receiptError)?.message)}</p>}
       <p className="create-token-footnote">MintOS charges no creation fee. You pay Base Sepolia testnet gas only. This creation-only contract does not enable trading yet.</p>
     </div>
   );
