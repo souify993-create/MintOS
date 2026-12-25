@@ -12,8 +12,14 @@ contract MintOSExternalCreator {
     }
 }
 
+interface VmMintOSFactoryTest {
+    function deal(address account, uint256 newBalance) external;
+}
+
 /// @dev Plain Foundry tests; intentionally no test-framework dependency.
 contract MintOSFactoryTest {
+    VmMintOSFactoryTest private constant vm =
+        VmMintOSFactoryTest(address(uint160(uint256(keccak256("hevm cheat code")))));
     function testPermissionlessCreationAssignsAllSupplyToVault() public {
         MintOSFactory factory = new MintOSFactory();
         (address tokenAddress, address vaultAddress) = factory.createToken("MintOS Demo", "MDEMO");
@@ -30,6 +36,17 @@ contract MintOSFactoryTest {
         require(token.totalSupply() == 1_000_000_000 ether, "wrong supply");
         require(token.balanceOf(vaultAddress) == token.totalSupply(), "vault lacks full supply");
         require(token.balanceOf(address(this)) == 0, "creator received allocation");
+    }
+
+    function testFactoryCreatedVaultRejectsUnexpectedEth() public {
+        MintOSFactory factory = new MintOSFactory();
+        (, address vaultAddress) = factory.createToken("No ETH Vault", "NEV");
+        MintOSCurveVault vault = MintOSCurveVault(vaultAddress);
+        vm.deal(address(this), 1 wei);
+
+        (bool success,) = vaultAddress.call{value: 1 wei}("");
+        require(!success, "factory vault accepted ETH before trading exists");
+        require(address(vault).balance == 0, "factory vault unexpectedly holds ETH");
     }
 
     function testAnyExternalAccountCanCreateAndIsRecordedAsCreator() public {
