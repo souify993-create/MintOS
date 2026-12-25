@@ -3,6 +3,27 @@ import type { Abi } from "viem";
 export const MINTOS_FACTORY_ABI = [
   {
     type: "function",
+    name: "getTokens",
+    stateMutability: "view",
+    inputs: [{ name: "offset", type: "uint256" }, { name: "limit", type: "uint256" }],
+    outputs: [{ name: "page", type: "address[]" }]
+  },
+  {
+    type: "function",
+    name: "creatorOf",
+    stateMutability: "view",
+    inputs: [{ name: "token", type: "address" }],
+    outputs: [{ type: "address" }]
+  },
+  {
+    type: "function",
+    name: "curveVaultOf",
+    stateMutability: "view",
+    inputs: [{ name: "token", type: "address" }],
+    outputs: [{ type: "address" }]
+  },
+  {
+    type: "function",
     name: "createToken",
     stateMutability: "nonpayable",
     inputs: [
