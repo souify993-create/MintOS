@@ -20,12 +20,13 @@ interface VmMintOSFactoryTest {
 contract MintOSFactoryTest {
     VmMintOSFactoryTest private constant vm =
         VmMintOSFactoryTest(address(uint160(uint256(keccak256("hevm cheat code")))));
+
     function testPermissionlessCreationAssignsAllSupplyToVault() public {
         MintOSFactory factory = new MintOSFactory(1 ether, address(this));
         (address tokenAddress, address vaultAddress) = factory.createToken("MintOS Demo", "MDEMO");
 
         MintOSToken token = MintOSToken(tokenAddress);
-        MintOSCurveVault vault = MintOSCurveVault(vaultAddress);
+        MintOSCurveVault vault = MintOSCurveVault(payable(vaultAddress));
 
         require(factory.totalLaunches() == 1, "launch not counted");
         require(factory.isMintOSToken(tokenAddress), "token not registered");
@@ -41,7 +42,7 @@ contract MintOSFactoryTest {
     function testFactoryCreatedVaultRejectsUnexpectedEth() public {
         MintOSFactory factory = new MintOSFactory(1 ether, address(this));
         (, address vaultAddress) = factory.createToken("No ETH Vault", "NEV");
-        MintOSCurveVault vault = MintOSCurveVault(vaultAddress);
+        MintOSCurveVault vault = MintOSCurveVault(payable(vaultAddress));
         vm.deal(address(this), 1 wei);
 
         (bool success,) = vaultAddress.call{value: 1 wei}("");
