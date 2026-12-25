@@ -23,7 +23,7 @@ export default function Home() {
         </nav>
         <div className="top-actions">
           <a className="create-link" href="#create"><Plus size={16} /> Create token</a>
-          <button className="wallet-button" type="button" disabled title="Wallet connection is being implemented"><Wallet size={16} /> Connect wallet</button>
+          <WalletButton />
           <button className="mobile-menu" aria-label="Open menu" type="button"><Menu size={20} /></button>
         </div>
       </header>
