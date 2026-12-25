@@ -22,6 +22,7 @@ A fair-launch token launchpad and discovery marketplace, starting with Base.
 
 Implemented:
 - Responsive MintOS marketplace landing page with a Base Sepolia token-creation form.
+- Read-only live marketplace registry: fetches the first 50 launches from the configured Base Sepolia factory and reads each token's name, symbol, creator and curve-vault address; refreshes periodically and links to BaseScan.
 - Base Sepolia wallet connection (injected wallets and Coinbase Wallet).
 - Typed factory ABI and wallet transaction flow, gated until a verified factory address is configured; shows transaction status and BaseScan link.
 - Multi-chain configuration registry (Base active; BNB and Solana planned).
@@ -38,7 +39,7 @@ Implemented:
 Not yet implemented:
 - Bonding-curve buy/sell contracts and on-chain trading.
 - DEX graduation and LP lock integration.
-- Chain event indexer and live marketplace data.
+- Historical trade/event indexer, price/volume statistics and searchable/paginated marketplace data.
 - Admin moderation interface.
 
 ## Local development
