@@ -27,7 +27,9 @@ Implemented:
 - Supabase schema for profiles, tokens, trades, token statistics, indexer cursors and moderator wallets.
 - Parameterized constant-product bonding-curve research simulator.
 - Interactive economics lab at `/simulator`, comparing virtual ETH reserves and graduation targets.
-- Fixed-supply ERC-20 token contract based on OpenZeppelin; 1 billion tokens are minted to the supplied curve-holder address, with no creator allocation or privileged mint function.\n- Foundry tests for fixed supply, decimals, initial allocation, transfers and zero-address rejection.\n- CI workflow for Solidity tests, dependency audit, type checking, simulator tests, lint and production build.
+- Fixed-supply ERC-20 token contract based on OpenZeppelin; 1 billion tokens are minted to the supplied curve-holder address, with no creator allocation or privileged mint function.
+- Foundry tests for fixed supply, decimals, initial allocation, transfers and zero-address rejection.
+- CI workflow for Solidity tests, dependency audit, type checking, simulator tests, lint and production build.
 
 Not yet implemented:
 - Permissionless token factory and production bonding-curve contracts (token contract foundation exists; factory and trading are not implemented).
