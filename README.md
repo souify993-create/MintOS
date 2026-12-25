@@ -39,7 +39,6 @@ Not yet implemented:
 - Bonding-curve buy/sell contracts and on-chain trading.
 - DEX graduation and LP lock integration.
 - Chain event indexer and live marketplace data.
-- DEX graduation and LP lock integration.
 - Admin moderation interface.
 
 ## Local development
@@ -62,6 +61,24 @@ npm run test:simulator
 npm run lint
 npm run build
 ```
+
+## Base Sepolia factory deployment (manual, testnet only)
+
+The repository includes a deployment script that refuses to run unless the connected chain ID is Base Sepolia (84532). It deploys only the current creation-stage factory; it does not enable trading.
+
+1. Install Foundry and create an encrypted local keystore account with `cast wallet import mintos-testnet-deployer`.
+2. Fund that account with Base Sepolia ETH from a testnet faucet.
+3. Set `BASE_SEPOLIA_RPC_URL` in your local shell (do not commit it).
+4. From the repository root, run:
+
+```bash
+forge script contracts/script/DeployMintOS.s.sol:DeployMintOS --rpc-url "$BASE_SEPOLIA_RPC_URL" --account mintos-testnet-deployer --broadcast
+```
+
+5. Record the deployed factory address from the transaction receipt, verify the factory on BaseScan, and independently confirm its bytecode and ownership-free configuration.
+6. Only then set `NEXT_PUBLIC_MINTOS_FACTORY_ADDRESS` in the web app's deployment environment and redeploy the frontend.
+
+This script is not a mainnet deployment path. Never paste a private key or seed phrase into chat, source code, or frontend environment variables. Do not deploy until the testnet account and RPC are intentionally configured.
 
 ## Architecture
 
