@@ -1,6 +1,6 @@
 # MintOS bonding-curve economics simulation
 
-**Status: research model only — no curve constants or graduation target are approved.**
+**Status: research model only — 10 ETH is selected as the initial Base Sepolia test target. No mainnet economics are approved.**
 
 The current simulator in `lib/bonding-curve-sim.ts` models a constant-product curve with virtual reserves. It is a calculation aid, not production smart-contract code and not a quote source for live trades.
 
@@ -11,7 +11,7 @@ The current simulator in `lib/bonding-curve-sim.ts` models a constant-product cu
 - Trading fee: 1% on buys and sells.
 - Base trading asset: ETH (WETH may be used by DEX integrations).
 - Token creation has no MintOS platform fee; creators still pay network gas.
-- Graduation threshold remains undecided.
+- Initial Base Sepolia test graduation threshold: 10 ETH of net curve ETH. This is a test configuration only.
 - At graduation, 100% of eligible net curve ETH is intended for DEX liquidity.
 - Liquidity position must be locked using a verifiable mechanism.
 
@@ -60,7 +60,7 @@ Compare, at minimum:
 - A buy that crosses the graduation threshold.
 - Repeated buy/sell cycles around the threshold.
 
-No numeric parameter is final until the outputs and edge cases are reviewed.
+The 10 ETH target is for Base Sepolia testing only. Virtual ETH reserve and initial price remain unselected; no numeric curve configuration is approved for mainnet.
 
 ## Important migration accounting
 

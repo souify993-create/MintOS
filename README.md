@@ -95,7 +95,7 @@ This script is not a mainnet deployment path. Never paste a private key or seed 
 
 The simulator uses integer arithmetic and virtual reserves. It is not production contract code and must not be used to quote or submit live trades.
 
-The graduation target and curve constants remain intentionally undecided until scenario outputs and edge cases are reviewed. The token amount paired with ETH must preserve the terminal curve price. Any unpaired token inventory requires an explicit, disclosed burn or lock policy.
+The initial Base Sepolia test graduation target is 10 ETH net. Virtual reserve / initial price, DEX choice, LP lock mechanism and unpaired-token treatment remain open. No mainnet economics are approved. The token amount paired with ETH must preserve the terminal curve price. Any unpaired token inventory requires an explicit, disclosed burn or lock policy.
 
 ## Security and release gates
 

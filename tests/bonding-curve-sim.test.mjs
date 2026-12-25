@@ -136,3 +136,27 @@ test("buy and sell fees are tracked separately from the real curve reserve", () 
     buy.nextState.realEthReserve - sell.grossEthOut
   );
 });
+
+
+test("10 ETH Base Sepolia target graduates exactly and keeps fees outside liquidity", () => {
+  const target = 10n * ETH;
+  const initial = createInitialCurveState({
+    virtualEthReserve: ETH,
+    virtualTokenReserve: SUPPLY,
+    realTokenInventory: SUPPLY,
+    feeBps: FEE_BPS,
+    graduationTargetNetEth: target
+  });
+
+  // 10.101010101010101010 ETH gross less the rounded 1% fee is exactly 10 ETH net.
+  const buy = quoteBuy(initial, 10_101_010_101_010_101_010n, FEE_BPS, target);
+  assert.equal(buy.nextState.realEthReserve, target);
+  assert.equal(buy.nextState.graduated, true);
+  assert.equal(buy.nextState.platformFeesCollected, 101_010_101_010_101_010n);
+
+  const graduation = quoteGraduation(buy.nextState);
+  assert.equal(graduation.ethToLiquidity, target);
+  assert.equal(graduation.remainingPlatformFees, buy.nextState.platformFeesCollected);
+  assert.ok(graduation.tokensToLiquidity > 0n);
+  assert.ok(graduation.tokensToLiquidity <= buy.nextState.realTokenInventory);
+});

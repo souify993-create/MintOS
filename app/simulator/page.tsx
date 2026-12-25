@@ -191,7 +191,7 @@ export default function SimulatorPage() {
 
       <section className="sim-warning">
         <strong>Important: research model only</strong>
-        <p>This simplified constant-product model does not yet represent per-wallet balances, slippage limits, transaction ordering, MEV, gas costs, DEX pool fees or liquidity-lock mechanics. The unpaired token balance still needs an explicit burn or lock decision. No graduation target or curve parameter has been approved.</p>
+        <p>This simplified constant-product model does not yet represent per-wallet balances, slippage limits, transaction ordering, MEV, gas costs, DEX pool fees or liquidity-lock mechanics. The initial Base Sepolia test target is 10 ETH net. The virtual reserve, DEX, LP lock and unpaired-token treatment still need decisions before trading contracts are deployed. No mainnet economics are approved.</p>
       </section>
       <footer className="sim-footer">MINTOS · BASE FIRST · FAIR LAUNCH BY DESIGN</footer>
     </main>
