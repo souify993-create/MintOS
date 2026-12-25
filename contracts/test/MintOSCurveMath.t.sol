@@ -61,9 +61,11 @@ contract MintOSCurveMathTest {
         uint256 virtualToken = uint256(virtualTokenSeed) % 1e18 + 1e18;
         uint256 feeBps = uint256(feeSeed) % 10_000;
 
-        (, uint256 net, uint256 tokensOut) = MintOSCurveMath.quoteBuy(
+        (uint256 fee, uint256 net, uint256 tokensOut) = MintOSCurveMath.quoteBuy(
             gross, feeBps, virtualEth, virtualToken, virtualToken
         );
+        require(fee + net == gross, "buy fee accounting mismatch");
+        require(fee <= gross && net > 0, "invalid buy fee split");
 
         uint256 nextVirtualEth = virtualEth + net;
         uint256 nextVirtualToken = virtualToken - tokensOut;
@@ -93,6 +95,7 @@ contract MintOSCurveMathTest {
         uint256 nextVirtualEth = virtualEth - gross;
         require(gross > 0 && gross <= virtualEth, "invalid sell gross output");
         require(fee <= gross && net == gross - fee, "invalid sell fee accounting");
+        require(fee + net == gross, "sell proceeds do not reconcile");
         require(
             nextVirtualEth * nextVirtualToken >= virtualEth * virtualToken,
             "sell reduced invariant"
