@@ -43,6 +43,12 @@ function assertPositive(value: bigint, label: string) {
   if (value <= 0n) throw new Error(`${label} must be greater than zero`);
 }
 
+function assertFee(feeBps: bigint) {
+  if (feeBps < 0n || feeBps >= BPS_DENOMINATOR) {
+    throw new Error("Fee must be between 0 and 9,999 basis points");
+  }
+}
+
 export function createInitialCurveState(parameters: CurveParameters): CurveState {
   assertPositive(parameters.virtualEthReserve, "Virtual ETH reserve");
   assertPositive(parameters.virtualTokenReserve, "Virtual token reserve");
@@ -76,10 +82,14 @@ export function quoteBuy(
   graduationTargetNetEth: bigint
 ): BuyQuote {
   if (state.graduated) throw new Error("Curve has graduated");
+  assertFee(feeBps);
   assertPositive(grossEthIn, "ETH input");
   const fee = (grossEthIn * feeBps) / BPS_DENOMINATOR;
   const net = grossEthIn - fee;
   assertPositive(net, "Net ETH input");
+  if (state.realEthReserve + net > graduationTargetNetEth) {
+    throw new Error("Buy exceeds remaining graduation capacity");
+  }
 
   const invariant = state.virtualEthReserve * state.virtualTokenReserve;
   const nextVirtualEth = state.virtualEthReserve + net;
@@ -107,6 +117,7 @@ export function quoteSell(
   feeBps: bigint
 ): SellQuote {
   if (state.graduated) throw new Error("Curve has graduated");
+  assertFee(feeBps);
   assertPositive(tokensIn, "Token input");
   if (tokensIn > state.tokensSold) throw new Error("Sell exceeds tokens previously sold by the curve");
 
