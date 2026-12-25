@@ -22,8 +22,8 @@ A fair-launch token launchpad and discovery marketplace, starting with Base.
 
 Implemented:
 - Responsive MintOS marketplace landing page with a Base Sepolia token-creation form.
-- Read-only live marketplace registry: fetches the first 50 launches from the configured Base Sepolia factory and reads each token's name, symbol, creator and curve-vault address; refreshes periodically and links to BaseScan.
-- Base Sepolia launch indexer foundation: scans confirmed `TokenCreated` logs in bounded block chunks, writes token projections idempotently, and checkpoints the last processed block in Supabase.
+- Read-only marketplace view backed by indexed Supabase token listings; refreshes periodically and displays each token's name, symbol, creator and curve-vault address with a BaseScan link.
+- Base Sepolia launch indexer: scans confirmed `TokenCreated` logs in bounded block chunks, writes token projections idempotently, and checkpoints the last processed block in Supabase. The indexer is idle until deployment configuration is supplied.
 - Supabase token schema extended with curve-vault address and creation log index for launch provenance.
 - Base Sepolia wallet connection (injected wallets and Coinbase Wallet).
 - Typed factory ABI and wallet transaction flow, gated until a verified factory address is configured; shows transaction status and BaseScan link.
