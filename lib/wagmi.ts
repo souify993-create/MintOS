@@ -1,4 +1,5 @@
-import { createConfig, http, injected, coinbaseWallet, walletConnect } from "wagmi";
+import { createConfig, http } from "wagmi";
+import { injected, coinbaseWallet, walletConnect } from "wagmi/connectors";
 import { baseSepolia } from "wagmi/chains";
 
 const walletConnectProjectId = process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID;
