@@ -59,25 +59,55 @@ export function TokenMarket() {
     };
   }, [supabase]);
 
-  if (!supabase) {
-    return <div className="empty-market"><strong>Marketplace preview</strong><p>Connect the MintOS Supabase project to load indexed Base Sepolia launches.</p><a href="#create">Prepare your first launch →</a></div>;
-  }
-  if (loading) return <div className="empty-market"><strong>Loading indexed launches…</strong><p>Reading verified token listings from the MintOS database.</p></div>;
-  if (error) return <div className="empty-market"><strong>Could not load token listings.</strong><p>{error.slice(0, 180)}</p></div>;
-  if (tokens.length === 0) return <div className="empty-market"><strong>The market is warming up.</strong><p>No indexed Base launches yet.<br />New factory launches appear here after the indexer confirms them.</p><a href="#create">Prepare your first launch →</a></div>;
+  const visibleTokens = tokens.filter((token) =>
+    `${token.name} ${token.symbol}`.toLowerCase().includes(search.trim().toLowerCase())
+  );
 
-  return <div className="live-token-list">
-    {tokens.map((token) => (
-      <article className="live-token-row" key={token.token_address}>
-        <div className="live-token-identity">
-          <span className="live-token-avatar">{token.symbol.slice(0, 1) || "?"}</span>
-          <span><strong>{token.name}</strong><small>{token.symbol}</small></span>
+  return (
+    <>
+      <div className="market-toolbar">
+        <div className="market-tabs">
+          <button className="filter-tab selected" type="button">New</button>
+          <button className="filter-tab" type="button" disabled title="Trending becomes available when on-chain trade data is indexed">Trending</button>
+          <button className="filter-tab" type="button" disabled title="Graduation progress becomes available when bonding-curve trading is live">Graduating</button>
         </div>
-        <div className="live-token-address"><small>CREATOR</small><code>{short(token.creator_address)}</code></div>
-        <div className="live-token-address"><small>CURVE VAULT</small><code>{short(token.vault_address)}</code></div>
-        <a className="token-explorer-link" href={`https://sepolia.basescan.org/token/${token.token_address}`} target="_blank" rel="noreferrer">BaseScan ↗</a>
-      </article>
-    ))}
-    <p className="market-data-note">Showing {visibleTokens.length} of {tokens.length} indexed Base Sepolia launches. On-chain data remains authoritative.</p>
-  </div>;
+        <label className="search-field">
+          <Search size={16} />
+          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search tokens" aria-label="Search tokens" />
+        </label>
+      </div>
+
+      {!supabase ? (
+        <div className="empty-market"><strong>Marketplace preview</strong><p>Connect the MintOS Supabase project to load indexed Base Sepolia launches.</p><a href="#create">Prepare your first launch →</a></div>
+      ) : null}
+      {supabase && loading ? (
+        <div className="empty-market"><strong>Loading indexed launches…</strong><p>Reading verified token listings from the MintOS database.</p></div>
+      ) : null}
+      {supabase && !loading && error ? (
+        <div className="empty-market"><strong>Could not load token listings.</strong><p>{error.slice(0, 180)}</p></div>
+      ) : null}
+      {supabase && !loading && !error && tokens.length === 0 ? (
+        <div className="empty-market"><strong>The market is warming up.</strong><p>No indexed Base launches yet.<br />New factory launches appear here after the indexer confirms them.</p><a href="#create">Prepare your first launch →</a></div>
+      ) : null}
+      {supabase && !loading && !error && tokens.length > 0 && visibleTokens.length === 0 ? (
+        <div className="empty-market"><strong>No matching tokens.</strong><p>Try another name or ticker.</p></div>
+      ) : null}
+      {supabase && !loading && !error && visibleTokens.length > 0 ? (
+        <div className="live-token-list">
+          {visibleTokens.map((token) => (
+            <article className="live-token-row" key={token.token_address}>
+              <div className="live-token-identity">
+                <span className="live-token-avatar">{token.symbol.slice(0, 1) || "?"}</span>
+                <span><strong>{token.name}</strong><small>{token.symbol}</small></span>
+              </div>
+              <div className="live-token-address"><small>CREATOR</small><code>{short(token.creator_address)}</code></div>
+              <div className="live-token-address"><small>CURVE VAULT</small><code>{short(token.vault_address)}</code></div>
+              <a className="token-explorer-link" href={`https://sepolia.basescan.org/token/${token.token_address}`} target="_blank" rel="noreferrer">BaseScan ↗</a>
+            </article>
+          ))}
+          <p className="market-data-note">Showing {visibleTokens.length} of {tokens.length} indexed Base Sepolia launches. On-chain data remains authoritative.</p>
+        </div>
+      ) : null}
+    </>
+  );
 }
