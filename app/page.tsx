@@ -20,6 +20,7 @@ export default function Home() {
         <nav className="desktop-nav" aria-label="Main navigation">
           <a className="nav-link active" href="#discover"><Compass size={16} /> Discover</a>
           <a className="nav-link" href="#how-it-works">How it works</a>
+          <a className="nav-link" href="/simulator">Economics lab</a>
           <a className="nav-link" href="#networks">Networks <ChevronDown size={14} /></a>
         </nav>
         <div className="top-actions">
