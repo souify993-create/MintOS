@@ -37,6 +37,15 @@ const soldEvent = parseAbiItem(
   "event Sold(address indexed seller, uint256 tokensIn, uint256 grossEthOut, uint256 fee, uint256 netEthOut, uint256 realEthReserve)"
 );
 
+async function mapInBatches(items, batchSize, mapper) {
+  const results = [];
+  for (let offset = 0; offset < items.length; offset += batchSize) {
+    const batch = items.slice(offset, offset + batchSize);
+    results.push(...await Promise.all(batch.map(mapper)));
+  }
+  return results;
+}
+
 const client = createPublicClient({
   chain: baseSepolia,
   transport: http(process.env.BASE_SEPOLIA_RPC_URL),
@@ -143,14 +152,14 @@ if (nextBlock > runEnd) {
       typeof row.vault_address === "string" && /^0x[0-9a-fA-F]{40}$/.test(row.vault_address)
     );
     const tokenByVault = new Map(vaultRecords.map((row) => [row.vault_address.toLowerCase(), row]));
-    const tradeLogs = (await Promise.all(vaultRecords.map(async (record) => {
+    const tradeLogs = (await mapInBatches(vaultRecords, 10, async (record) => {
       const address = record.vault_address.toLowerCase();
       const [buys, sells] = await Promise.all([
         client.getLogs({ address, event: boughtEvent, fromBlock: nextBlock, toBlock }),
         client.getLogs({ address, event: soldEvent, fromBlock: nextBlock, toBlock }),
       ]);
       return [...buys, ...sells];
-    }))).flat().sort((a, b) => {
+    })).flat().sort((a, b) => {
       const blockOrder = Number(a.blockNumber ?? 0n) - Number(b.blockNumber ?? 0n);
       return blockOrder || Number(a.logIndex ?? 0) - Number(b.logIndex ?? 0);
     });
