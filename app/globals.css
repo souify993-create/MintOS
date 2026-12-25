@@ -43,7 +43,7 @@
 
 
 .live-token-list { display: grid; gap: 10px; }
-.live-token-row { display: grid; grid-template-columns: minmax(155px, 1.35fr) minmax(100px, .75fr) repeat(3, minmax(90px, .7fr)) auto; align-items: center; gap: 14px; padding: 17px 20px; border: 1px solid var(--line, #252936); border-radius: 14px; background: rgba(255,255,255,.025); }
+.live-token-row { display: grid; grid-template-columns: minmax(155px, 1.35fr) repeat(4, minmax(90px, .7fr)) auto; align-items: center; gap: 14px; padding: 17px 20px; border: 1px solid var(--line, #252936); border-radius: 14px; background: rgba(255,255,255,.025); }
 .live-token-identity { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .live-token-identity > span:last-child { display: grid; gap: 4px; min-width: 0; }
 .live-token-identity strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
