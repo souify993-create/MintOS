@@ -102,7 +102,7 @@ export default function SimulatorPage() {
   const result = useMemo(() => {
     try {
       return simulate(virtualEth, target);
-    } catch (cause) {
+    } catch {
       return null;
     }
   }, [virtualEth, target]);
@@ -125,7 +125,6 @@ export default function SimulatorPage() {
 
   function updateTarget(value: string) {
     setTarget(value);
-    setError("");
   }
 
   return (
