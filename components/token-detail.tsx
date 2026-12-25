@@ -13,7 +13,7 @@ function native(v:string|null|undefined){if(v==null)return"—";const n=Number(v
 export function TokenDetail({address}:{address:string}){
  const supabase=useMemo(()=>createSupabaseBrowserClient(),[]);
  const [token,setToken]=useState<Token|null>(null),[stats,setStats]=useState<Stats|null>(null),[trades,setTrades]=useState<Trade[]>([]);
- const [loading,setLoading]=useState(Boolean(supabase)),[error,setError]=useState<string|null>(null),[dataWarning,setDataWarning]=useState<string|null>(null);
+ const [loading,setLoading]=useState(Boolean(supabase)),[error,setError]=useState<string|null>(null),[dataWarning,setDataWarning]=useState<string|null>(null),[retryCount,setRetryCount]=useState(0);
  useEffect(()=>{if(!supabase||!isAddress(address))return;let active=true;
  const load=async()=>{
   const {data:t,error:e}=await supabase.from("tokens").select("id,token_address,vault_address,creator_address,name,symbol,description,decimals,total_supply_raw,creation_tx_hash,created_at").eq("chain_key","base").eq("token_address",address.toLowerCase()).eq("is_listed",true).in("status",["active","graduating","graduated"]).maybeSingle();
@@ -22,12 +22,12 @@ export function TokenDetail({address}:{address:string}){
   if(!active)return;const warnings:string[]=[];if(s.error)warnings.push("Market statistics are temporarily unavailable.");else setStats(s.data as Stats|null);if(tr.error)warnings.push("Recent trades are temporarily unavailable.");else setTrades((tr.data??[]) as Trade[]);setDataWarning(warnings.length?warnings.join(" "):null);setLoading(false);
  };
  void load();const timer=window.setInterval(()=>void load(),20000);return()=>{active=false;window.clearInterval(timer);};
- },[supabase,address]);
+ },[supabase,address,retryCount]);
  return <main className="site-shell token-detail-shell">
   <header className="topbar"><Link className="brand" href="/"><span className="brand-mark"><span/></span><span>mint<span className="brand-os">os</span></span></Link><Link className="token-back-link" href="/"><ArrowLeft size={15}/> Back to market</Link></header>
   {!isAddress(address)?<section className="token-state"><h1>Invalid token address</h1><p>The URL does not contain a valid EVM address.</p></section>:null}
   {isAddress(address)&&loading?<section className="token-state"><h1>Loading token…</h1><p>Fetching indexed Base Sepolia data.</p></section>:null}
-  {isAddress(address)&&!loading&&error&&!token?<section className="token-state"><h1>Could not load token data</h1><p>{error}</p></section>:null}
+  {isAddress(address)&&!loading&&error&&!token?<section className="token-state"><h1>Could not load token data</h1><p>{error}</p><button className="primary-button" type="button" onClick={()=>{setError(null);setLoading(true);setRetryCount((count)=>count+1);}}>Try again</button></section>:null}
   {isAddress(address)&&!loading&&!error&&!token?<section className="token-state"><h1>Token not found</h1><p>This token is not listed in the MintOS Base marketplace.</p><Link className="primary-button" href="/">Return to market</Link></section>:null}
   {token&&!loading?<><section className="token-detail-hero"><div className="token-detail-identity"><span className="token-detail-avatar">{token.symbol.slice(0,1)||"?"}</span><div><span className="eyebrow">BASE SEPOLIA TOKEN</span><h1>{token.name} <span>{"$"+token.symbol}</span></h1><p>{token.description||"A token launched through the MintOS fair-launch factory."}</p></div></div><span className="token-verified"><ShieldCheck size={14}/> Factory-indexed</span></section>
   <section className="token-stat-grid"><article><small>PRICE</small><strong>{native(stats?.price_native)}</strong><span>Latest indexed snapshot</span></article><article><small>MARKET CAP</small><strong>{native(stats?.market_cap_native)}</strong><span>Indexed snapshot only</span></article><article><small>24H VOLUME</small><strong>{native(stats?.volume_24h_native)}</strong><span>{stats?.trades_24h??0} indexed trades</span></article><article><small>24H TRADERS</small><strong>{stats?.unique_traders_24h??"—"}</strong><span>Unique wallet addresses</span></article></section>
