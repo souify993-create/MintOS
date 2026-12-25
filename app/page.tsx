@@ -67,7 +67,7 @@ export default function Home() {
         </div>
         <div className="table-wrap">
           <div className="token-table-head"><span>TOKEN</span><span>PRICE</span><span>24H VOLUME</span><span>MARKET CAP</span><span>PROGRESS</span><span /></div>
-          <TokenMarket factoryAddress={process.env.NEXT_PUBLIC_MINTOS_FACTORY_ADDRESS} />
+          <TokenMarket />
         </div>
         <div className="market-footnote"><span><CircleHelp size={14} /> Token data is indexed from on-chain events.</span><span>Testnet preview <i className="status-indicator" /></span></div>
       </section>
