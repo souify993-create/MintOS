@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Connection, PublicKey } from "@solana/web3.js";
-import { useConnector, useWalletConnectUri } from "@solana/connector/react";
+import { useConnector, useWalletConnectUri, type WalletConnectorId } from "@solana/connector/react";
 import { QRCodeSVG } from "qrcode.react";
 import { ChevronDown, Copy, ExternalLink, LogOut, Wallet, X } from "lucide-react";
 
@@ -54,7 +54,7 @@ export function SolanaWalletButton() {
     if (uri) setShowPairing(true);
   }, [uri]);
 
-  async function connect(id: string) {
+  async function connect(id: WalletConnectorId) {
     try {
       setError("");
       setConnectingId(id);
