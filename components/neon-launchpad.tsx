@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Menu, X, ArrowDownUp, ArrowLeftRight, ChartNoAxesCombined, ChevronRight, Coins, Flame, History, ImagePlus, LayoutDashboard, Rocket, Settings, Wallet, Zap } from "lucide-react";
+import { Menu, X, ArrowDownUp, ArrowLeftRight, ChartNoAxesCombined, ChevronRight, Coins, Flame, History, ImagePlus, LayoutDashboard, Rocket, Settings, Zap } from "lucide-react";
 import { useAccount, useBalance } from "wagmi";
 import { BrandLogo } from "@/components/brand-logo";
 import { WalletButton } from "@/components/wallet-button";
@@ -21,7 +21,7 @@ export function NeonLaunchpad() {
   const [historyCount, setHistoryCount] = useState(0);
 
   useEffect(() => {
-    if (!supabase || !address) { setCreated([]); setHistoryCount(0); return; }
+    if (!supabase || !address) return;
     let active = true;
     const load = async () => {
       const [tokens, trades] = await Promise.all([

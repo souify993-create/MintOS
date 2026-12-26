@@ -660,3 +660,68 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
  .neon-bottom-nav button.active{color:#ff4c60}.neon-bottom-nav button.active svg{filter:drop-shadow(0 0 6px #ff405b)}
 }
 @media(max-width:360px){.neon-wallet-mini{max-width:130px;overflow:hidden}.neon-network{font-size:6px}.neon-tab-pills button{padding:6px 7px;font-size:7px}}
+
+
+/* Final neon reference cleanup: keep every screen on the same black/red system. */
+.neon-brand-row .brand-symbol,.neon-footer .brand-symbol{color:#ff4057;filter:drop-shadow(0 0 7px #ff354b88)}
+.neon-brand-row .brand-mint,.neon-brand-row .brand-os,.neon-footer .brand-mint,.neon-footer .brand-os{color:#ff4057!important}
+.neon-wallet-action .wallet-button{min-width:0!important;width:auto!important;max-width:156px;padding:8px 10px!important;gap:6px!important;font-size:9px!important;white-space:nowrap}
+.neon-wallet-action .wallet-button svg{width:13px;height:13px}
+.neon-market-panel .live-token-row{background:linear-gradient(110deg,#171116,#100d12)!important;border:1px solid #54232d!important;border-radius:9px!important;margin:9px 0!important;padding:12px!important;box-shadow:inset 0 1px #ffffff08!important}
+.neon-market-panel .live-token-address{background:transparent!important;border:0!important;padding:0!important}
+.neon-market-panel .live-token-identity strong,.neon-market-panel .live-token-address strong{color:#f5e9ec!important}
+.neon-market-panel .live-token-identity small,.neon-market-panel .live-token-address small{color:#a99299!important}
+.neon-market-panel .live-token-avatar{background-color:#2b141c!important;border-color:#a83c4b!important;color:#fff!important}
+.neon-market-panel .market-data-note{color:#a38b93!important}
+.neon-market-panel .search-field{background:#171116!important;border-color:#65303b!important;color:#ff7885!important}
+.neon-market-panel .search-field input{color:#fff!important}
+.neon-market-panel .filter-tab{color:#bcaab0!important}
+.neon-market-panel .filter-tab.selected{color:#ff6575!important}
+.neon-market-panel .filter-tab:disabled{opacity:.55}
+.token-detail-shell{background:transparent!important;color:#f8f1f3!important}
+.token-detail-shell .mintos-topbar{background:#09080b!important;border-color:#48212b!important}
+.token-detail-shell .mintos-topbar .brand-mint,.token-detail-shell .mintos-topbar .brand-os{color:#ff4057!important}
+.token-detail-shell .mintos-topbar .brand-symbol{color:#ff4057!important}
+.token-detail-shell .mintos-topbar .mobile-menu{background:#171116!important;border-color:#65303b!important;color:#ff6575!important}
+.token-detail-shell .mintos-topbar .wallet-button{background:#a80f25!important;border:1px solid #ff4b5d!important;color:#fff!important;border-radius:7px!important;max-width:142px!important;padding:8px 9px!important;font-size:9px!important;gap:5px!important;white-space:nowrap}
+.token-detail-shell .mobile-nav-panel{background:#120d12!important;border-color:#57232e!important}
+.token-detail-shell .mobile-nav-panel a{color:#f1dce2!important}
+.token-detail-shell .adsterra-slot{background:linear-gradient(145deg,#151015,#100c11)!important;border:1px solid #57232e!important;box-shadow:0 0 20px #f52b4210!important}
+.token-detail-shell .adsterra-kicker{color:#a58d95!important}
+.token-detail-shell .adsterra-placeholder{background:linear-gradient(100deg,#260d15,#6e1024 65%,#a80f25)!important}
+.token-detail-shell .adsterra-live span{color:#b99fa7!important}
+.token-detail-shell .token-detail-hero{padding-top:30px}
+.token-detail-shell .token-detail-identity h1{color:#fff!important}
+.token-detail-shell .token-detail-identity h1 span{color:#ff5266!important}
+.token-detail-shell .token-detail-identity p{color:#b6a4aa!important}
+.token-detail-shell .token-detail-avatar{background-color:#27131b!important;border-color:#b33a4d!important;color:#fff!important}
+.token-detail-shell .token-verified{background:#241018!important;border-color:#79303d!important;color:#ff8290!important}
+.token-detail-shell .token-stat-grid article,.token-detail-shell .token-detail-panel,.token-detail-shell .token-chart-panel,.token-detail-shell .curve-trade-panel{background:linear-gradient(145deg,#171217,#100e12)!important;border-color:#57232e!important;box-shadow:0 0 20px #f52b4210!important}
+.token-detail-shell .token-stat-grid small,.token-detail-shell .token-detail-panel dt,.token-detail-shell .token-chart-label,.token-detail-shell .token-chart-note,.token-detail-shell .token-chart-foot{color:#a89199!important}
+.token-detail-shell .token-stat-grid strong,.token-detail-shell .token-detail-panel dd,.token-detail-shell .token-panel-heading h2,.token-detail-shell .token-chart-current{color:#f8f1f3!important}
+.token-detail-shell .token-chart-ranges{background:#171116!important;border-color:#57232e!important}
+.token-detail-shell .token-chart-ranges button{color:#c6aeb6!important}
+.token-detail-shell .token-chart-ranges button.selected{background:#b90f29!important;color:#fff!important}
+.token-detail-shell .curve-trade-side{background:#171116!important;border-color:#57232e!important}
+.token-detail-shell .curve-trade-side label,.token-detail-shell .curve-trade-side label span,.token-detail-shell .curve-trade-muted,.token-detail-shell .curve-trade-balance{color:#bba5ad!important}
+.token-detail-shell .curve-trade-side input{background:#211419!important;border-color:#71313c!important;color:#fff!important}
+.token-detail-shell .curve-trade-quote{border-color:#57232e!important;color:#bba5ad!important}
+.token-detail-shell .curve-trade-quote strong{color:#fff!important}
+.token-detail-shell .curve-wallet-balances>div,.token-detail-shell .wallet-balance-card{background:#1b1218!important;border-color:#57232e!important}
+.token-detail-shell .curve-wallet-balances span,.token-detail-shell .wallet-balance-card span{color:#b99fa7!important}
+.token-detail-shell .curve-wallet-balances strong,.token-detail-shell .wallet-balance-card strong{color:#fff!important}
+.token-detail-shell .wallet-menu{background:#130e13!important;border-color:#57232e!important}
+.token-detail-shell .wallet-menu-heading,.token-detail-shell .wallet-address{color:#fff!important}
+.token-detail-shell .wallet-menu-note,.token-detail-shell .wallet-menu-foot{color:#b99fa7!important}
+.token-detail-shell .wallet-menu-item{background:#211419!important;border-color:#57232e!important;color:#f4e5e9!important}
+.token-detail-shell .token-detail-disclaimer,.token-detail-shell .token-data-warning{color:#a58d95!important}
+@media(max-width:700px){
+ .neon-wallet-action{top:73px!important;right:0!important}
+ .neon-wallet-action .wallet-button{max-width:132px!important;padding:7px 8px!important;font-size:8px!important}
+ .neon-wallet-action .wallet-button svg{width:11px;height:11px}
+ .token-detail-shell .mintos-topbar{min-height:62px!important}
+ .token-detail-shell .mintos-topbar .wallet-button{max-width:126px!important;padding:7px 8px!important;font-size:8px!important}
+ .token-detail-shell .adsterra-slot{margin-bottom:24px!important}
+ .token-detail-shell .token-stat-grid article{min-width:0}
+ .token-detail-shell .token-stat-grid strong{font-size:clamp(15px,4.2vw,22px)!important;overflow-wrap:anywhere}
+}
