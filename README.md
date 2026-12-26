@@ -4,7 +4,7 @@ A fair-launch token launchpad and discovery marketplace, starting with Base.
 
 ## Product rules
 
-- Base first; BNB Chain and Solana are planned, not enabled.
+- Base Sepolia EVM flow remains available; Solana Mainnet wallet connection (Phantom and Solflare) is enabled as the first Solana integration milestone.\n- Solana SPL token creation, metadata, indexing, bonding-curve trading and DEX graduation are not enabled yet.
 - Fixed supply: 1,000,000,000 tokens per launch.
 - Fair launch: no presale and no creator/team allocation.
 - Token creation has no MintOS platform fee; creators pay their own network gas.
@@ -18,14 +18,14 @@ A fair-launch token launchpad and discovery marketplace, starting with Base.
 
 ## Current development status
 
-**Development/testnet foundation only. No production contracts are deployed.**
+**Development foundation only. Base trading is testnet-only. Solana Mainnet is wallet-connect only at this stage; no Solana token transactions are enabled.**
 
 Implemented:
 - Responsive MintOS marketplace landing page with a Base Sepolia token-creation form.
 - Marketplace view backed by indexed Supabase token listings; refreshes periodically and displays token price, 24-hour volume, market cap and graduation progress alongside BaseScan links.
 - Base Sepolia launch indexer: scans confirmed `TokenCreated` logs in bounded block chunks, writes token projections idempotently, and checkpoints the last processed block in Supabase. The indexer is idle until deployment configuration is supplied.
 - Supabase token schema extended with curve-vault address and creation log index for launch provenance.
-- Base Sepolia wallet connection (injected wallets and Coinbase Wallet).
+- Base Sepolia wallet connection (injected wallets and Coinbase Wallet).\n- Solana Mainnet wallet connection for Phantom and Solflare, including SOL balance display and a Base/Solana network selector.
 - Typed factory ABI and wallet transaction flow, gated until a verified factory address is configured; shows transaction status and BaseScan link.
 - Multi-chain configuration registry (Base active; BNB and Solana planned).
 - Supabase schema for profiles, tokens, trades, token statistics, indexer cursors and moderator wallets.
