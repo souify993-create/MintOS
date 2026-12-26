@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Connection, PublicKey } from "@solana/web3.js";
 import { useConnector, useWalletConnectUri, type WalletConnectorId } from "@solana/connector/react";
 import { QRCodeSVG } from "qrcode.react";
-import { ChevronDown, Copy, ExternalLink, LogOut, Wallet, X } from "lucide-react";
+import { ChevronDown, Copy, LogOut, Wallet, X } from "lucide-react";
 
 const MAINNET_RPC = "https://solana-mainnet.infura.io/v3/5cd36f697d3b42dc957a4549ebfd9fc0";
 const connection = new Connection(MAINNET_RPC, "confirmed");
@@ -71,12 +71,6 @@ export function SolanaWalletButton() {
       setError("");
       setConnectingId(id);
       setOpen(false);
-      if (id === "wallet-standard:walletconnect" && mobile) {
-        clearUri();
-        setShowPairing(true);
-        setConnectingId("");
-        return;
-      }
       if (id === "wallet-standard:walletconnect") setShowPairing(true);
       await connectWallet(id);
       setShowPairing(false);
@@ -92,6 +86,7 @@ export function SolanaWalletButton() {
     try {
       setError("");
       setPendingMobileWallet(target);
+      setShowPairing(true);
       const walletConnect = connectors.find((item) => item.id === "wallet-standard:walletconnect");
       if (!walletConnect) throw new Error("WalletConnect is unavailable. Please try again.");
       await connectWallet(walletConnect.id);
@@ -124,6 +119,8 @@ export function SolanaWalletButton() {
   }
 
   const mobile = isMobileBrowser();
+  const metaMaskConnector = connectors.find((item) => item.name.toLowerCase().includes("metamask"));
+  const trustWalletConnector = connectors.find((item) => item.id === "wallet-standard:walletconnect");
 
   return (
     <>
@@ -141,9 +138,16 @@ export function SolanaWalletButton() {
           </> : <>
             <div className="wallet-menu-heading">Connect to Solana Mainnet</div>
             {mobile ? <>
-              <button className="wallet-menu-item" disabled={isConnecting || Boolean(pendingMobileWallet)} onClick={() => { setOpen(false); setShowPairing(true); setError(""); }}><span className="wallet-choice-name"><Wallet size={16}/>MetaMask</span><span>Connect</span></button>
-              <button className="wallet-menu-item" disabled={isConnecting || Boolean(pendingMobileWallet)} onClick={() => { setOpen(false); setShowPairing(true); setError(""); }}><span className="wallet-choice-name"><Wallet size={16}/>Trust Wallet</span><span>Connect</span></button>
-              <p className="wallet-menu-note">Choose your wallet in the next step.</p>
+              {metaMaskConnector ? (
+                <button className="wallet-menu-item" disabled={isConnecting} onClick={() => void connect(metaMaskConnector.id)}>
+                  <span className="wallet-choice-name">{metaMaskConnector.icon ? <img src={metaMaskConnector.icon} alt="" width={20} height={20}/> : <Wallet size={16}/>} MetaMask</span>
+                  <span>{connectingId === metaMaskConnector.id ? "Connecting…" : "Connect"}</span>
+                </button>
+              ) : <p className="wallet-menu-note">MetaMask is initializing. Reopen this menu in a moment.</p>}
+              <button className="wallet-menu-item" disabled={isConnecting || Boolean(pendingMobileWallet) || !trustWalletConnector} onClick={() => { setOpen(false); void startMobileWalletConnect("trust"); }}>
+                <span className="wallet-choice-name">{trustWalletConnector?.icon ? <img src={trustWalletConnector.icon} alt="" width={20} height={20}/> : <Wallet size={16}/>} Trust Wallet</span>
+                <span>{pendingMobileWallet === "trust" ? "Connecting…" : "Connect"}</span>
+              </button>
             </> : <>
               {connectors.map((item) => (
                 <button className="wallet-menu-item" key={item.id} disabled={!item.ready || isConnecting} onClick={() => void connect(item.id)}>
@@ -170,12 +174,8 @@ export function SolanaWalletButton() {
             <div>Detected connector IDs: {connectors.length ? connectors.map((item) => item.id).join(", ") : "none"}</div>
           </div>
           {mobile ? <>
-            <p>Choose a wallet installed on this phone. Approve the connection in the wallet, then return to MintOS.</p>
-            {pendingMobileWallet ? <p className="walletconnect-wait">Preparing {pendingMobileWallet === "metamask" ? "MetaMask" : "Trust Wallet"} connection…</p> : <>
-              <button className="walletconnect-open-wallet" type="button" onClick={() => void startMobileWalletConnect("metamask")}><Wallet size={16}/>Continue with MetaMask<ExternalLink size={14}/></button>
-              <button className="walletconnect-open-wallet secondary" type="button" onClick={() => void startMobileWalletConnect("trust")}><Wallet size={16}/>Continue with Trust Wallet<ExternalLink size={14}/></button>
-              <p className="walletconnect-hint">Choose the wallet app you want to use. MintOS will open it to approve the connection.</p>
-            </>}
+            <p>Approve the connection in Trust Wallet, then return to MintOS.</p>
+            {pendingMobileWallet ? <p className="walletconnect-wait">Preparing Trust Wallet connection…</p> : <p className="walletconnect-hint">Select Trust Wallet from the connection menu.</p>}
           </> : <>
             <p>Scan this code with MetaMask, Trust Wallet, or another compatible wallet.</p>
             {uri ? <div className="walletconnect-qr"><QRCodeSVG value={uri} size={220} level="M"/></div> : <p className="walletconnect-wait">Preparing QR code…</p>}
