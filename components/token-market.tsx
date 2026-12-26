@@ -21,7 +21,18 @@ function short(value?: string | null) {
   return value ? value.slice(0, 6) + "…" + value.slice(-4) : "—";
 }
 
-function price(value?: string | number | null) {\n  if (value == null) return "—";\n  const amount = Number(value);\n  return Number.isFinite(amount) ? amount.toLocaleString(undefined, { minimumFractionDigits: amount > 0 && amount < 0.000001 ? 9 : 0, maximumFractionDigits: 12 }) + " ETH" : "—";\n}\n\nfunction eth(value?: string | number | null) {
+function price(value?: string | number | null) {
+  if (value == null) return "—";
+  const amount = Number(value);
+  return Number.isFinite(amount)
+    ? amount.toLocaleString(undefined, {
+        minimumFractionDigits: amount > 0 && amount < 0.000001 ? 9 : 0,
+        maximumFractionDigits: 12,
+      }) + " ETH"
+    : "—";
+}
+
+function eth(value?: string | number | null) {
   if (value == null) return "—";
   const amount = Number(value);
   return Number.isFinite(amount) ? amount.toLocaleString(undefined, { maximumFractionDigits: 5 }) + " ETH" : "—";
