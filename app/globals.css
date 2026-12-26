@@ -166,3 +166,161 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(74,111,160,.13),transpare
 .primary-button:hover{box-shadow:0 10px 32px #b5f36b30}
 .footer{border-top-color:#293648}
 @media(max-width:700px){.topbar{position:sticky;top:0}.hero{padding-top:43px}.market-section{padding-top:55px}.create-banner{padding:24px 19px;border-radius:12px}}
+
+
+/* MintOS UX pass — clearer hierarchy, touch targets and responsive market cards */
+:root {
+  --line: #263447;
+  --panel: #121c29;
+  --panel-2: #172334;
+  --muted: #9aa8ba;
+}
+::selection { background: #b5f36b55; color: #fff; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+.topbar { min-height: 72px; }
+.wallet-button { min-height: 42px; opacity: 1; transition: border-color .18s ease, background .18s ease; }
+.wallet-button:hover { border-color: #8ba0ba; background: #1b2939; }
+.hero { padding-top: 58px; padding-bottom: 48px; }
+.hero-description { max-width: 470px; }
+.hero-proof { flex-wrap: wrap; row-gap: 10px; }
+.network-card { min-height: 66px; }
+.market-section { padding-bottom: 64px; }
+.section-heading { margin-bottom: 22px; }
+.section-heading h2 { line-height: 1.12; }
+.market-toolbar { gap: 14px; }
+.filter-tab { min-height: 40px; }
+.search-field { min-height: 38px; }
+.table-wrap { padding: 10px; }
+.token-table-head { border-radius: 9px; }
+.live-token-list { gap: 9px; padding: 10px 0 4px; }
+.live-token-row {
+  min-height: 76px;
+  border-radius: 12px;
+  border-color: #2b3b50;
+  background: linear-gradient(110deg, rgba(24,36,52,.92), rgba(15,23,34,.92));
+  transition: border-color .18s ease, transform .18s ease, background .18s ease;
+}
+.live-token-row:hover {
+  border-color: #71849e;
+  background: linear-gradient(110deg, rgba(31,47,66,.98), rgba(17,27,40,.98));
+  transform: translateY(-1px);
+}
+.live-token-avatar { background: linear-gradient(145deg,#334d70,#1b2c42); color: #d7e8ff; border: 1px solid #59769b66; }
+.live-token-identity strong { font-size: 12px; }
+.live-token-address strong { font-size: 11px; }
+.token-explorer-link { color: #b5f36b; font-weight: 700; }
+.market-data-note { line-height: 1.6; }
+.empty-market { min-height: 230px; padding: 28px 18px; }
+.create-banner { gap: 20px; }
+.banner-form-wrap { width: min(100%, 470px); margin-left: auto; z-index: 1; }
+.create-token-panel { width: 100%; border: 1px solid #35465b; border-radius: 12px; background: rgba(9,15,23,.7); }
+.create-token-form input { min-height: 44px; }
+.create-token-submit { min-height: 44px; }
+.steps-grid { gap: 12px; }
+.step-card { min-height: 190px; }
+.footer { flex-wrap: wrap; padding: 22px 0; row-gap: 14px; }
+.token-detail-hero { gap: 14px; }
+.token-stat-grid article { min-height: 120px; }
+.token-stat-grid strong { line-height: 1.25; }
+.token-chart-panel { overflow: hidden; }
+.token-chart-ranges button { min-height: 32px; }
+.curve-trade-panel { box-shadow: 0 18px 45px #0002; }
+.curve-trade-side input { min-height: 46px; }
+.curve-trade-side .primary-button { min-height: 44px; }
+.token-detail-panel dl>div { min-height: 43px; }
+.wallet-menu { backdrop-filter: blur(16px); }
+
+@media (max-width: 1000px) {
+  .site-shell { padding-left: 28px; padding-right: 28px; }
+  .topbar { gap: 24px; }
+  .desktop-nav { gap: 20px; }
+  .hero { grid-template-columns: 1fr .85fr; }
+  .hero-art { transform: scale(.9); }
+  .network-strip { align-items: flex-start; }
+  .network-card { padding: 10px; }
+  .live-token-row { grid-template-columns: minmax(145px,1.25fr) repeat(4,minmax(82px,.7fr)) auto; gap: 9px; padding: 14px; }
+  .live-token-address strong { font-size: 10px; }
+}
+@media (max-width: 700px) {
+  .site-shell { padding-left: 16px; padding-right: 16px; }
+  .topbar { min-height: 64px; }
+  .hero { padding: 38px 0 28px; }
+  .hero h1 { font-size: clamp(48px, 13vw, 58px); }
+  .hero-art { height: 250px; margin: 0 -12px; transform: scale(.82); }
+  .network-strip { padding: 20px 0; }
+  .market-section { padding: 48px 0 42px; }
+  .section-heading { gap: 10px; }
+  .section-heading h2 { font-size: 28px; }
+  .section-heading p { max-width: 245px; }
+  .market-toolbar { align-items: stretch; flex-direction: column; margin-top: 24px; }
+  .market-tabs { gap: 22px; }
+  .search-field { width: 100%; margin: 0; }
+  .search-field input { flex: 1; width: 100%; min-height: 22px; font-size: 12px; }
+  .table-wrap { padding: 8px; }
+  .token-table-head { display: none; }
+  .live-token-list { gap: 10px; padding-top: 2px; }
+  .live-token-row {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+    padding: 12px;
+    border-radius: 12px;
+  }
+  .live-token-identity { grid-column: 1 / -1; padding: 2px 2px 8px; }
+  .live-token-avatar { width: 42px; height: 42px; flex-basis: 42px; }
+  .live-token-identity strong { font-size: 13px; }
+  .live-token-identity small { font-size: 10px; }
+  .live-token-address {
+    display: grid;
+    grid-column: auto;
+    justify-content: stretch;
+    gap: 6px;
+    min-height: 55px;
+    padding: 9px 10px;
+    border: 1px solid #29394d;
+    border-radius: 9px;
+    background: rgba(5,11,19,.38);
+  }
+  .live-token-address small { font: 9px 'DM Mono',monospace; letter-spacing: .7px; }
+  .live-token-address strong { white-space: normal; overflow-wrap: anywhere; font-size: 11px; }
+  .token-explorer-link { grid-column: 1 / -1; grid-row: auto; justify-self: end; padding: 5px 2px 0; }
+  .create-banner { display: grid; grid-template-columns: 42px minmax(0,1fr); gap: 13px; padding: 20px 14px; }
+  .banner-copy h2 { font-size: 21px; }
+  .banner-copy p { line-height: 1.65; }
+  .banner-form-wrap { grid-column: 1 / -1; width: 100%; margin: 3px 0 0; }
+  .create-token-panel { padding: 14px; }
+  .create-token-form { grid-template-columns: 1fr; }
+  .create-token-form label { min-width: 0; }
+  .create-token-form input { width: 100%; }
+  .create-token-submit { grid-column: 1; }
+  .steps-section { padding: 52px 0 48px; }
+  .steps-grid { grid-template-columns: 1fr; gap: 9px; margin-top: 22px; }
+  .step-card { min-height: 0; padding: 18px; }
+  .step-icon { margin-bottom: 13px; }
+  .step-card p { max-width: none; }
+  .footer { gap: 12px; }
+  .footer>div { width: 100%; margin-left: 0; order: 3; flex-wrap: wrap; }
+  .footer small { margin-left: auto; }
+  .token-detail-shell { padding-left: 16px; padding-right: 16px; }
+  .token-detail-actions { gap: 7px; }
+  .token-detail-actions .token-back-link { padding: 8px 0; }
+  .token-stat-grid { gap: 8px; }
+  .token-stat-grid article { padding: 13px; min-height: 108px; }
+  .token-stat-grid strong { font-size: 15px; }
+  .token-chart-panel { padding: 13px; }
+  .token-chart-current { font-size: 19px; }
+  .curve-trade-panel { padding: 13px; }
+  .curve-trade-side { padding: 12px; }
+}
+@media (max-width: 380px) {
+  .site-shell { padding-left: 12px; padding-right: 12px; }
+  .hero h1 { font-size: 46px; }
+  .hero-proof { font-size: 8px; }
+  .section-heading h2 { font-size: 25px; }
+  .live-token-row { padding: 9px; }
+  .live-token-address { padding: 8px; }
+  .token-detail-actions .wallet-button { padding: 8px; }
+}
