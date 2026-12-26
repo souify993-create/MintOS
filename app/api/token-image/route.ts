@@ -20,7 +20,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Invalid token image request." }, { status: 400 });
     }
     const publicPrefix = supabaseUrl.replace(/\/$/, "") + "/storage/v1/object/public/token-images/";
-    if (!imageUrl.startsWith(publicPrefix)) return NextResponse.json({ error: "Image must be stored in MintOS token storage." }, { status: 400 });
+    if (!imageUrl.startsWith(publicPrefix + tokenAddress.toLowerCase() + "/")) return NextResponse.json({ error: "Image must be stored in this token’s MintOS image folder." }, { status: 400 });
     const message = `MintOS token image authorization\nToken: ${tokenAddress.toLowerCase()}\nCreator: ${creatorAddress.toLowerCase()}\nImage: ${imageUrl}`;
     const validSignature = await verifyMessage({ address: creatorAddress, message, signature });
     if (!validSignature) return NextResponse.json({ error: "Wallet signature could not be verified." }, { status: 401 });
