@@ -17,20 +17,20 @@ export function TokenDetail({address}:{address:string}){
  const supabase=useMemo(()=>createSupabaseBrowserClient(),[]);
  const [token,setToken]=useState<Token|null>(null),[stats,setStats]=useState<Stats|null>(null),[trades,setTrades]=useState<Trade[]>([]);
  const [loading,setLoading]=useState(Boolean(supabase)),[error,setError]=useState<string|null>(null),[dataWarning,setDataWarning]=useState<string|null>(null),[retryCount,setRetryCount]=useState(0);
- useEffect(()=>{if(!supabase||!isAddress(address))return;let active=true;
+ useEffect(()=>{if(!supabase||!isAddress(address))return;let active=true;let tokenId:string|null=null;let channel:ReturnType<typeof supabase.channel>|null=null;
  const load=async()=>{
   const {data:t,error:e}=await supabase.from("tokens").select("id,token_address,vault_address,creator_address,name,symbol,description,decimals,total_supply_raw,creation_tx_hash,created_at").eq("chain_key","base").eq("token_address",address.toLowerCase()).eq("is_listed",true).in("status",["active","graduating","graduated"]).maybeSingle();
-  if(!active)return;if(e){setError(e.message);setDataWarning("Token details could not be refreshed. Showing the last loaded information when available.");setLoading(false);return;}if(!t){setError(null);setDataWarning(null);setToken(null);setLoading(false);return;}setError(null);setToken(t as Token);
+  if(!active)return;if(e){setError(e.message);setDataWarning("Token details could not be refreshed. Showing the last loaded information when available.");setLoading(false);return;}if(!t){setError(null);setDataWarning(null);setToken(null);setLoading(false);return;}tokenId=t.id;setError(null);setToken(t as Token);
   const [s,tr]=await Promise.all([supabase.from("token_stats").select("price_native,market_cap_native,volume_24h_native,unique_traders_24h,trades_24h").eq("token_id",t.id).maybeSingle(),supabase.from("trades").select("tx_hash,trader_address,side,amount_in_raw,token_amount_raw,occurred_at").eq("token_id",t.id).order("occurred_at",{ascending:false}).limit(500)]);
   if(!active)return;const warnings:string[]=[];if(s.error)warnings.push("Market statistics are temporarily unavailable.");else setStats(s.data as Stats|null);if(tr.error)warnings.push("Recent trades are temporarily unavailable.");else setTrades((tr.data??[]) as Trade[]);setDataWarning(warnings.length?warnings.join(" "):null);setLoading(false);
  };
- void load();
- const channel=supabase.channel("mintos-token-"+address.toLowerCase())
-  .on("postgres_changes",{event:"*",schema:"public",table:"token_stats",filter:"token_id=eq."+ (token?.id ?? "")},()=>void load())
-  .on("postgres_changes",{event:"INSERT",schema:"public",table:"trades"},(payload)=>{if((payload.new as {token_id?:string}).token_id)void load();})
-  .subscribe();
+ const initialLoad=load();
+ void initialLoad.then(()=>{if(!active||!tokenId)return;channel=supabase.channel("mintos-token-"+tokenId)
+  .on("postgres_changes",{event:"*",schema:"public",table:"token_stats",filter:"token_id=eq."+tokenId},()=>void load())
+  .on("postgres_changes",{event:"INSERT",schema:"public",table:"trades",filter:"token_id=eq."+tokenId},()=>void load())
+  .subscribe();});
  const timer=window.setInterval(()=>void load(),20000);
- return()=>{active=false;window.clearInterval(timer);void supabase.removeChannel(channel);};
+ return()=>{active=false;window.clearInterval(timer);if(channel)void supabase.removeChannel(channel);};
  },[supabase,address,retryCount]);
  return <main className="site-shell token-detail-shell">
   <header className="topbar"><Link className="brand" href="/"><span className="brand-mark"><span/></span><span>mint<span className="brand-os">os</span></span></Link><div className="token-detail-actions"><WalletButton/><Link className="token-back-link" href="/"><ArrowLeft size={15}/> Back to market</Link></div></header>
