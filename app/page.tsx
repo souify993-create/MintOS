@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { WalletButton } from "@/components/wallet-button";
+import { SiteHeader } from "@/components/site-header";
+import { BrandLogo } from "@/components/brand-logo";
+import { AdsterraSlot } from "@/components/adsterra-slot";
 import { CreateTokenForm } from "@/components/create-token-form";
 import { TokenMarket } from "@/components/token-market";
 import {
@@ -17,20 +19,7 @@ const networks = [
 export default function Home() {
   return (
     <main className="site-shell">
-      <header className="topbar">
-        <Link className="brand" href="/" aria-label="MintOS home"><span className="brand-mark"><span /></span><span>mint<span className="brand-os">os</span></span></Link>
-        <nav className="desktop-nav" aria-label="Main navigation">
-          <a className="nav-link active" href="#discover"><Compass size={16} /> Discover</a>
-          <a className="nav-link" href="#how-it-works">How it works</a>
-          <Link className="nav-link" href="/simulator">Economics lab</Link>
-          <a className="nav-link" href="#networks">Networks <ChevronDown size={14} /></a>
-        </nav>
-        <div className="top-actions">
-          <a className="create-link" href="#create"><Plus size={16} /> Create token</a>
-          <WalletButton />
-          <button className="mobile-menu" aria-label="Open menu" type="button"><Menu size={20} /></button>
-        </div>
-      </header>
+      <SiteHeader />
 
       <section className="hero" id="discover">
         <div className="hero-copy">
@@ -48,6 +37,8 @@ export default function Home() {
         </div>
       </section>
 
+      <AdsterraSlot />
+
       <section className="network-strip" id="networks">
         <div className="strip-intro"><span className="strip-label">CHOOSE YOUR NETWORK</span><strong>One marketplace.<br />More ecosystems ahead.</strong></div>
         <div className="network-list">{networks.map((network) => (
@@ -58,7 +49,7 @@ export default function Home() {
         ))}</div>
       </section>
 
-      <section className="market-section">
+      <section className="market-section" id="market">
         <div className="section-heading"><div><div className="eyebrow"><span className="tiny-spark"><Sparkles size={13} /></span> THE MARKET</div><h2>Find your next <span>signal.</span></h2><p>Explore tokens launched through MintOS. Every launch starts with the same rules.</p></div><a className="view-all" href="#discover">View all tokens <ArrowUpRight size={15} /></a></div>
         <div className="table-wrap">
           <div className="token-table-head"><span>TOKEN</span><span>PRICE</span><span>24H VOLUME</span><span>MARKET CAP</span><span>PROGRESS</span><span /></div>
@@ -83,7 +74,7 @@ export default function Home() {
       </section>
 
       <footer className="footer">
-        <Link className="brand footer-brand" href="/"><span className="brand-mark"><span /></span><span>mint<span className="brand-os">os</span></span></Link>
+        <BrandLogo footer />
         <span>Built for ideas that move on-chain.</span>
         <div><a href="#how-it-works">How it works</a><a href="#networks">Networks</a><a href="https://base.org" target="_blank" rel="noreferrer">Base <ArrowUpRight size={12} /></a></div>
         <small>© {new Date().getFullYear()} MintOS. Testnet preview.</small>
