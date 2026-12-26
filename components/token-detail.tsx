@@ -24,7 +24,13 @@ export function TokenDetail({address}:{address:string}){
   const [s,tr]=await Promise.all([supabase.from("token_stats").select("price_native,market_cap_native,volume_24h_native,unique_traders_24h,trades_24h").eq("token_id",t.id).maybeSingle(),supabase.from("trades").select("tx_hash,trader_address,side,amount_in_raw,token_amount_raw,occurred_at").eq("token_id",t.id).order("occurred_at",{ascending:false}).limit(500)]);
   if(!active)return;const warnings:string[]=[];if(s.error)warnings.push("Market statistics are temporarily unavailable.");else setStats(s.data as Stats|null);if(tr.error)warnings.push("Recent trades are temporarily unavailable.");else setTrades((tr.data??[]) as Trade[]);setDataWarning(warnings.length?warnings.join(" "):null);setLoading(false);
  };
- void load();const timer=window.setInterval(()=>void load(),20000);return()=>{active=false;window.clearInterval(timer);};
+ void load();
+ const channel=supabase.channel("mintos-token-"+address.toLowerCase())
+  .on("postgres_changes",{event:"*",schema:"public",table:"token_stats",filter:"token_id=eq."+ (token?.id ?? "")},()=>void load())
+  .on("postgres_changes",{event:"INSERT",schema:"public",table:"trades"},(payload)=>{if((payload.new as {token_id?:string}).token_id)void load();})
+  .subscribe();
+ const timer=window.setInterval(()=>void load(),20000);
+ return()=>{active=false;window.clearInterval(timer);void supabase.removeChannel(channel);};
  },[supabase,address,retryCount]);
  return <main className="site-shell token-detail-shell">
   <header className="topbar"><Link className="brand" href="/"><span className="brand-mark"><span/></span><span>mint<span className="brand-os">os</span></span></Link><div className="token-detail-actions"><WalletButton/><Link className="token-back-link" href="/"><ArrowLeft size={15}/> Back to market</Link></div></header>
