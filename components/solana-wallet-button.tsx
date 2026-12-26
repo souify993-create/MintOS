@@ -36,7 +36,6 @@ export function SolanaWalletButton() {
     if (!uri || !pendingMobileWallet) return;
     const target = pendingMobileWallet === "metamask" ? metaMaskLink(uri) : trustWalletLink(uri);
     window.location.href = target;
-    setPendingMobileWallet("");
   }, [uri, pendingMobileWallet]);
 
   useEffect(() => {
