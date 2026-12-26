@@ -1091,3 +1091,12 @@ a{color:inherit}
  .neon-bottom-nav button{font-size:7px}
  .token-stat-grid strong{font-size:16px}
 }
+
+
+/* Preserve the original MintOS wordmark and symbol exactly. */
+.brand-mint,.brand-os,
+.neon-brand-row .brand-mint,.neon-brand-row .brand-os,
+.neon-footer .brand-mint,.neon-footer .brand-os,
+.token-detail-shell .mintos-topbar .brand-mint,
+.token-detail-shell .mintos-topbar .brand-os{color:#ff4057!important}
+.brand-symbol,.neon-brand-row .brand-symbol,.neon-footer .brand-symbol{color:#ff4057}
