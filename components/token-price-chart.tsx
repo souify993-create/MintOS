@@ -27,16 +27,17 @@ function formatPrice(value: number) {
 export function TokenPriceChart({ trades, decimals, symbol }: Props) {
   const [range, setRange] = useState<Range>("ALL");
   const points = useMemo(() => {
-    const now = Date.now();
     const windows: Record<Exclude<Range, "ALL">, number> = {
       "1H": 60 * 60 * 1000,
       "24H": 24 * 60 * 60 * 1000,
       "7D": 7 * 24 * 60 * 60 * 1000,
     };
-    return trades
+    const pointsForRange = trades
       .map((trade) => ({ ...trade, time: new Date(trade.occurred_at).getTime(), price: priceOf(trade, decimals) }))
-      .filter((trade) => trade.price > 0 && Number.isFinite(trade.time) && (range === "ALL" || trade.time >= now - windows[range]))
+      .filter((trade) => trade.price > 0 && Number.isFinite(trade.time))
       .sort((a, b) => a.time - b.time);
+    const latestTime = pointsForRange.length ? pointsForRange[pointsForRange.length - 1].time : 0;
+    return range === "ALL" ? pointsForRange : pointsForRange.filter((trade) => trade.time >= latestTime - windows[range]);
   }, [trades, decimals, range]);
 
   const latest = points.at(-1);
