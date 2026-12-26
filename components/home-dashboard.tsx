@@ -29,7 +29,6 @@ function fmt(value: string | number | null | undefined, digits = 4) {
   const n = Number(value);
   return Number.isFinite(n) ? n.toLocaleString(undefined, { maximumFractionDigits: digits }) : "—";
 }
-function short(value: string) { return value.slice(0, 6) + "…" + value.slice(-4); }
 
 function RocketArt() {
   return <svg className="pink-rocket-art" viewBox="0 0 520 330" role="img" aria-label="MintOS pink rocket launching among token coins">
@@ -88,25 +87,26 @@ export function HomeDashboard({ factoryAddress }: { factoryAddress: string }) {
     return () => { active = false; window.clearInterval(timer); void supabase.removeChannel(channel); };
   }, [supabase]);
 
+  const selectedId = selected?.id;
   useEffect(() => {
-    if (!supabase || !selected) { setTrades([]); return; }
+    if (!supabase || !selectedId) return;
     let active = true;
     setTradeLoading(true);
     const load = async () => {
       const { data } = await supabase.from("trades")
         .select("tx_hash,side,amount_in_raw,token_amount_raw,occurred_at,trader_address")
-        .eq("token_id", selected.id).order("occurred_at", { ascending: false }).limit(500);
+        .eq("token_id", selectedId).order("occurred_at", { ascending: false }).limit(500);
       if (!active) return;
       setTrades((data ?? []) as TradeRow[]);
       setTradeLoading(false);
     };
     void load();
-    const channel = supabase.channel("mintos-home-trades-" + selected.id)
-      .on("postgres_changes", { event: "*", schema: "public", table: "trades", filter: "token_id=eq." + selected.id }, () => void load())
+    const channel = supabase.channel("mintos-home-trades-" + selectedId)
+      .on("postgres_changes", { event: "*", schema: "public", table: "trades", filter: "token_id=eq." + selectedId }, () => void load())
       .subscribe();
     const timer = window.setInterval(() => void load(), 20000);
     return () => { active = false; window.clearInterval(timer); void supabase.removeChannel(channel); };
-  }, [supabase, selected?.id]);
+  }, [supabase, selectedId]);
 
   const marketCap = tokens.reduce((sum, token) => sum + Number(token.token_stats?.[0]?.market_cap_native ?? 0), 0);
   const volume = tokens.reduce((sum, token) => sum + Number(token.token_stats?.[0]?.volume_24h_native ?? 0), 0);
