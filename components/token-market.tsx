@@ -21,7 +21,7 @@ function short(value?: string | null) {
   return value ? value.slice(0, 6) + "…" + value.slice(-4) : "—";
 }
 
-function eth(value?: string | number | null) {
+function price(value?: string | number | null) {\n  if (value == null) return "—";\n  const amount = Number(value);\n  return Number.isFinite(amount) ? amount.toLocaleString(undefined, { minimumFractionDigits: amount > 0 && amount < 0.000001 ? 9 : 0, maximumFractionDigits: 12 }) + " ETH" : "—";\n}\n\nfunction eth(value?: string | number | null) {
   if (value == null) return "—";
   const amount = Number(value);
   return Number.isFinite(amount) ? amount.toLocaleString(undefined, { maximumFractionDigits: 5 }) + " ETH" : "—";
@@ -138,7 +138,7 @@ export function TokenMarket() {
                 <span className="live-token-avatar">{token.symbol.slice(0, 1) || "?"}</span>
                 <span><strong>{token.name}</strong><small>{token.symbol}</small></span>
               </Link>
-              <div className="live-token-address"><small>PRICE</small><strong>{eth(token.token_stats?.[0]?.price_native)}</strong></div>
+              <div className="live-token-address"><small>PRICE</small><strong>{price(token.token_stats?.[0]?.price_native)}</strong></div>
               <div className="live-token-address"><small>24H VOLUME</small><strong>{eth(token.token_stats?.[0]?.volume_24h_native)}</strong></div>
               <div className="live-token-address"><small>MARKET CAP</small><strong>{eth(token.token_stats?.[0]?.market_cap_native)}</strong></div>
               <div className="live-token-address"><small>PROGRESS</small><strong>{token.token_stats?.[0] ? Math.min(100, Math.max(0, Number(token.token_stats[0].graduation_progress) || 0)).toFixed(1) + "%" : "—"}</strong></div>
