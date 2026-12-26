@@ -27,9 +27,17 @@ export function SolanaWalletButton() {
   const [error, setError] = useState("");
   const [connectingId, setConnectingId] = useState("");
   const [showPairing, setShowPairing] = useState(false);
+  const [pendingMobileWallet, setPendingMobileWallet] = useState<"metamask" | "trust" | "">("");
   const { connectors, connectWallet, disconnectWallet, isConnected, isConnecting, account, connector } = useConnector();
   const { uri, clearUri } = useWalletConnectUri();
   const address = account ?? "";
+
+  useEffect(() => {
+    if (!uri || !pendingMobileWallet) return;
+    const target = pendingMobileWallet === "metamask" ? metaMaskLink(uri) : trustWalletLink(uri);
+    window.location.href = target;
+    setPendingMobileWallet("");
+  }, [uri, pendingMobileWallet]);
 
   useEffect(() => {
     if (!address) return;
@@ -52,6 +60,12 @@ export function SolanaWalletButton() {
       setError("");
       setConnectingId(id);
       setOpen(false);
+      if (id === "walletconnect" && mobile) {
+        clearUri();
+        setShowPairing(true);
+        setConnectingId("");
+        return;
+      }
       if (id === "walletconnect") setShowPairing(true);
       await connectWallet(id);
       setShowPairing(false);
@@ -60,6 +74,17 @@ export function SolanaWalletButton() {
       setError(cause instanceof Error ? cause.message : "Wallet connection failed.");
     } finally {
       setConnectingId("");
+    }
+  }
+
+  async function startMobileWalletConnect(target: "metamask" | "trust") {
+    try {
+      setError("");
+      setPendingMobileWallet(target);
+      await connectWallet("walletconnect");
+    } catch (cause) {
+      setPendingMobileWallet("");
+      setError(cause instanceof Error ? cause.message : "Wallet connection failed.");
     }
   }
 
@@ -112,16 +137,16 @@ export function SolanaWalletButton() {
 
       {showPairing && <div className="walletconnect-overlay" role="dialog" aria-modal="true" aria-label="Connect Solana wallet">
         <div className="walletconnect-dialog">
-          <button className="walletconnect-close" type="button" onClick={() => { setShowPairing(false); clearUri(); }} aria-label="Close"><X size={18}/></button>
+          <button className="walletconnect-close" type="button" onClick={() => { setShowPairing(false); setPendingMobileWallet(""); clearUri(); }} aria-label="Close"><X size={18}/></button>
           <span className="walletconnect-kicker">MINTOS · SOLANA</span>
           <h3>Connect your wallet</h3>
           {mobile ? <>
             <p>Choose a wallet installed on this phone. Approve the connection in the wallet, then return to MintOS.</p>
-            {uri ? <>
-              <a className="walletconnect-open-wallet" href={metaMaskLink(uri)} target="_blank" rel="noreferrer"><Wallet size={16}/>Open MetaMask<ExternalLink size={14}/></a>
-              <a className="walletconnect-open-wallet secondary" href={trustWalletLink(uri)} target="_blank" rel="noreferrer"><Wallet size={16}/>Open Trust Wallet<ExternalLink size={14}/></a>
-              <button className="walletconnect-copy" type="button" onClick={() => void copyPairingUri()}><Copy size={14}/>Copy connection link</button>
-            </> : <p className="walletconnect-wait">Preparing wallet connection…</p>}
+            {pendingMobileWallet ? <p className="walletconnect-wait">Preparing {pendingMobileWallet === "metamask" ? "MetaMask" : "Trust Wallet"} connection…</p> : <>
+              <button className="walletconnect-open-wallet" type="button" onClick={() => void startMobileWalletConnect("metamask")}><Wallet size={16}/>Continue with MetaMask<ExternalLink size={14}/></button>
+              <button className="walletconnect-open-wallet secondary" type="button" onClick={() => void startMobileWalletConnect("trust")}><Wallet size={16}/>Continue with Trust Wallet<ExternalLink size={14}/></button>
+              <p className="walletconnect-hint">Choose the wallet app you want to use. MintOS will open it to approve the connection.</p>
+            </>}
           </> : <>
             <p>Scan this code with MetaMask, Trust Wallet, or another compatible wallet.</p>
             {uri ? <div className="walletconnect-qr"><QRCodeSVG value={uri} size={220} level="M"/></div> : <p className="walletconnect-wait">Preparing QR code…</p>}
