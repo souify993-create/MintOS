@@ -82,7 +82,7 @@ export function TokenPriceChart({ trades, decimals, symbol }: Props) {
           <div className="token-chart-foot"><span>{new Date(first!.time).toLocaleString()}</span><span>{points.length} indexed trades</span><span>{new Date(latest!.time).toLocaleString()}</span></div>
         </>
       )}
-      <p className="token-chart-note">Trade execution prices derived from indexed on-chain buy and sell events. Historical coverage begins with the first indexed trade.</p>
+      <p className="token-chart-note">Trade execution prices derived from indexed on-chain buy and sell events. The chart uses the latest 500 indexed trades currently loaded from the indexer.</p>
     </section>
   );
 }
