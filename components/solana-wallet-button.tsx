@@ -14,11 +14,11 @@ function isMobileBrowser() {
 }
 
 function metaMaskLink(uri: string) {
-  return "https://metamask.app.link/wc?uri=" + encodeURIComponent(uri);
+  return "metamask://wc?uri=" + encodeURIComponent(uri);
 }
 
 function trustWalletLink(uri: string) {
-  return "https://link.trustwallet.com/wc?uri=" + encodeURIComponent(uri);
+  return "trust://wc?uri=" + encodeURIComponent(uri);
 }
 
 export function SolanaWalletButton() {
@@ -37,6 +37,13 @@ export function SolanaWalletButton() {
     const target = pendingMobileWallet === "metamask" ? metaMaskLink(uri) : trustWalletLink(uri);
     window.location.href = target;
   }, [uri, pendingMobileWallet]);
+
+  useEffect(() => {
+    if (!isConnected || !pendingMobileWallet) return;
+    setPendingMobileWallet("");
+    setShowPairing(false);
+    clearUri();
+  }, [isConnected, pendingMobileWallet, clearUri]);
 
   useEffect(() => {
     if (!address) return;
@@ -83,6 +90,9 @@ export function SolanaWalletButton() {
       const walletConnect = connectors.find((item) => item.id === "wallet-standard:walletconnect");
       if (!walletConnect) throw new Error("WalletConnect is unavailable. Please try again.");
       await connectWallet(walletConnect.id);
+      setPendingMobileWallet("");
+      setShowPairing(false);
+      clearUri();
     } catch (cause) {
       setPendingMobileWallet("");
       setError(cause instanceof Error ? cause.message : "Wallet connection failed.");
