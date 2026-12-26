@@ -11,6 +11,7 @@ type TokenListing = {
   creator_address: string;
   name: string;
   symbol: string;
+  image_url: string | null;
   created_at: string;
   token_stats: { price_native: string | null; volume_24h_native: string; market_cap_native: string | null; graduation_progress: number }[] | null;
 };
@@ -55,7 +56,7 @@ export function TokenMarket() {
     const load = async () => {
       let query = supabase
         .from("tokens")
-        .select("token_address,vault_address,creator_address,name,symbol,created_at,token_stats(price_native,volume_24h_native,market_cap_native,graduation_progress)")
+        .select("token_address,vault_address,creator_address,name,symbol,image_url,created_at,token_stats(price_native,volume_24h_native,market_cap_native,graduation_progress)")
         .eq("chain_key", "base")
         .eq("is_listed", true)
         .in("status", ["active", "graduating", "graduated"]);
@@ -146,7 +147,7 @@ export function TokenMarket() {
           {tokens.map((token) => (
             <article className="live-token-row" key={token.token_address}>
               <Link className="live-token-identity live-token-detail-link" href={"/token/" + token.token_address}>
-                <span className="live-token-avatar">{token.symbol.slice(0, 1) || "?"}</span>
+                <span className="live-token-avatar" style={token.image_url ? { backgroundImage: "url(" + token.image_url + ")" } : undefined}>{token.image_url ? null : token.symbol.slice(0, 1) || "?"}</span>
                 <span><strong>{token.name}</strong><small>{token.symbol}</small></span>
               </Link>
               <div className="live-token-address"><small>PRICE</small><strong>{price(token.token_stats?.[0]?.price_native)}</strong></div>
