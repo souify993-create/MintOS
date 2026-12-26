@@ -11,6 +11,8 @@ import { AdsterraSlot } from "@/components/adsterra-slot";
 import { CreateTokenForm } from "@/components/create-token-form";
 import { CurveTradePanel } from "@/components/curve-trade-panel";
 import { TokenPriceChart } from "@/components/token-price-chart";
+import { WalletButton } from "@/components/wallet-button";
+import { MINTOS_ERC20_TRADE_ABI } from "@/lib/abis/mintos-curve-vault";
 import { createSupabaseBrowserClient } from "@/lib/supabase";
 
 type TokenRow = {
