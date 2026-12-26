@@ -25,6 +25,7 @@ export function CurveTradePanel({ vaultAddress, tokenAddress, tokenSymbol, token
   const [buyAmount, setBuyAmount] = useState("0.01");
   const [sellAmount, setSellAmount] = useState("");
   const [slippage, setSlippage] = useState("1");
+  const [customSlippage, setCustomSlippage] = useState(false);
   const [action, setAction] = useState<"buy" | "approve" | "sell" | null>(null);
   const { address, isConnected } = useAccount();
   const chainId = useChainId();
@@ -110,7 +111,14 @@ export function CurveTradePanel({ vaultAddress, tokenAddress, tokenSymbol, token
       {graduatedQuery.data ? <p className="curve-trade-notice">This curve has graduated. Trading on the curve is closed.</p> : null}
       {wrongNetwork ? <button className="primary-button curve-trade-network" type="button" onClick={() => switchChain({ chainId: CHAIN_ID })} disabled={isSwitching}>{isSwitching ? "Switching…" : "Switch to Base Sepolia"}</button> : null}
       {isConnected ? <div className="curve-wallet-balances"><div><span>YOUR ETH BALANCE</span><strong>{wrongNetwork ? "Switch network" : ethBalanceQuery.data?.formatted ? Number(ethBalanceQuery.data.formatted).toLocaleString(undefined, { maximumFractionDigits: 5 }) + " ETH" : "Loading…"}</strong></div><div><span>YOUR {tokenSymbol} BALANCE</span><strong>{wrongNetwork ? "Switch network" : display(balanceQuery.data, tokenDecimals, 4) + " " + tokenSymbol}</strong></div></div> : null}
-      <label>Slippage tolerance (%)<input inputMode="decimal" value={slippage} onChange={e => setSlippage(e.target.value)} aria-label="Slippage tolerance percentage" /></label>
+      <div className="slippage-control">
+        <div className="slippage-heading"><label>Slippage tolerance</label><span>{validSlippage ? slippage + "%" : "Check value"}</span></div>
+        <div className="slippage-options">
+          {["0.5", "1", "2", "5"].map(value => <button key={value} type="button" className={!customSlippage && slippage === value ? "selected" : ""} onClick={() => { setSlippage(value); setCustomSlippage(false); }}>{value}%</button>)}
+          <button type="button" className={customSlippage ? "selected" : ""} onClick={() => setCustomSlippage(true)}>Custom</button>
+        </div>
+        {customSlippage ? <div className="slippage-custom-wrap"><input inputMode="decimal" value={slippage} onChange={e => setSlippage(e.target.value)} aria-label="Custom slippage percentage" placeholder="Enter %" /><span>%</span></div> : null}
+      </div>
       {!validSlippage ? <p className="curve-trade-error">Enter slippage from 0.1% to 10%.</p> : null}
       <div className="curve-trade-grid">
         <div className="curve-trade-side">
