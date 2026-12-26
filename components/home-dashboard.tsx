@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, BarChart3, Flame, Plus, TrendingUp, Users, Wallet, Zap, BadgeCheck, Droplets, ArrowUp } from "lucide-react";
-import { useAccount, useBalance } from "wagmi";
+import { useAccount, useBalance, useReadContract } from "wagmi";
+import { formatUnits } from "viem";
 import { baseSepolia } from "wagmi/chains";
 import { SiteHeader } from "@/components/site-header";
 import { AdsterraSlot } from "@/components/adsterra-slot";
@@ -59,6 +60,7 @@ export function HomeDashboard({ factoryAddress }: { factoryAddress: string }) {
   const [tradeLoading, setTradeLoading] = useState(false);
   const { address, chainId, isConnected } = useAccount();
   const walletBalance = useBalance({ address, chainId: baseSepolia.id, query: { enabled: Boolean(address && chainId === baseSepolia.id), refetchInterval: 15000 } });
+  const selectedTokenBalance = useReadContract({ address: selected?.token_address as \`0x\${string}\` | undefined, abi: MINTOS_ERC20_TRADE_ABI, functionName: "balanceOf", args: [address!], chainId: baseSepolia.id, query: { enabled: Boolean(selected && address && chainId === baseSepolia.id), refetchInterval: 15000 } });
 
   useEffect(() => {
     if (!supabase) return;
@@ -173,10 +175,10 @@ export function HomeDashboard({ factoryAddress }: { factoryAddress: string }) {
       </div>
       <div className="pink-wallet-card" id="wallet">
         <div className="pink-bottom-heading"><span><Wallet/></span><h2>Your Wallet</h2></div>
-        <div className="pink-wallet-connect"><span>Connect to see your balances</span></div>
+        <div className="pink-wallet-connect"><WalletButton /></div>
         {isConnected && address ? <>
           <div className="pink-wallet-balance"><span className="pink-eth-mark">♦</span><div><small>ETH Balance</small><strong>{chainId === baseSepolia.id ? fmt(walletBalance.data?.formatted, 5) + " ETH" : "Switch to Base Sepolia"}</strong><small>Base Sepolia testnet</small></div></div>
-          <div className="pink-wallet-balance"><span className="pink-mint-mark">M</span><div><small>Selected token balance</small><strong>{selected ? selected.symbol + " · open token page to view" : "—"}</strong><small>Token balance is read on its detail page</small></div></div>
+          <div className="pink-wallet-balance"><span className="pink-mint-mark">M</span><div><small>Selected token balance</small><strong>{selected && selectedTokenBalance.data !== undefined ? fmt(formatUnits(selectedTokenBalance.data, selected.decimals), 5) + " " + selected.symbol : selected ? "Loading…" : "—"}</strong><small>{selected ? "Selected token · Base Sepolia" : "Choose a token"}</small></div></div>
         </> : <p className="pink-wallet-note">Connect your wallet using the button above to view your ETH balance and trade.</p>}
       </div>
     </section>
