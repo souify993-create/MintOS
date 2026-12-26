@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export function BrandLogo({ footer = false }: { footer?: boolean }) {
   return (
-    <Link className={footer ? "brand brand-footer" : "brand"} href="/" aria-label="MintOS home">
+    <Link className={footer ? "brand footer-brand" : "brand"} href="/" aria-label="MintOS home">
       <svg className="brand-symbol" viewBox="0 0 40 40" aria-hidden="true">
         <defs>
           <linearGradient id="mintosMark" x1="0" y1="0" x2="1" y2="1">
