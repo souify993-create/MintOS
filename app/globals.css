@@ -145,3 +145,24 @@
 .curve-trade-panel{border-color:#33445a;background:linear-gradient(145deg,#172334,#101720 70%);border-radius:15px}
 .curve-trade-side{background:#0d1520;border-color:#2b394c;border-radius:11px}
 @media(max-width:700px){.token-chart-panel{padding:15px;margin:16px 0 20px}.token-chart-top{display:grid}.token-chart-ranges{width:max-content;max-width:100%}.token-chart-ranges button{padding:7px 8px}.token-chart-plot{height:190px}.token-chart-foot{font-size:8px;flex-wrap:wrap}.curve-wallet-balances{grid-template-columns:1fr 1fr;gap:7px}.curve-wallet-balances>div{padding:11px 9px}.curve-wallet-balances strong{font-size:12px}.token-chart-current{font-size:21px}}
+
+
+/* Marketplace-wide visual polish */
+body{background:radial-gradient(ellipse at 12% 0%,rgba(74,111,160,.13),transparent 34%),radial-gradient(ellipse at 92% 18%,rgba(119,217,207,.055),transparent 30%),#080c13}
+.site-shell{max-width:1500px}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(8,12,19,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid #263244}
+.brand-mark{box-shadow:0 0 24px #b5f36b22}
+.nav-link{transition:color .18s ease}.nav-link:hover{color:#f5f8fc}
+.hero{min-height:465px}
+.hero h1{line-height:1.02}
+.hero-art{filter:saturate(.86)}
+.network-card,.step-card{background:linear-gradient(145deg,#131c29,#0e141e);border-color:#293648;transition:border-color .18s ease,transform .18s ease}
+.network-card:hover,.step-card:hover{border-color:#53647b;transform:translateY(-2px)}
+.market-section{padding-top:76px}
+.table-wrap{background:linear-gradient(150deg,#111a27,#0b111a);border-color:#2b394c;border-radius:15px;box-shadow:0 20px 60px #0002}
+.token-table-head{background:#111a27;border-bottom-color:#2a394d}
+.create-banner{border-color:#657c4a66;background:radial-gradient(ellipse at 78% 0%,#b5f36b18,transparent 42%),linear-gradient(110deg,#17251e,#121c24 70%,#111722);box-shadow:0 22px 60px #0002}
+.primary-button{box-shadow:0 8px 28px #b5f36b1c;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.primary-button:hover{box-shadow:0 10px 32px #b5f36b30}
+.footer{border-top-color:#293648}
+@media(max-width:700px){.topbar{position:sticky;top:0}.hero{padding-top:43px}.market-section{padding-top:55px}.create-banner{padding:24px 19px;border-radius:12px}}
