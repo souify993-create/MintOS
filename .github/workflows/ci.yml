@@ -1,5 +1,8 @@
 name: MintOS CI
 
+permissions:
+  contents: write
+
 concurrency:
   group: mintos-${{ github.ref }}
   cancel-in-progress: false
@@ -9,6 +12,8 @@ on:
     branches: [main]
   push:
     branches: [main, "feat/**"]
+    paths-ignore:
+      - "lib/generated/mintos-factory.json"
 
 jobs:
   verify:
@@ -29,6 +34,10 @@ jobs:
           version: stable
       - name: Solidity contract tests
         run: forge test -vv
+      - name: Build and export browser deployment artifact
+        run: |
+          forge build
+          node scripts/export-factory-artifact.mjs
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
       - name: Validate indexer script syntax
@@ -41,3 +50,9 @@ jobs:
         run: npm run lint
       - name: Build
         run: npm run build
+      - name: Commit generated factory artifact
+        if: github.event_name == 'push'
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: refresh Base Sepolia factory artifact"
+          file_pattern: lib/generated/mintos-factory.json
