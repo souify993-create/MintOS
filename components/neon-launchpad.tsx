@@ -50,8 +50,8 @@ export function NeonLaunchpad() {
 
   return <main className="neon-shell">
     <header className="neon-topbar">
-      <div className="neon-status"><span className="neon-wallet-mini">{isConnected && address ? address.slice(0,4)+"…"+address.slice(-4) : "Wallet not connected"} · {balance.data ? Number(balance.data.formatted).toFixed(3)+" ETH" : "—"}</span><span className="neon-network"><i/> BASE SEPOLIA · MINTOS v1.2</span></div>
-      <div className="neon-brand-row"><BrandLogo/><div className="neon-brand-sub">BASE TOKEN ENGINE</div></div>
+      <div className="neon-status"><span className="neon-wallet-mini">{isConnected && address ? address.slice(0,4)+"…"+address.slice(-4) : "Wallet not connected"} · {balance.data ? Number(balance.data.formatted).toFixed(3)+" ETH" : "—"}</span><span className="neon-network"><i/> {network === "base" ? "BASE SEPOLIA" : "SOLANA MAINNET"} · MINTOS v1.3</span></div>
+      <div className="neon-brand-row"><BrandLogo/><div className="neon-brand-sub">MULTI-CHAIN TOKEN ENGINE</div></div>
       <nav className="neon-desktop-nav">{nav.map(({id,label,icon:Icon})=><button key={id} className={tab===id?"active":""} onClick={()=>changeTab(id)}><Icon size={14}/>{label}</button>)}</nav>
       <div className="neon-wallet-action">{network === "solana" ? <SolanaWalletButton/> : <WalletButton/>}<button className="neon-menu-toggle" onClick={()=>setMobileMenu(!mobileMenu)} aria-label="Toggle menu">{mobileMenu?<X size={18}/>:<Menu size={18}/>}</button></div>
       {mobileMenu&&<nav className="neon-mobile-menu">{nav.map(({id,label,icon:Icon})=><button key={id} onClick={()=>changeTab(id)}><Icon size={16}/>{label}</button>)}</nav>}
@@ -81,8 +81,8 @@ export function NeonLaunchpad() {
     </section>}
 
     {tab==="dashboard"&&<section className="neon-section">
-      <div className="neon-section-title"><div><span className="neon-kicker">YOUR MINTOS ACCOUNT</span><h1>User Dashboard</h1><p>Wallet overview, launches and activity on Base Sepolia.</p></div><span className="neon-index">04 / ACCOUNT</span></div>
-      <div className="neon-panel neon-portfolio"><span className="neon-kicker">TOTAL PORTFOLIO VALUE</span><strong>{balance.data?Number(balance.data.formatted).toFixed(4)+" ETH":"Connect wallet"}</strong><small>{isConnected&&address?address.slice(0,8)+"…"+address.slice(-6):"Your wallet balance will appear here"}</small><div className="neon-portfolio-actions"><WalletButton/></div></div>
+      <div className="neon-section-title"><div><span className="neon-kicker">YOUR MINTOS ACCOUNT</span><h1>User Dashboard</h1><p>Wallet overview and launch activity for the selected network.</p></div><span className="neon-index">04 / ACCOUNT</span></div>
+      <div className="neon-panel neon-portfolio"><span className="neon-kicker">TOTAL PORTFOLIO VALUE</span><strong>{balance.data?Number(balance.data.formatted).toFixed(4)+" ETH":"Connect wallet"}</strong><small>{isConnected&&address?address.slice(0,8)+"…"+address.slice(-6):"Your wallet balance will appear here"}</small><div className="neon-portfolio-actions">{network === "base" ? <WalletButton/> : <SolanaWalletButton/>}</div></div>
       <div className="neon-dashboard-grid">
         <div className="neon-panel"><div className="neon-panel-heading"><span><Coins size={16}/></span><div><b>My created tokens</b><small>{created.length} FOUND</small></div></div>{!isConnected?<p className="neon-empty">Connect your wallet to view your launches.</p>:created.length===0?<p className="neon-empty">No tokens created by this wallet yet.</p>:created.map(t=><a className="neon-created-row" key={t.token_address} href={"/token/"+t.token_address}><span><b>{t.symbol}</b><small>{t.name}</small></span><i>{t.status}</i><ChevronRight size={15}/></a>)}</div>
         <div className="neon-panel"><div className="neon-panel-heading"><span><History size={16}/></span><div><b>Transaction history</b><small>RECENT ACTIVITY</small></div></div><div className="neon-history-stat"><strong>{historyCount}</strong><span>Indexed trades from this wallet</span></div><button className="neon-outline" onClick={()=>changeTab("curves")}>Browse market</button></div>
