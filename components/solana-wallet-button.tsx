@@ -40,7 +40,7 @@ export function SolanaWalletButton() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (!address) { setBalance(null); return; }
+    if (!address) return;
     let active = true;
     const load = async () => {
       try {
