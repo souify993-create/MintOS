@@ -109,6 +109,7 @@ export function CurveTradePanel({ vaultAddress, tokenAddress, tokenSymbol, token
       <div className="token-panel-heading"><h2>Trade {tokenSymbol}</h2><span>BASE SEPOLIA</span></div>
       {graduatedQuery.data ? <p className="curve-trade-notice">This curve has graduated. Trading on the curve is closed.</p> : null}
       {wrongNetwork ? <button className="primary-button curve-trade-network" type="button" onClick={() => switchChain({ chainId: CHAIN_ID })} disabled={isSwitching}>{isSwitching ? "Switching…" : "Switch to Base Sepolia"}</button> : null}
+      {isConnected ? <div className="curve-wallet-balances"><div><span>YOUR ETH BALANCE</span><strong>{wrongNetwork ? "Switch network" : ethBalanceQuery.data?.formatted ? Number(ethBalanceQuery.data.formatted).toLocaleString(undefined, { maximumFractionDigits: 5 }) + " ETH" : "Loading…"}</strong></div><div><span>YOUR TOKEN BALANCE</span><strong>{wrongNetwork ? "Switch network" : display(balanceQuery.data, tokenDecimals, 4) + " " + tokenSymbol}</strong></div></div> : null}
       <label>Slippage tolerance (%)<input inputMode="decimal" value={slippage} onChange={e => setSlippage(e.target.value)} aria-label="Slippage tolerance percentage" /></label>
       {!validSlippage ? <p className="curve-trade-error">Enter slippage from 0.1% to 10%.</p> : null}
       <div className="curve-trade-grid">
