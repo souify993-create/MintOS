@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BarChart3, Flame, ImagePlus, Plus, Rocket, TrendingUp, Users, Wallet, Zap, BadgeCheck, ArrowUpRight, Droplets, ArrowDown, CircleHelp } from "lucide-react";
+import { ArrowRight, BarChart3, Flame, Plus, TrendingUp, Users, Wallet, Zap, BadgeCheck, ArrowUpRight, Droplets, ArrowDown, CircleHelp, ArrowUp } from "lucide-react";
 import { useAccount, useBalance } from "wagmi";
 import { baseSepolia } from "wagmi/chains";
 import { SiteHeader } from "@/components/site-header";
@@ -189,7 +189,7 @@ export function HomeDashboard({ factoryAddress }: { factoryAddress: string }) {
           <span className="pink-trade-token"><i>{selected.symbol.slice(0,1)}</i>{selected.symbol}</span>
           <span className={latestTrade.side === "buy" ? "trade-buy" : "trade-sell"}>{latestTrade.side.toUpperCase()}</span>
           <span>{fmt(Number(latestTrade.amount_in_raw) / 1e18, 5)} ETH</span>
-          <span>{fmt((Number(latestTrade.amount_in_raw) / 1e18) / Math.max(1, Number(latestTrade.token_amount_raw) / 10 ** selected.decimals), 10)} ETH</span>
+          <span>{fmt((Number(latestTrade.amount_in_raw) / 1e18) / (Number(latestTrade.token_amount_raw) / 10 ** selected.decimals), 10)} ETH</span>
           <span>{new Date(latestTrade.occurred_at).toLocaleTimeString()}</span>
         </div> : <div className="pink-empty pink-trades-empty">{selected ? "No confirmed trades indexed for this token yet." : "Choose a token to see its latest confirmed trades."}</div>}
       </div>
