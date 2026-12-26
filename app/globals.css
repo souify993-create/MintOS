@@ -107,3 +107,41 @@
 /* Base Sepolia bonding-curve trading */
 .token-detail-actions{display:flex;align-items:center;gap:14px;margin-left:auto}.token-detail-actions .wallet-button{opacity:1}.token-detail-actions .wallet-wrap{position:relative}.wallet-menu{position:absolute;z-index:20;right:0;top:calc(100% + 8px);width:230px;padding:12px;background:#151c27;border:1px solid #303b4c;border-radius:10px;box-shadow:0 16px 40px #0009}.wallet-menu-heading,.wallet-menu-item{display:flex;align-items:center;gap:9px}.wallet-menu-heading{font-size:11px;font-weight:800;padding:7px 5px}.wallet-menu-note,.wallet-error{font-size:10px;color:#9aa5b5;line-height:1.6;padding:0 5px}.wallet-menu-item{width:100%;border:0;background:transparent;color:var(--text);padding:10px 7px;border-radius:6px;text-align:left;font-size:11px;cursor:pointer}.wallet-menu-item:hover{background:#ffffff0c}.wallet-menu-item.danger{color:#ff9b9b}.wallet-menu-foot{border-top:1px solid var(--line);padding:10px 5px 3px;margin-top:5px;color:#98a4b4;font-size:9px;display:flex;gap:6px;align-items:center}.wallet-menu-foot svg{color:var(--green)}.wallet-address{font:10px 'DM Mono',monospace;color:#9ba6b6;padding:3px 5px 8px}.menu-muted{margin-left:auto;color:#8e99a9;font-size:9px}.curve-trade-panel{margin:24px 0;border:1px solid #34442d;border-radius:12px;background:linear-gradient(120deg,#141d17,#10151d 65%);padding:22px}.curve-trade-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:17px}.curve-trade-side{padding:15px;border:1px solid var(--line);border-radius:9px;background:#0c1118;display:flex;flex-direction:column;gap:11px}.curve-trade-side label{display:flex;flex-direction:column;gap:8px;color:#a8b2c0;font-size:10px;font-weight:700}.curve-trade-side input{width:100%;padding:12px;border:1px solid #354052;border-radius:7px;background:#151c27;color:var(--text);outline:none;font-size:13px}.curve-trade-side input:focus{border-color:var(--green)}.curve-trade-quote{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10px;color:#8793a4}.curve-trade-quote strong{font-size:10px;color:#e7edf4;text-align:right}.curve-trade-side .primary-button{width:100%;margin-top:3px}.curve-trade-side .primary-button:disabled,.curve-trade-network:disabled{opacity:.4;cursor:not-allowed;transform:none}.curve-trade-balance,.curve-trade-muted{font-size:10px;color:#8e9aaa;line-height:1.7}.curve-trade-muted{margin:12px 0 0;display:flex;align-items:center;gap:7px}.curve-trade-notice{padding:10px;border:1px solid #b5f36b44;border-radius:7px;color:#c7e9a5;font-size:10px}.curve-trade-network{margin-top:12px}.curve-trade-tx,.curve-trade-error{font-size:10px;line-height:1.6;margin:12px 0 0}.curve-trade-tx{color:#b5f36b}.curve-trade-tx a{ text-decoration:underline}.curve-trade-error{color:#ff9b9b}
 @media(max-width:700px){.token-detail-actions{gap:8px}.token-detail-actions .wallet-button{font-size:9px;padding:9px}.token-detail-actions .token-back-link{font-size:9px}.curve-trade-panel{padding:15px}.curve-trade-grid{grid-template-columns:1fr}}
+
+
+/* MintOS visual refresh: token chart, wallet balances and clearer surfaces */
+.wallet-balance-card{display:grid;gap:6px;margin:7px 3px 10px;padding:12px;border:1px solid #3b4658;border-radius:9px;background:linear-gradient(135deg,#1a2634,#111923)}
+.wallet-balance-card span,.curve-wallet-balances span{font:9px 'DM Mono',monospace;letter-spacing:1px;color:#9ba9bb}
+.wallet-balance-card strong{font:600 16px 'DM Mono',monospace;color:#e9f1fb}
+.wallet-balance-card small{font-size:9px;color:#e7b66b}
+.token-chart-panel{margin:20px 0 24px;padding:22px;border:1px solid #29374a;border-radius:15px;background:linear-gradient(145deg,#121b29,#0e141e 75%);box-shadow:0 18px 45px #0002}
+.token-chart-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.token-chart-label{font:500 10px 'DM Mono',monospace;letter-spacing:1.4px;color:#91a1b6}
+.token-chart-current{margin-top:9px;font:600 25px 'DM Mono',monospace;color:#f2f6fc;overflow-wrap:anywhere}
+.token-chart-current small{font:10px 'DM Mono',monospace;color:#92a0b3}
+.chart-change-up,.chart-change-down{display:inline-block;margin-top:6px;font:10px 'DM Mono',monospace}
+.chart-change-up{color:#9fe28b}.chart-change-down{color:#ff9b9b}
+.token-chart-ranges{display:flex;gap:4px;padding:4px;border:1px solid #2a3545;border-radius:9px;background:#0b111a}
+.token-chart-ranges button{border:0;border-radius:6px;padding:7px 9px;background:transparent;color:#94a1b4;font:10px 'DM Mono',monospace;cursor:pointer}
+.token-chart-ranges button.selected{background:#26364a;color:#eaf1fb}
+.token-chart-plot{height:230px;margin-top:15px;overflow:hidden}
+.token-chart-plot svg{width:100%;height:100%;overflow:visible}
+.chart-grid-line{stroke:#263243;stroke-width:1;stroke-dasharray:4 6}
+.chart-area{fill:url(#mintosChartFill);fill:#8edc9a;fill-opacity:.09}
+.chart-line{fill:none;stroke:#a7e8a1;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.chart-point{fill:#b4f2aa;stroke:#122019;stroke-width:3;vector-effect:non-scaling-stroke}
+.token-chart-empty{min-height:190px;display:grid;align-content:center;justify-items:center;text-align:center;color:#e5edf7}
+.token-chart-empty strong{font-size:13px}.token-chart-empty p{max-width:340px;color:#8f9db0;font-size:11px;line-height:1.7}
+.token-chart-foot{display:flex;justify-content:space-between;gap:12px;color:#7f8da1;font:9px 'DM Mono',monospace}
+.token-chart-note{margin:13px 0 0;color:#77869b;font-size:9px;line-height:1.6}
+.curve-wallet-balances{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 4px}
+.curve-wallet-balances>div{display:grid;gap:8px;padding:13px 15px;border:1px solid #334154;border-radius:10px;background:linear-gradient(135deg,#1a2634,#101822)}
+.curve-wallet-balances strong{font:600 16px 'DM Mono',monospace;color:#f0f5fb;overflow-wrap:anywhere}
+.token-detail-shell{max-width:1280px}
+.token-detail-shell .topbar{border-bottom-color:#293445}
+.token-detail-hero{padding-top:42px}
+.token-stat-grid article{background:linear-gradient(145deg,#151f2d,#101722);border-color:#2a394d;border-radius:14px}
+.token-detail-panel{background:linear-gradient(145deg,#141e2b,#101721);border-color:#29384b;border-radius:14px}
+.curve-trade-panel{border-color:#33445a;background:linear-gradient(145deg,#172334,#101720 70%);border-radius:15px}
+.curve-trade-side{background:#0d1520;border-color:#2b394c;border-radius:11px}
+@media(max-width:700px){.token-chart-panel{padding:15px;margin:16px 0 20px}.token-chart-top{display:grid}.token-chart-ranges{width:max-content;max-width:100%}.token-chart-ranges button{padding:7px 8px}.token-chart-plot{height:190px}.token-chart-foot{font-size:8px;flex-wrap:wrap}.curve-wallet-balances{grid-template-columns:1fr 1fr;gap:7px}.curve-wallet-balances>div{padding:11px 9px}.curve-wallet-balances strong{font-size:12px}.token-chart-current{font-size:21px}}
