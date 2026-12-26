@@ -22,24 +22,24 @@ function short(value?: string | null) {
   return value ? value.slice(0, 6) + "…" + value.slice(-4) : "—";
 }
 
-function price(value?: string | number | null) {
+function price(value?: string | number | null, native = "ETH") {
   if (value == null) return "—";
   const amount = Number(value);
   return Number.isFinite(amount)
     ? amount.toLocaleString(undefined, {
         minimumFractionDigits: amount > 0 && amount < 0.000001 ? 9 : 0,
         maximumFractionDigits: 12,
-      }) + " ETH"
+      }) + " " + native
     : "—";
 }
 
-function eth(value?: string | number | null) {
+function eth(value?: string | number | null, native = "ETH") {
   if (value == null) return "—";
   const amount = Number(value);
-  return Number.isFinite(amount) ? amount.toLocaleString(undefined, { maximumFractionDigits: 5 }) + " ETH" : "—";
+  return Number.isFinite(amount) ? amount.toLocaleString(undefined, { maximumFractionDigits: 5 }) + " " + native : "—";
 }
 
-export function TokenMarket() {
+export function TokenMarket({ chainKey = "base" }: { chainKey?: "base" | "solana" }) {
   const supabase = useMemo(() => createSupabaseBrowserClient(), []);
   const [tokens, setTokens] = useState<TokenListing[]>([]);
   const [loading, setLoading] = useState(Boolean(supabase));
@@ -57,7 +57,7 @@ export function TokenMarket() {
       let query = supabase
         .from("tokens")
         .select("token_address,vault_address,creator_address,name,symbol,image_url,created_at,token_stats(price_native,volume_24h_native,market_cap_native,graduation_progress)")
-        .eq("chain_key", "base")
+        .eq("chain_key", chainKey)
         .eq("is_listed", true)
         .in("status", ["active", "graduating", "graduated"]);
 
@@ -140,24 +140,24 @@ export function TokenMarket() {
         <div className="empty-market"><strong>Could not load token listings.</strong><p>{error.slice(0, 180)}</p></div>
       ) : null}
       {supabase && !loading && !error && tokens.length === 0 ? (
-        <div className="empty-market"><strong>{search.trim() ? "No matching tokens." : "The market is warming up."}</strong><p>{search.trim() ? "Try another name or ticker." : <>No indexed Base launches yet.<br />New factory launches appear here after the indexer confirms them.</>}</p>{!search.trim() ? <a href="#create">Prepare your first launch →</a> : null}</div>
+        <div className="empty-market"><strong>{search.trim() ? "No matching tokens." : "The market is warming up."}</strong><p>{search.trim() ? "Try another name or ticker." : <>No indexed launches yet.<br />New MintOS launches appear here after creation.</>}</p>{!search.trim() ? <a href="#create">Prepare your first launch →</a> : null}</div>
       ) : null}
       {supabase && tokens.length > 0 ? (
         <div className="live-token-list">
           {tokens.map((token) => (
             <article className="live-token-row" key={token.token_address}>
-              <Link className="live-token-identity live-token-detail-link" href={"/token/" + token.token_address}>
+              {chainKey === "base" ? <Link className="live-token-identity live-token-detail-link" href={"/token/" + token.token_address}> : <a className="live-token-identity live-token-detail-link" href={"https://explorer.solana.com/address/" + token.token_address} target="_blank" rel="noreferrer">}
                 <span className="live-token-avatar" style={token.image_url ? { backgroundImage: "url(" + token.image_url + ")" } : undefined}>{token.image_url ? null : token.symbol.slice(0, 1) || "?"}</span>
                 <span><strong>{token.name}</strong><small>{token.symbol}</small></span>
               </Link>
-              <div className="live-token-address"><small>PRICE</small><strong>{price(token.token_stats?.[0]?.price_native)}</strong></div>
-              <div className="live-token-address"><small>24H VOLUME</small><strong>{eth(token.token_stats?.[0]?.volume_24h_native)}</strong></div>
-              <div className="live-token-address"><small>MARKET CAP</small><strong>{eth(token.token_stats?.[0]?.market_cap_native)}</strong></div>
+              <div className="live-token-address"><small>PRICE</small><strong>{chainKey === "base" ? price(token.token_stats?.[0]?.price_native) : "—"}</strong></div>
+              <div className="live-token-address"><small>24H VOLUME</small><strong>{chainKey === "base" ? eth(token.token_stats?.[0]?.volume_24h_native) : "—"}</strong></div>
+              <div className="live-token-address"><small>MARKET CAP</small><strong>{chainKey === "base" ? eth(token.token_stats?.[0]?.market_cap_native) : "—"}</strong></div>
               <div className="live-token-address"><small>PROGRESS</small><strong>{token.token_stats?.[0] ? Math.min(100, Math.max(0, Number(token.token_stats[0].graduation_progress) || 0)).toFixed(1) + "%" : "—"}</strong></div>
-              <a className="token-explorer-link" href={`https://sepolia.basescan.org/token/${token.token_address}`} target="_blank" rel="noreferrer">BaseScan ↗</a>
+              <a className="token-explorer-link" href={chainKey === "base" ? `https://sepolia.basescan.org/token/${token.token_address}` : `https://explorer.solana.com/address/${token.token_address}`} target="_blank" rel="noreferrer">{chainKey === "base" ? "BaseScan ↗" : "Solana Explorer ↗"}</a>
             </article>
           ))}
-          <p className="market-data-note">Showing {tokens.length} indexed Base Sepolia launches. On-chain data remains authoritative.</p>
+          <p className="market-data-note">Showing {tokens.length} {chainKey === "base" ? "Base Sepolia" : "Solana"} token listings. On-chain data remains authoritative.</p>
           {error ? <p className="market-data-note" role="status">Refresh failed. Showing the last successfully loaded listings.</p> : null}
           {hasMore ? <button className="primary-button" type="button" onClick={loadMore} disabled={loadingMore}>{loadingMore ? "Loading…" : "Load more tokens"}</button> : null}
         </div>
