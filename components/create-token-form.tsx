@@ -96,12 +96,10 @@ export function CreateTokenForm({ factoryAddress }: CreateTokenFormProps) {
         const message = "MintOS token image authorization\nToken: " + tokenAddress.toLowerCase() + "\nCreator: " + creatorAddress.toLowerCase() + "\nImage: " + imageUrl;
         const signature = await signMessageAsync({ message });
         setImageStatus("Saving image to the token listing…");
-        const response = await fetch("/api/token-image", {
-          method: "POST", headers: { "content-type": "application/json" },
-          body: JSON.stringify({ tokenAddress, creatorAddress, imageUrl, signature })
+        const { error: linkError } = await supabase.functions.invoke("set-token-image", {
+          body: { tokenAddress, creatorAddress, imageUrl, signature }
         });
-        const result = await response.json() as { error?: string };
-        if (!response.ok) throw new Error(result.error || "Could not link token image.");
+        if (linkError) throw linkError;
         if (active) setImageStatus("Token image saved successfully.");
       } catch (uploadError) {
         if (active) setImageStatus(uploadError instanceof Error ? uploadError.message : "Token image upload failed.");
