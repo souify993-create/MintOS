@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BarChart3, Flame, Plus, TrendingUp, Users, Wallet, Zap, BadgeCheck, ArrowUpRight, Droplets, ArrowDown, CircleHelp, ArrowUp } from "lucide-react";
+import { ArrowRight, BarChart3, Flame, Plus, TrendingUp, Users, Wallet, Zap, BadgeCheck, Droplets, ArrowUp } from "lucide-react";
 import { useAccount, useBalance } from "wagmi";
 import { baseSepolia } from "wagmi/chains";
 import { SiteHeader } from "@/components/site-header";
@@ -171,7 +171,7 @@ export function HomeDashboard({ factoryAddress }: { factoryAddress: string }) {
         <div className="pink-bottom-heading"><span><Plus/></span><div><h2>Create Your Token</h2><p>Launch your own meme token in seconds!</p></div></div>
         <CreateTokenForm factoryAddress={factoryAddress}/>
       </div>
-      <div className="pink-wallet-card">
+      <div className="pink-wallet-card" id="wallet">
         <div className="pink-bottom-heading"><span><Wallet/></span><h2>Your Wallet</h2></div>
         <div className="pink-wallet-connect"><span>Connect to see your balances</span></div>
         {isConnected && address ? <>
