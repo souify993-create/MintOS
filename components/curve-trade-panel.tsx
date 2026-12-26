@@ -27,8 +27,8 @@ export function CurveTradePanel({ vaultAddress, tokenAddress, tokenSymbol, token
   const [slippage, setSlippage] = useState("1");
   const [action, setAction] = useState<"buy" | "approve" | "sell" | null>(null);
   const { address, isConnected } = useAccount();
-  const ethBalanceQuery = useBalance({ address, chainId: CHAIN_ID, query: { enabled: Boolean(address && chainId === CHAIN_ID), refetchInterval: 15000 } });
   const chainId = useChainId();
+  const ethBalanceQuery = useBalance({ address, chainId: CHAIN_ID, query: { enabled: Boolean(address && chainId === CHAIN_ID), refetchInterval: 15000 } });
   const { switchChain, isPending: isSwitching } = useSwitchChain();
   const { writeContract, data: hash, isPending, error, reset } = useWriteContract();
   const { isLoading: isConfirming, isSuccess: isConfirmed, error: receiptError } = useWaitForTransactionReceipt({ hash });
