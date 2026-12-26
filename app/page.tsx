@@ -70,7 +70,7 @@ export default function Home() {
       <section className="create-banner" id="create">
         <div className="banner-orb" /><div className="banner-icon"><Zap size={20} /></div>
         <div className="banner-copy"><span className="eyebrow">YOUR IDEA, YOUR TOKEN</span><h2>Ready to make it real?</h2><p>Token creation has no MintOS platform fee. You only pay the network gas required to deploy.</p></div>
-        <div className="banner-form-wrap"><CreateTokenForm factoryAddress={process.env.NEXT_PUBLIC_MINTOS_FACTORY_ADDRESS} /></div>
+        <div className="banner-form-wrap"><CreateTokenForm factoryAddress={process.env.NEXT_PUBLIC_MINTOS_FACTORY_ADDRESS ?? "0x2f7ff87e87cf0ce49c7e629474060bef79996290"} /></div>
       </section>
 
       <section className="steps-section" id="how-it-works">
