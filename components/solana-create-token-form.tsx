@@ -41,7 +41,8 @@ export function SolanaCreateTokenForm() {
     if (!name.trim() || !symbol.trim() || busy) return;
     setBusy(true); setError(""); setStatus("Connect your Solana wallet…"); setSignature(""); setMintAddress("");
     try {
-      const walletWindow = window as unknown as { phantom?: { solana?: Provider }; solflare?: Provider; solana?: Provider };\n      const provider = walletWindow.phantom?.solana ?? walletWindow.solflare ?? walletWindow.solana;
+      const walletWindow = window as unknown as { phantom?: { solana?: Provider }; solflare?: Provider; solana?: Provider };
+      const provider = walletWindow.phantom?.solana ?? walletWindow.solflare ?? walletWindow.solana;
       if (!provider) throw new Error("Open MintOS inside Phantom or Solflare wallet browser.");
       const connected = await provider.connect();
       const owner = connected?.publicKey ?? provider.publicKey;
