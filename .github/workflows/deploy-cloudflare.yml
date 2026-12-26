@@ -1,0 +1,49 @@
+name: Deploy MintOS to Cloudflare
+
+on:
+  workflow_run:
+    workflows: ["MintOS CI"]
+    branches: ["feat/base-mvp-foundation"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout verified commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Setup Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+            version: stable
+
+      - name: Build and export contract artifact
+        run: |
+          forge build
+          node scripts/export-factory-artifact.mjs
+
+      - name: Build Cloudflare Worker
+        run: npm run cf:build
+
+      - name: Deploy mintos-app Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: "030c92fded335f2ca85742c827be444c"
+          command: deploy
