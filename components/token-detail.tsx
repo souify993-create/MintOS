@@ -5,6 +5,7 @@ import { ArrowUpRight, ExternalLink, ShieldCheck } from "lucide-react";
 import { isAddress } from "viem";
 import { createSupabaseBrowserClient } from "@/lib/supabase";
 import { SiteHeader } from "@/components/site-header";
+import { AdsterraSlot } from "@/components/adsterra-slot";
 import { CurveTradePanel } from "@/components/curve-trade-panel";
 import { TokenPriceChart } from "@/components/token-price-chart";
 type Token={id:string;token_address:string;vault_address:string|null;creator_address:string;name:string;symbol:string;description:string|null;image_url:string|null;decimals:number;total_supply_raw:string;creation_tx_hash:string|null;created_at:string};
@@ -34,6 +35,7 @@ export function TokenDetail({address}:{address:string}){
  },[supabase,address,retryCount]);
  return <main className="site-shell token-detail-shell">
   <SiteHeader tokenPage />
+  <AdsterraSlot />
   {!isAddress(address)?<section className="token-state"><h1>Invalid token address</h1><p>The URL does not contain a valid EVM address.</p></section>:null}
   {isAddress(address)&&!supabase?<section className="token-state"><h1>Marketplace data unavailable</h1><p>MintOS is not connected to its Supabase data service. Try again later.</p></section>:null}
   {isAddress(address)&&supabase&&loading?<section className="token-state"><h1>Loading token…</h1><p>Fetching indexed Base Sepolia data.</p></section>:null}
