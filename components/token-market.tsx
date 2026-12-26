@@ -98,7 +98,7 @@ export function TokenMarket({ chainKey = "base" }: { chainKey?: "base" | "solana
       if (interval) window.clearInterval(interval);
       if (channel) void supabase.removeChannel(channel);
     };
-  }, [supabase, search, offset]);
+  }, [supabase, search, offset, chainKey]);
 
   const changeSearch = (value: string) => {
     setSearch(value);
@@ -146,10 +146,17 @@ export function TokenMarket({ chainKey = "base" }: { chainKey?: "base" | "solana
         <div className="live-token-list">
           {tokens.map((token) => (
             <article className="live-token-row" key={token.token_address}>
-              {chainKey === "base" ? <Link className="live-token-identity live-token-detail-link" href={"/token/" + token.token_address}> : <a className="live-token-identity live-token-detail-link" href={"https://explorer.solana.com/address/" + token.token_address} target="_blank" rel="noreferrer">}
-                <span className="live-token-avatar" style={token.image_url ? { backgroundImage: "url(" + token.image_url + ")" } : undefined}>{token.image_url ? null : token.symbol.slice(0, 1) || "?"}</span>
-                <span><strong>{token.name}</strong><small>{token.symbol}</small></span>
-              </Link>
+              {chainKey === "base" ? (
+                <Link className="live-token-identity live-token-detail-link" href={"/token/" + token.token_address}>
+                  <span className="live-token-avatar" style={token.image_url ? { backgroundImage: "url(" + token.image_url + ")" } : undefined}>{token.image_url ? null : token.symbol.slice(0, 1) || "?"}</span>
+                  <span><strong>{token.name}</strong><small>{token.symbol}</small></span>
+                </Link>
+              ) : (
+                <a className="live-token-identity live-token-detail-link" href={"https://explorer.solana.com/address/" + token.token_address} target="_blank" rel="noreferrer">
+                  <span className="live-token-avatar" style={token.image_url ? { backgroundImage: "url(" + token.image_url + ")" } : undefined}>{token.image_url ? null : token.symbol.slice(0, 1) || "?"}</span>
+                  <span><strong>{token.name}</strong><small>{token.symbol}</small></span>
+                </a>
+              )}
               <div className="live-token-address"><small>PRICE</small><strong>{chainKey === "base" ? price(token.token_stats?.[0]?.price_native) : "—"}</strong></div>
               <div className="live-token-address"><small>24H VOLUME</small><strong>{chainKey === "base" ? eth(token.token_stats?.[0]?.volume_24h_native) : "—"}</strong></div>
               <div className="live-token-address"><small>MARKET CAP</small><strong>{chainKey === "base" ? eth(token.token_stats?.[0]?.market_cap_native) : "—"}</strong></div>
