@@ -77,9 +77,14 @@ export function TokenMarket() {
 
     void load();
     const interval = offset === 0 ? window.setInterval(() => void load(), 15_000) : null;
+    const channel = offset === 0 ? supabase.channel("mintos-market-live")
+      .on("postgres_changes", { event: "*", schema: "public", table: "tokens" }, () => void load())
+      .on("postgres_changes", { event: "*", schema: "public", table: "token_stats" }, () => void load())
+      .subscribe() : null;
     return () => {
       active = false;
       if (interval) window.clearInterval(interval);
+      if (channel) void supabase.removeChannel(channel);
     };
   }, [supabase, search, offset]);
 
