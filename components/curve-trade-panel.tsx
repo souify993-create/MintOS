@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { formatUnits, isAddress, parseEther, parseUnits } from "viem";
-import { useAccount, useChainId, useReadContract, useSwitchChain, useWaitForTransactionReceipt, useWriteContract } from "wagmi";
+import { useAccount, useBalance, useChainId, useReadContract, useSwitchChain, useWaitForTransactionReceipt, useWriteContract } from "wagmi";
 import { LoaderCircle } from "lucide-react";
 import { MINTOS_CURVE_VAULT_ABI, MINTOS_ERC20_TRADE_ABI } from "@/lib/abis/mintos-curve-vault";
 
@@ -27,6 +27,7 @@ export function CurveTradePanel({ vaultAddress, tokenAddress, tokenSymbol, token
   const [slippage, setSlippage] = useState("1");
   const [action, setAction] = useState<"buy" | "approve" | "sell" | null>(null);
   const { address, isConnected } = useAccount();
+  const ethBalanceQuery = useBalance({ address, chainId: CHAIN_ID, query: { enabled: Boolean(address && chainId === CHAIN_ID), refetchInterval: 15000 } });
   const chainId = useChainId();
   const { switchChain, isPending: isSwitching } = useSwitchChain();
   const { writeContract, data: hash, isPending, error, reset } = useWriteContract();
@@ -57,7 +58,7 @@ export function CurveTradePanel({ vaultAddress, tokenAddress, tokenSymbol, token
   const balanceQuery = useReadContract({
     address: token, abi: MINTOS_ERC20_TRADE_ABI, functionName: "balanceOf",
     args: [address!], chainId: CHAIN_ID,
-    query: { enabled: Boolean(address && token && chainId === CHAIN_ID) }
+    query: { enabled: Boolean(address && token && chainId === CHAIN_ID), refetchInterval: 15000 }
   });
   const graduatedQuery = useReadContract({
     address: vault, abi: MINTOS_CURVE_VAULT_ABI, functionName: "graduated",
@@ -124,7 +125,7 @@ export function CurveTradePanel({ vaultAddress, tokenAddress, tokenSymbol, token
           <div className="curve-trade-quote"><span>Platform fee (1%)</span><strong>{sellQuery.data ? display(sellQuery.data[1], 18, 6) + " ETH" : "—"}</strong></div>
           <div className="curve-trade-quote"><span>Minimum ETH (after slippage)</span><strong>{sellQuery.data && validSlippage ? display(minEthOut, 18, 6) + " ETH" : "—"}</strong></div>
           <button className="primary-button" type="button" onClick={beginSell} disabled={!isConnected || wrongNetwork || busy || graduatedQuery.data === true || !sellQuery.data || !hasSellBalance || !validSlippage || Boolean(sellQuery.error)}>{busy && (action === "approve" || action === "sell") ? action === "approve" ? "Approving…" : "Selling…" : needsApproval ? "Approve tokens" : "Sell"}</button>
-          {isConnected ? <small className="curve-trade-balance">Wallet balance: {display(balanceQuery.data, tokenDecimals, 3)} {tokenSymbol}</small> : null}
+          
         </div>
       </div>
       {!isConnected ? <p className="curve-trade-muted">Connect your wallet to buy or sell. A quote preview is read-only.</p> : null}
