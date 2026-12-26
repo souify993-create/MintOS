@@ -13,12 +13,12 @@ function isMobileBrowser() {
   return typeof navigator !== "undefined" && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 }
 
-function trustWalletLink(uri: string) {
-  return "https://link.trustwallet.com/wc?uri=" + encodeURIComponent(uri);
+function metaMaskLink(uri: string) {
+  return "https://metamask.app.link/wc?uri=" + encodeURIComponent(uri);
 }
 
-function oneKeyLink(uri: string) {
-  return "https://app.onekey.so/wc/connect/wc?uri=" + encodeURIComponent(uri);
+function trustWalletLink(uri: string) {
+  return "https://link.trustwallet.com/wc?uri=" + encodeURIComponent(uri);
 }
 
 export function SolanaWalletButton() {
@@ -32,10 +32,7 @@ export function SolanaWalletButton() {
   const address = account ?? "";
 
   useEffect(() => {
-    if (!address) {
-      setBalance(null);
-      return;
-    }
+    if (!address) return;
     let active = true;
     const load = async () => {
       try {
@@ -49,10 +46,6 @@ export function SolanaWalletButton() {
     const timer = window.setInterval(() => void load(), 20000);
     return () => { active = false; window.clearInterval(timer); };
   }, [address]);
-
-  useEffect(() => {
-    if (uri) setShowPairing(true);
-  }, [uri]);
 
   async function connect(id: WalletConnectorId) {
     try {
@@ -111,7 +104,7 @@ export function SolanaWalletButton() {
                 <span>{connectingId === item.id ? "Connecting…" : "Connect"}</span>
               </button>
             ))}
-            {connectors.length === 0 && <p className="wallet-menu-note">No Solana wallet was detected. Choose WalletConnect when available, or open MintOS in your wallet browser.</p>}
+            {connectors.length === 0 && <p className="wallet-menu-note">No compatible wallet detected. Use MetaMask or Trust Wallet from the mobile options, or open MintOS inside your wallet app.</p>}
             {error && <p className="wallet-error">{error}</p>}
           </>}
         </div>}
@@ -123,14 +116,14 @@ export function SolanaWalletButton() {
           <span className="walletconnect-kicker">MINTOS · SOLANA</span>
           <h3>Connect your wallet</h3>
           {mobile ? <>
-            <p>Choose a WalletConnect-compatible wallet on this phone. It will open for approval, then return to your browser.</p>
+            <p>Choose a wallet installed on this phone. Approve the connection in the wallet, then return to MintOS.</p>
             {uri ? <>
-              <a className="walletconnect-open-wallet" href={trustWalletLink(uri)} target="_blank" rel="noreferrer"><Wallet size={16}/>Open Trust Wallet<ExternalLink size={14}/></a>
-              <a className="walletconnect-open-wallet secondary" href={oneKeyLink(uri)} target="_blank" rel="noreferrer"><Wallet size={16}/>Open OneKey<ExternalLink size={14}/></a>
+              <a className="walletconnect-open-wallet" href={metaMaskLink(uri)} target="_blank" rel="noreferrer"><Wallet size={16}/>Open MetaMask<ExternalLink size={14}/></a>
+              <a className="walletconnect-open-wallet secondary" href={trustWalletLink(uri)} target="_blank" rel="noreferrer"><Wallet size={16}/>Open Trust Wallet<ExternalLink size={14}/></a>
               <button className="walletconnect-copy" type="button" onClick={() => void copyPairingUri()}><Copy size={14}/>Copy connection link</button>
-            </> : <p className="walletconnect-wait">Preparing a secure WalletConnect session…</p>}
+            </> : <p className="walletconnect-wait">Preparing wallet connection…</p>}
           </> : <>
-            <p>Scan this code with a WalletConnect-compatible Solana wallet.</p>
+            <p>Scan this code with MetaMask, Trust Wallet, or another compatible wallet.</p>
             {uri ? <div className="walletconnect-qr"><QRCodeSVG value={uri} size={220} level="M"/></div> : <p className="walletconnect-wait">Preparing QR code…</p>}
             <p className="walletconnect-hint">Keep this page open while you approve the connection.</p>
           </>}
