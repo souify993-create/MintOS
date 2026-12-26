@@ -69,6 +69,19 @@ npm run lint
 npm run build
 ```
 
+## Browser-assisted Base Sepolia factory deployment (mobile-friendly)
+
+The `/testnet-deploy` page can deploy the factory directly through the connected wallet, without a thirdweb secret key or exposing a wallet private key. CI compiles the Solidity factory with Foundry and exports only its ABI and creation bytecode to `lib/generated/mintos-factory.json`; on feature-branch pushes, CI commits the generated artifact after the full verification and build steps succeed.
+
+1. Wait for the MintOS CI run to pass and for the generated artifact commit to appear on the same feature branch.
+2. Open the app's `/testnet-deploy` route in the Codespaces preview.
+3. Connect the explicitly approved MetaMask wallet and confirm Base Sepolia (chain ID 84532).
+4. Review the preflight gas estimate and wallet balance. The page refuses a deployment if the wallet or chain is wrong or the estimated balance is insufficient.
+5. Only if the displayed configuration is correct, choose Deploy and review the transaction in MetaMask. The constructor is fixed to a 5 ETH virtual reserve and the approved wallet as fee recipient.
+6. The page waits for confirmation and verifies the deployed bytecode, virtual reserve, fee recipient, 1% fee and 10 ETH graduation target directly on-chain.
+
+This page is strictly Base Sepolia-only. It is not a mainnet deployment path. Do not sign if MetaMask shows any other network, wallet, or unexpected transaction. The 0.01 ETH test wallet balance is not guaranteed to cover deployment gas; the page estimates the required amount first.
+
 ## Base Sepolia factory deployment (manual, testnet only)
 
 The repository includes a deployment script that refuses to run unless the connected chain ID is Base Sepolia (84532). It also requires the deployer address and fee recipient to match exactly. It deploys the configured factory and trading vault system. This is testnet-only; DEX graduation and LP locking are not yet implemented.
