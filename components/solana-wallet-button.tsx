@@ -59,13 +59,13 @@ export function SolanaWalletButton() {
       setError("");
       setConnectingId(id);
       setOpen(false);
-      if (id === "walletconnect" && mobile) {
+      if (id === "wallet-standard:walletconnect" && mobile) {
         clearUri();
         setShowPairing(true);
         setConnectingId("");
         return;
       }
-      if (id === "walletconnect") setShowPairing(true);
+      if (id === "wallet-standard:walletconnect") setShowPairing(true);
       await connectWallet(id);
       setShowPairing(false);
       clearUri();
@@ -80,7 +80,7 @@ export function SolanaWalletButton() {
     try {
       setError("");
       setPendingMobileWallet(target);
-      const walletConnect = connectors.find((item) => item.id === "walletconnect");
+      const walletConnect = connectors.find((item) => item.id === "wallet-standard:walletconnect");
       if (!walletConnect) throw new Error("WalletConnect is unavailable. Please try again.");
       await connectWallet(walletConnect.id);
     } catch (cause) {
@@ -150,7 +150,7 @@ export function SolanaWalletButton() {
           <div className="walletconnect-hint" style={{ marginBottom: 12, padding: 10, border: "1px solid rgba(255,255,255,.18)", borderRadius: 8, fontSize: 12 }}>
             <strong>Connection diagnostics</strong>
             <div>WalletConnect project ID: {process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID ? "configured" : "missing"}</div>
-            <div>WalletConnect connector: {connectors.some((item) => item.id === "walletconnect") ? "detected" : "NOT DETECTED"}</div>
+            <div>WalletConnect connector: {connectors.some((item) => item.id === "wallet-standard:walletconnect") ? "detected" : "NOT DETECTED"}</div>
             <div>Detected connector IDs: {connectors.length ? connectors.map((item) => item.id).join(", ") : "none"}</div>
           </div>
           {mobile ? <>
