@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { Buffer } from "buffer";
 import { Connection, Keypair, PublicKey, SystemProgram, Transaction, TransactionInstruction } from "@solana/web3.js";
 import { ArrowUpRight, CheckCircle2, LoaderCircle } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase";
