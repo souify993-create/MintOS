@@ -75,7 +75,7 @@ export function NeonLaunchpad() {
     {tab==="curves"&&<section className="neon-section">
       <div className="neon-section-title"><div><span className="neon-kicker">DISCOVER THE MARKET</span><h1>Live Curves</h1><p>{network === "base" ? "Explore recently launched Base Sepolia tokens and open their live curve." : "Explore Solana SPL tokens created through MintOS."}</p></div><span className="neon-index">02 / MARKET</span></div>
       <div className="neon-market-filters"><span className="selected"><i/> Live Tokens</span><span>New</span><span>Trending</span><span>Almost Out</span></div>
-      <div className="neon-panel neon-market-panel"><div className="neon-panel-heading"><span><Flame size={17}/></span><div><b>Token launches</b><small>{network === "base" ? "INDEXED ON BASE SEPOLIA" : "MINTOS SOLANA LAUNCHES"}</small></div><span className="neon-live-label">"LIVE LISTINGS"</span></div><TokenMarket chainKey={network}/></div>
+      <div className="neon-panel neon-market-panel"><div className="neon-panel-heading"><span><Flame size={17}/></span><div><b>Token launches</b><small>{network === "base" ? "INDEXED ON BASE SEPOLIA" : "MINTOS SOLANA LAUNCHES"}</small></div><span className="neon-live-label">LIVE LISTINGS</span></div><TokenMarket chainKey={network}/></div>
     </section>}
 
     {tab==="swap"&&<section className="neon-section">
