@@ -131,7 +131,7 @@ export function TokenMarket({ chainKey = "base" }: { chainKey?: "base" | "solana
       </div>
 
       {!supabase ? (
-        <div className="empty-market"><strong>Marketplace preview</strong><p>Connect the MintOS Supabase project to load indexed Base Sepolia launches.</p><a href="#create">Prepare your first launch →</a></div>
+        <div className="empty-market"><strong>Marketplace preview</strong><p>Connect the MintOS Supabase project to load indexed {chainKey === "base" ? "Base Sepolia" : "Solana"} launches.</p><a href="#create">Prepare your first launch →</a></div>
       ) : null}
       {supabase && loading && tokens.length === 0 ? (
         <div className="empty-market"><strong>Loading indexed launches…</strong><p>Reading verified token listings from the MintOS database.</p></div>
