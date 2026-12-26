@@ -10,4 +10,5 @@ drop policy if exists "MintOS public token image uploads" on storage.objects;
 create policy "MintOS public token image uploads"
 on storage.objects for insert
 to anon, authenticated
-with check (bucket_id = 'token-images');
+with check (bucket_id = 'token-images' and (storage.foldername(name))[1] ~ '^0x[a-f0-9]{40}
+);
