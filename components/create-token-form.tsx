@@ -1,16 +1,18 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { isAddress } from "viem";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { decodeEventLog, isAddress } from "viem";
 import {
   useAccount,
   useChainId,
   useSwitchChain,
   useWaitForTransactionReceipt,
-  useWriteContract
+  useWriteContract,
+  useSignMessage
 } from "wagmi";
 import { ArrowUpRight, CheckCircle2, LoaderCircle, ShieldAlert } from "lucide-react";
 import { MINTOS_FACTORY_ABI, MINTOS_FACTORY_CHAIN_ID } from "@/lib/abis/mintos-factory";
+import { createSupabaseBrowserClient } from "@/lib/supabase";
 
 type CreateTokenFormProps = {
   factoryAddress?: string;
@@ -36,7 +38,11 @@ function friendlyTransactionError(message?: string) {
 export function CreateTokenForm({ factoryAddress }: CreateTokenFormProps) {
   const [name, setName] = useState("");
   const [symbol, setSymbol] = useState("");
-  const { isConnected } = useAccount();
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [imageStatus, setImageStatus] = useState("");
+  const imageHandled = useRef<string | null>(null);
+  const { address, isConnected } = useAccount();
   const chainId = useChainId();
   const { switchChain, isPending: isSwitching } = useSwitchChain();
   const {
@@ -49,15 +55,76 @@ export function CreateTokenForm({ factoryAddress }: CreateTokenFormProps) {
   const {
     isLoading: isConfirming,
     isSuccess: isConfirmed,
-    error: receiptError
+    error: receiptError,
+    data: receipt
   } = useWaitForTransactionReceipt({ hash });
 
+  const { signMessageAsync } = useSignMessage();
   const configuredAddress = Boolean(factoryAddress && isAddress(factoryAddress));
   const nameBytes = new TextEncoder().encode(name.trim()).length;
   const symbolBytes = new TextEncoder().encode(symbol.trim()).length;
   const valid = nameBytes > 0 && nameBytes <= 32 && symbolBytes > 0 && symbolBytes <= 12;
   const wrongNetwork = isConnected && chainId !== MINTOS_FACTORY_CHAIN_ID;
   const canSubmit = configuredAddress && isConnected && !wrongNetwork && valid && !isPending && !isConfirming;
+
+  useEffect(() => {
+    if (!isConfirmed || !hash || !receipt || !imageFile || !address || imageHandled.current === hash) return;
+    imageHandled.current = hash;
+    let active = true;
+    const saveImage = async () => {
+      try {
+        setImageStatus("Confirming token image with your wallet…");
+        const creationLog = receipt.logs.find((log) => {
+          try { decodeEventLog({ abi: MINTOS_FACTORY_ABI, eventName: "TokenCreated", topics: log.topics, data: log.data }); return true; }
+          catch { return false; }
+        });
+        if (!creationLog) throw new Error("Token creation event was not found in the confirmed transaction.");
+        const decoded = decodeEventLog({ abi: MINTOS_FACTORY_ABI, eventName: "TokenCreated", topics: creationLog.topics, data: creationLog.data });
+        const tokenAddress = decoded.args.token;
+        const creatorAddress = decoded.args.creator;
+        const extension = imageFile.type === "image/png" ? "png" : imageFile.type === "image/webp" ? "webp" : "jpg";
+        const path = tokenAddress.toLowerCase() + "/" + crypto.randomUUID() + "." + extension;
+        const supabase = createSupabaseBrowserClient();
+        if (!supabase) throw new Error("Image storage is not configured.");
+        setImageStatus("Uploading token image…");
+        const { error: uploadError } = await supabase.storage.from("token-images").upload(path, imageFile, {
+          cacheControl: "31536000", contentType: imageFile.type, upsert: false
+        });
+        if (uploadError) throw uploadError;
+        const { data } = supabase.storage.from("token-images").getPublicUrl(path);
+        const imageUrl = data.publicUrl;
+        const message = "MintOS token image authorization\nToken: " + tokenAddress.toLowerCase() + "\nCreator: " + creatorAddress.toLowerCase() + "\nImage: " + imageUrl;
+        const signature = await signMessageAsync({ message });
+        setImageStatus("Saving image to the token listing…");
+        const response = await fetch("/api/token-image", {
+          method: "POST", headers: { "content-type": "application/json" },
+          body: JSON.stringify({ tokenAddress, creatorAddress, imageUrl, signature })
+        });
+        const result = await response.json() as { error?: string };
+        if (!response.ok) throw new Error(result.error || "Could not link token image.");
+        if (active) setImageStatus("Token image saved successfully.");
+      } catch (uploadError) {
+        if (active) setImageStatus(uploadError instanceof Error ? uploadError.message : "Token image upload failed.");
+      }
+    };
+    void saveImage();
+    return () => { active = false; };
+  }, [isConfirmed, hash, receipt, imageFile, address, signMessageAsync]);
+
+  function selectImage(file?: File) {
+    if (!file) { setImageFile(null); setImagePreview(null); return; }
+    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
+      setImageStatus("Choose a PNG, JPG or WebP image.");
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      setImageStatus("Image must be 2 MB or smaller.");
+      return;
+    }
+    setImageFile(file);
+    setImagePreview(URL.createObjectURL(file));
+    setImageStatus("Image ready. It will be uploaded after the token is confirmed.");
+  }
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -97,6 +164,14 @@ export function CreateTokenForm({ factoryAddress }: CreateTokenFormProps) {
             <input value={symbol} onChange={(event) => setSymbol(event.target.value)} maxLength={12} placeholder="e.g. MINT" required />
             <small>{symbolBytes}/12 bytes</small>
           </label>
+          <div className="token-image-field">
+            <label htmlFor="mintos-token-image">Token image</label>
+            <label className="token-image-drop" htmlFor="mintos-token-image">
+              <span className="token-image-preview" style={imagePreview ? { backgroundImage: "url(" + imagePreview + ")" } : undefined}>{imagePreview ? null : "+"}</span>
+              <span><strong>{imageFile ? imageFile.name : "Upload token image"}</strong><small>PNG, JPG or WebP · Max 2 MB</small></span>
+            </label>
+            <input id="mintos-token-image" className="token-image-input" type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => selectImage(event.target.files?.[0])} />
+          </div>
           {wrongNetwork ? (
             <button className="primary-button create-token-submit" type="button" onClick={() => switchChain({ chainId: MINTOS_FACTORY_CHAIN_ID })} disabled={isSwitching}>
               {isSwitching ? "Switching network…" : "Switch to Base Sepolia"}
@@ -111,6 +186,7 @@ export function CreateTokenForm({ factoryAddress }: CreateTokenFormProps) {
       )}
 
       {!isConnected && configuredAddress && <p className="create-token-hint">Connect your wallet to create a token.</p>}
+      {imageStatus ? <p className="token-image-status" role="status">{imageStatus}</p> : null}
       {hash && <div className="create-token-result"><span>{isConfirmed ? <CheckCircle2 size={16} /> : <LoaderCircle size={16} className="spin-icon" />}{isConfirmed ? "Transaction confirmed" : "Transaction submitted"}</span><a href={`https://sepolia.basescan.org/tx/${hash}`} target="_blank" rel="noreferrer">View transaction <ArrowUpRight size={13} /></a></div>}
       {(error || receiptError) && <p className="create-token-error">{friendlyTransactionError((error || receiptError)?.message)}</p>}
       <p className="create-token-footnote">MintOS charges no creation fee. You pay Base Sepolia testnet gas only. After a verified Base Sepolia deployment, each launch receives its own bonding-curve vault for testnet trading.</p>
