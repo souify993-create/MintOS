@@ -57,7 +57,7 @@ export function TokenPriceChart({ trades, decimals, symbol }: Props) {
     y: 20 + ((max - point.price) / spread) * 190,
   }));
   const line = coordinates.map((point) => `${point.x},${point.y}`).join(" ");
-  const area = coordinates.length ? `34,220 ${line} 866,220` : "";
+  const area = coordinates.length > 1 ? `34,220 ${line} 866,220` : "";
   const change = first && latest && first.price > 0 ? ((latest.price - first.price) / first.price) * 100 : null;
 
   return (
