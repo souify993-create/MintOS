@@ -499,3 +499,17 @@ body{background:radial-gradient(ellipse at 12% 0%,#ffdce9 0,transparent 38%),rad
   .mintos-topbar .wallet-button{font-size:9px;padding:8px}
   .slippage-options button{font-size:8px}
 }
+
+.token-image-field{display:grid;gap:8px;grid-column:1/-1}
+.token-image-field>label:first-child{font-size:11px;font-weight:800;color:#6e3450}
+.token-image-drop{min-height:76px;display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px dashed #df8db1;border-radius:12px;background:#fff0f6;cursor:pointer}
+.token-image-drop:hover{border-color:#c2185b;background:#ffe8f1}
+.token-image-drop>span:last-child{display:grid;gap:4px}
+.token-image-drop strong{font-size:11px;color:#7b3453}
+.token-image-drop small{font-size:9px;color:#9b7185}
+.token-image-preview{width:54px;height:54px;display:grid;place-items:center;flex:0 0 54px;border-radius:12px;border:1px solid #efbfd2;background-color:#ffe0ed;background-position:center;background-size:cover;color:#c2185b;font-size:26px;font-weight:800}
+.token-image-input{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+.token-image-status{margin:8px 0 0;color:#a31553;font-size:10px;line-height:1.6;overflow-wrap:anywhere}
+.live-token-avatar,.token-detail-avatar{background-position:center;background-size:cover;background-repeat:no-repeat}
+.token-detail-avatar{overflow:hidden}
+@media(max-width:700px){.token-image-field{grid-column:1}.token-image-drop{min-height:68px}.token-image-preview{width:48px;height:48px;flex-basis:48px}}
