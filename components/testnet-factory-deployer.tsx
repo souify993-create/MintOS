@@ -1,13 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import {
   concat,
   encodeAbiParameters,
   formatEther,
   parseEther,
   type Abi,
-  type Hex
+  type Hex,
+  type Address
 } from "viem";
 import { baseSepolia } from "wagmi/chains";
 import {
@@ -105,7 +106,7 @@ export function TestnetFactoryDeployer() {
       }
 
       setStage("Verifying the deployed factory configuration on-chain…");
-      const [reserve, feeRecipient, feeBps, graduationTarget, code] = await Promise.all([
+      const [reserveRaw, feeRecipientRaw, feeBpsRaw, graduationTargetRaw, code] = await Promise.all([
         publicClient.readContract({ address: receipt.contractAddress, abi: FACTORY_ABI, functionName: "virtualEthReserve" }),
         publicClient.readContract({ address: receipt.contractAddress, abi: FACTORY_ABI, functionName: "feeRecipient" }),
         publicClient.readContract({ address: receipt.contractAddress, abi: FACTORY_ABI, functionName: "FEE_BPS" }),
@@ -113,10 +114,14 @@ export function TestnetFactoryDeployer() {
         publicClient.getBytecode({ address: receipt.contractAddress })
       ]);
 
+      const reserve = reserveRaw as bigint;
+      const feeRecipient = feeRecipientRaw as Address;
+      const feeBps = feeBpsRaw as bigint;
+      const graduationTarget = graduationTargetRaw as bigint;
       if (
         reserve !== VIRTUAL_ETH_RESERVE ||
         feeRecipient.toLowerCase() !== APPROVED_DEPLOYER.toLowerCase() ||
-        feeBps !== EXPECTED_FEE_BPS ||
+        feeBps !== BigInt(EXPECTED_FEE_BPS) ||
         graduationTarget !== EXPECTED_GRADUATION_TARGET ||
         !code
       ) {
@@ -212,7 +217,7 @@ export function TestnetFactoryDeployer() {
   );
 }
 
-const buttonStyle: React.CSSProperties = {
+const buttonStyle: CSSProperties = {
   border: "1px solid #586273",
   borderRadius: 9,
   background: "#202938",
