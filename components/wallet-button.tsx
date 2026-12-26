@@ -2,11 +2,17 @@
 
 import { useState } from "react";
 import { Check, ChevronDown, Copy, LogOut, Wallet } from "lucide-react";
-import { useAccount, useConnect, useDisconnect, useSwitchChain } from "wagmi";
+import { useAccount, useBalance, useConnect, useDisconnect, useSwitchChain } from "wagmi";
 import { baseSepolia } from "wagmi/chains";
 
 function shortAddress(address: string) {
   return address.slice(0, 6) + "…" + address.slice(-4);
+}
+
+function prettyBalance(value?: string) {
+  if (!value) return "Loading…";
+  const number = Number(value);
+  return Number.isFinite(number) ? number.toLocaleString(undefined, { maximumFractionDigits: 5 }) : "—";
 }
 
 export function WalletButton() {
@@ -15,6 +21,11 @@ export function WalletButton() {
   const { connectors, connect, isPending, error } = useConnect();
   const { disconnect } = useDisconnect();
   const { switchChain, isPending: isSwitching } = useSwitchChain();
+  const ethBalance = useBalance({
+    address,
+    chainId: baseSepolia.id,
+    query: { enabled: Boolean(address && chainId === baseSepolia.id), refetchInterval: 15000 },
+  });
 
   async function copyAddress() {
     if (address) await navigator.clipboard.writeText(address);
@@ -29,7 +40,12 @@ export function WalletButton() {
         {open && <div className="wallet-menu">
           <div className="wallet-menu-heading"><span className="wallet-status" /> Wallet connected</div>
           <div className="wallet-address">{shortAddress(address)}</div>
-          {chainId !== baseSepolia.id && <button className="wallet-menu-item" onClick={() => switchChain({ chainId: baseSepolia.id })} disabled={isSwitching}>Switch to Base Sepolia</button>}
+          <div className="wallet-balance-card">
+            <span>ETH balance</span>
+            <strong>{chainId === baseSepolia.id ? prettyBalance(ethBalance.data?.formatted) + " ETH" : "Switch network to view"}</strong>
+            {ethBalance.isError && <small>Balance temporarily unavailable</small>}
+          </div>
+          {chainId !== baseSepolia.id && <button className="wallet-menu-item" onClick={() => switchChain({ chainId: baseSepolia.id })} disabled={isSwitching}>{isSwitching ? "Switching…" : "Switch to Base Sepolia"}</button>}
           <button className="wallet-menu-item" onClick={copyAddress}><Copy size={14}/> Copy address</button>
           <button className="wallet-menu-item danger" onClick={() => { disconnect(); setOpen(false); }}><LogOut size={14}/> Disconnect</button>
         </div>}
