@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 type ChartTrade = {
   side: "buy" | "sell";
@@ -26,6 +26,13 @@ function formatPrice(value: number) {
 
 export function TokenPriceChart({ trades, decimals, symbol }: Props) {
   const [range, setRange] = useState<Range>("ALL");
+  const [now, setNow] = useState(0);
+  useEffect(() => {
+    const update = () => setNow(Date.now());
+    update();
+    const timer = window.setInterval(update, 30000);
+    return () => window.clearInterval(timer);
+  }, []);
   const points = useMemo(() => {
     const windows: Record<Exclude<Range, "ALL">, number> = {
       "1H": 60 * 60 * 1000,
@@ -36,9 +43,8 @@ export function TokenPriceChart({ trades, decimals, symbol }: Props) {
       .map((trade) => ({ ...trade, time: new Date(trade.occurred_at).getTime(), price: priceOf(trade, decimals) }))
       .filter((trade) => trade.price > 0 && Number.isFinite(trade.time))
       .sort((a, b) => a.time - b.time);
-    const latestTime = pointsForRange.length ? pointsForRange[pointsForRange.length - 1].time : 0;
-    return range === "ALL" ? pointsForRange : pointsForRange.filter((trade) => trade.time >= latestTime - windows[range]);
-  }, [trades, decimals, range]);
+    return range === "ALL" || now === 0 ? pointsForRange : pointsForRange.filter((trade) => trade.time >= now - windows[range]);
+  }, [trades, decimals, range, now]);
 
   const latest = points.at(-1);
   const first = points[0];
