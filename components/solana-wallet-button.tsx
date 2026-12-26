@@ -147,6 +147,12 @@ export function SolanaWalletButton() {
           <button className="walletconnect-close" type="button" onClick={() => { setShowPairing(false); setPendingMobileWallet(""); clearUri(); }} aria-label="Close"><X size={18}/></button>
           <span className="walletconnect-kicker">MINTOS · SOLANA</span>
           <h3>Connect your wallet</h3>
+          <div className="walletconnect-hint" style={{ marginBottom: 12, padding: 10, border: "1px solid rgba(255,255,255,.18)", borderRadius: 8, fontSize: 12 }}>
+            <strong>Connection diagnostics</strong>
+            <div>WalletConnect project ID: {process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID ? "configured" : "missing"}</div>
+            <div>WalletConnect connector: {connectors.some((item) => item.id === "walletconnect") ? "detected" : "NOT DETECTED"}</div>
+            <div>Detected connector IDs: {connectors.length ? connectors.map((item) => item.id).join(", ") : "none"}</div>
+          </div>
           {mobile ? <>
             <p>Choose a wallet installed on this phone. Approve the connection in the wallet, then return to MintOS.</p>
             {pendingMobileWallet ? <p className="walletconnect-wait">Preparing {pendingMobileWallet === "metamask" ? "MetaMask" : "Trust Wallet"} connection…</p> : <>
