@@ -124,13 +124,19 @@ export function SolanaWalletButton() {
             <button className="wallet-menu-item danger" onClick={() => void disconnect()}><LogOut size={14}/>Disconnect</button>
           </> : <>
             <div className="wallet-menu-heading">Connect to Solana Mainnet</div>
-            {connectors.map((item) => (
-              <button className="wallet-menu-item" key={item.id} disabled={!item.ready || isConnecting} onClick={() => void connect(item.id)}>
-                <span className="wallet-choice-name">{item.icon ? <img src={item.icon} alt="" width={20} height={20}/> : <Wallet size={16}/>} {item.name}</span>
-                <span>{connectingId === item.id ? "Connecting…" : "Connect"}</span>
-              </button>
-            ))}
-            {connectors.length === 0 && <p className="wallet-menu-note">No compatible wallet detected. Use MetaMask or Trust Wallet from the mobile options, or open MintOS inside your wallet app.</p>}
+            {mobile ? <>
+              <button className="wallet-menu-item" disabled={isConnecting || Boolean(pendingMobileWallet)} onClick={() => { setOpen(false); setShowPairing(true); setError(""); }}><span className="wallet-choice-name"><Wallet size={16}/>MetaMask</span><span>Connect</span></button>
+              <button className="wallet-menu-item" disabled={isConnecting || Boolean(pendingMobileWallet)} onClick={() => { setOpen(false); setShowPairing(true); setError(""); }}><span className="wallet-choice-name"><Wallet size={16}/>Trust Wallet</span><span>Connect</span></button>
+              <p className="wallet-menu-note">Choose your wallet in the next step.</p>
+            </> : <>
+              {connectors.map((item) => (
+                <button className="wallet-menu-item" key={item.id} disabled={!item.ready || isConnecting} onClick={() => void connect(item.id)}>
+                  <span className="wallet-choice-name">{item.icon ? <img src={item.icon} alt="" width={20} height={20}/> : <Wallet size={16}/>} {item.name}</span>
+                  <span>{connectingId === item.id ? "Connecting…" : "Connect"}</span>
+                </button>
+              ))}
+              {connectors.length === 0 && <p className="wallet-menu-note">No compatible wallet detected. Open MintOS inside a compatible wallet app.</p>}
+            </>}
             {error && <p className="wallet-error">{error}</p>}
           </>}
         </div>}
