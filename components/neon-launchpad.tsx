@@ -6,6 +6,7 @@ import { useAccount, useBalance } from "wagmi";
 import { BrandLogo } from "@/components/brand-logo";
 import { WalletButton } from "@/components/wallet-button";
 import { SolanaWalletButton } from "@/components/solana-wallet-button";
+import { SolanaCreateTokenForm } from "@/components/solana-create-token-form";
 import { CreateTokenForm } from "@/components/create-token-form";
 import { TokenMarket } from "@/components/token-market";
 import { createSupabaseBrowserClient } from "@/lib/supabase";
@@ -62,24 +63,24 @@ export function NeonLaunchpad() {
     <div className="neon-tab-pills">{nav.slice(0,4).map(({id,label,icon:Icon})=><button key={id} className={tab===id?"active":""} onClick={()=>changeTab(id)}><Icon size={13}/>{label}</button>)}</div>
 
     {tab==="deploy"&&<section className="neon-section">
-      <div className="neon-section-title"><div><span className="neon-kicker">CREATE YOUR NEXT ASSET</span><h1>Token Generator</h1><p>{network === "base" ? "Launch a fixed-supply token on Base Sepolia." : "Solana Mainnet wallet connection is now available."}</p></div><span className="neon-index">01 / DEPLOY</span></div>
+      <div className="neon-section-title"><div><span className="neon-kicker">CREATE YOUR NEXT ASSET</span><h1>Token Generator</h1><p>{network === "base" ? "Launch a fixed-supply token on Base Sepolia." : "Create and list a real SPL token on Solana Mainnet."}</p></div><span className="neon-index">01 / DEPLOY</span></div>
       <div className="neon-panel neon-form-panel"><div className="neon-panel-heading"><span><Rocket size={17}/></span><div><b>Deploy token</b><small>{network === "base" ? "BASE SEPOLIA · ERC-20" : "SOLANA MAINNET · SPL TOKEN"}</small></div><i className="neon-live-dot"/></div>
         <div className="neon-fixed-supply"><span>Total supply</span><strong>1,000,000,000</strong><small>FIXED SUPPLY · {network === "base" ? "18" : "9"} DECIMALS</small></div>
-        {network === "base" ? <CreateTokenForm factoryAddress={process.env.NEXT_PUBLIC_MINTOS_FACTORY_ADDRESS ?? "0x2f7ff87e87cf0ce49c7e629474060bef79996290"}/> : <div className="solana-coming-panel"><b>Solana wallet foundation enabled</b><p>Connect Phantom or Solflare above. SPL token creation, on-chain metadata and marketplace registration are the next step. No transaction will be requested yet.</p><span>MAINNET WALLET READY · TOKEN CREATION NOT ENABLED</span></div>}
+        {network === "base" ? <CreateTokenForm factoryAddress={process.env.NEXT_PUBLIC_MINTOS_FACTORY_ADDRESS ?? "0x2f7ff87e87cf0ce49c7e629474060bef79996290"}/> : <SolanaCreateTokenForm/>}
         <div className="neon-form-foot"><span><ImagePlus size={14}/> TOKEN ARTWORK</span><span>PNG / JPG / WEBP · MAX 2 MB</span></div>
       </div>
-      <div className="neon-utility-banner"><Zap size={15}/><span><b>{network === "base" ? "BASE TESTNET" : "SOLANA MAINNET"}</b> · {network === "base" ? "Existing Base testnet engine remains available." : "Wallet connection is live; token deployment is not enabled yet."}</span></div>
+      <div className="neon-utility-banner"><Zap size={15}/><span><b>{network === "base" ? "BASE TESTNET" : "SOLANA MAINNET"}</b> · {network === "base" ? "Existing Base testnet engine remains available." : "SPL token creation is live; curve trading is not enabled yet."}</span></div>
     </section>}
 
     {tab==="curves"&&<section className="neon-section">
-      <div className="neon-section-title"><div><span className="neon-kicker">DISCOVER THE MARKET</span><h1>Live Curves</h1><p>{network === "base" ? "Explore recently launched Base Sepolia tokens and open their live curve." : "Solana token discovery will appear here after its indexer is connected."}</p></div><span className="neon-index">02 / MARKET</span></div>
+      <div className="neon-section-title"><div><span className="neon-kicker">DISCOVER THE MARKET</span><h1>Live Curves</h1><p>{network === "base" ? "Explore recently launched Base Sepolia tokens and open their live curve." : "Explore Solana SPL tokens created through MintOS."}</p></div><span className="neon-index">02 / MARKET</span></div>
       <div className="neon-market-filters"><span className="selected"><i/> Live Tokens</span><span>New</span><span>Trending</span><span>Almost Out</span></div>
-      <div className="neon-panel neon-market-panel"><div className="neon-panel-heading"><span><Flame size={17}/></span><div><b>Token launches</b><small>{network === "base" ? "INDEXED ON BASE SEPOLIA" : "SOLANA INDEXER NOT CONNECTED YET"}</small></div><span className="neon-live-label">{network === "base" ? "LIVE DATA" : "COMING NEXT"}</span></div>{network === "base" ? <TokenMarket/> : <p className="neon-empty">Solana listings will be shown here once the mainnet token indexer is connected.</p>}</div>
+      <div className="neon-panel neon-market-panel"><div className="neon-panel-heading"><span><Flame size={17}/></span><div><b>Token launches</b><small>{network === "base" ? "INDEXED ON BASE SEPOLIA" : "MINTOS SOLANA LAUNCHES"}</small></div><span className="neon-live-label">"LIVE LISTINGS"</span></div><TokenMarket chainKey={network}/></div>
     </section>}
 
     {tab==="swap"&&<section className="neon-section">
       <div className="neon-section-title"><div><span className="neon-kicker">TRADE ON THE CURVE</span><h1>Swap</h1><p>Choose a live token to buy or sell through its bonding curve.</p></div><span className="neon-index">03 / TRADE</span></div>
-      <div className="neon-panel neon-swap-panel"><div className="neon-swap-icon"><ArrowDownUp size={27}/></div><h2>Trade a token</h2><p>MintOS uses the on-chain bonding curve for each launch. Open a token to see the live quote, set slippage and confirm the swap in your wallet.</p><button className="neon-primary" onClick={()=>changeTab("curves")}>Explore live tokens <ChevronRight size={16}/></button></div>
+      {network === "base" ? <div className="neon-panel neon-swap-panel"><div className="neon-swap-icon"><ArrowDownUp size={27}/></div><h2>Trade a token</h2><p>MintOS uses the on-chain bonding curve for each Base launch. Open a token to see the live quote, set slippage and confirm the swap in your wallet.</p><button className="neon-primary" onClick={()=>changeTab("curves")}>Explore live tokens <ChevronRight size={16}/></button></div> : <div className="neon-panel neon-swap-panel"><div className="neon-swap-icon"><ArrowDownUp size={27}/></div><h2>Solana trading is next</h2><p>Your SPL tokens are real and transferable. Bonding-curve buy and sell will be added in a later update.</p><button className="neon-primary" onClick={()=>changeTab("curves")}>Explore Solana tokens <ChevronRight size={16}/></button></div>}
     </section>}
 
     {tab==="dashboard"&&<section className="neon-section">
@@ -93,7 +94,7 @@ export function NeonLaunchpad() {
 
     {tab==="settings"&&<section className="neon-section"><div className="neon-section-title"><div><span className="neon-kicker">PREFERENCES</span><h1>Settings</h1><p>Network and wallet information.</p></div></div><div className="neon-panel neon-settings-row"><span>Active network</span><b>{network === "base" ? "Base Sepolia" : "Solana Mainnet"}</b><small>{network === "base" ? "Chain ID 84532 · Testnet" : "Mainnet · Phantom / Solflare"}</small></div><div className="neon-panel neon-settings-row"><span>Wallet connection</span><b>{network === "base" ? (isConnected&&address?address.slice(0,8)+"…"+address.slice(-6):"Not connected") : "Solana wallet"}</b>{network === "base" ? <WalletButton/> : <SolanaWalletButton/>}</div></section>}
 
-    <footer className="neon-footer"><BrandLogo/><span>MintOS · Base + Solana</span><small>{network === "base" ? "Base Sepolia testnet" : "Solana Mainnet wallet · token launch pending"}</small></footer>
+    <footer className="neon-footer"><BrandLogo/><span>MintOS · Base + Solana</span><small>{network === "base" ? "Base Sepolia testnet" : "Solana Mainnet · SPL token launches"}</small></footer>
     <nav className="neon-bottom-nav">{nav.map(({id,label,icon:Icon})=><button key={id} className={tab===id?"active":""} onClick={()=>changeTab(id)}><Icon size={18}/><span>{label}</span></button>)}</nav>
   </main>;
 }
