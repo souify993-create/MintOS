@@ -1,6 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.89.0";
-import { isAddress, verifyMessage } from "npm:viem@2.49.4";
+import { isAddress, verifyMessage } from "npm:viem@2.58.15";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
