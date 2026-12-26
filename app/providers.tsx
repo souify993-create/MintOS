@@ -15,7 +15,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
         appName: "MintOS",
         appUrl: "https://mintos-app.idhemzirah.workers.dev",
         autoConnect: true,
-        enableMobile: false,
+        enableMobile: true,
         walletConnect: {
           projectId: "687caa63762941c4e57bd991b4537cfd",
           defaultChain: "solana:mainnet",
