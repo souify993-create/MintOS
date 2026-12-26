@@ -52,6 +52,8 @@ jobs:
         run: npm run lint
       - name: Build
         run: npm run build
+      - name: Build Cloudflare OpenNext Worker
+        run: npm run cf:build
       - name: Commit generated factory artifact
         if: github.event_name == 'push'
         uses: stefanzweifel/git-auto-commit-action@v5
