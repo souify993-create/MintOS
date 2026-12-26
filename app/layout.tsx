@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   applicationName: "MintOS"
 };
 
-export const viewport: Viewport = { themeColor: "#090b10" };
+export const viewport: Viewport = { themeColor: "#fff5f9" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en"><body><Providers>{children}</Providers></body></html>;
