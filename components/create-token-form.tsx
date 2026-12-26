@@ -82,6 +82,7 @@ export function CreateTokenForm({ factoryAddress }: CreateTokenFormProps) {
         const decoded = decodeEventLog({ abi: MINTOS_FACTORY_ABI, eventName: "TokenCreated", topics: creationLog.topics, data: creationLog.data });
         const tokenAddress = decoded.args.token;
         const creatorAddress = decoded.args.creator;
+        if (creatorAddress.toLowerCase() !== address.toLowerCase()) throw new Error("Reconnect the wallet that created this token before attaching its image.");
         const extension = imageFile.type === "image/png" ? "png" : imageFile.type === "image/webp" ? "webp" : "jpg";
         const path = tokenAddress.toLowerCase() + "/" + crypto.randomUUID() + "." + extension;
         const supabase = createSupabaseBrowserClient();
@@ -110,6 +111,7 @@ export function CreateTokenForm({ factoryAddress }: CreateTokenFormProps) {
   }, [isConfirmed, hash, receipt, imageFile, address, signMessageAsync]);
 
   function selectImage(file?: File) {
+    imageHandled.current = null;
     if (!file) { setImageFile(null); setImagePreview(null); return; }
     if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
       setImageStatus("Choose a PNG, JPG or WebP image.");
