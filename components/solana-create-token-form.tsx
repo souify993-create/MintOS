@@ -131,6 +131,6 @@ export function SolanaCreateTokenForm() {
     {error && <p className="create-token-error">{error}</p>}
     {mintAddress && <div className="create-token-result"><span>{mintAddress.slice(0,6)}…{mintAddress.slice(-6)}</span><a href={"https://explorer.solana.com/address/"+mintAddress} target="_blank" rel="noreferrer">View token <ArrowUpRight size={13}/></a></div>}
     {signature && <div className="create-token-result"><span>Transaction confirmed</span><a href={"https://explorer.solana.com/tx/"+signature} target="_blank" rel="noreferrer">View transaction <ArrowUpRight size={13}/></a></div>}
-    <p className="create-token-footnote">Creates a standard SPL token and sends the full supply to the connected wallet. Trading curves and automatic DEX listing are not enabled on Solana yet. Network rent and transaction fees are paid by your wallet.</p>
+    <p className="create-token-footnote">Creates a standard SPL token and sends the full supply to the connected wallet. The name and symbol are saved in the MintOS listing; on-chain metadata, trading curves and automatic DEX listing are not included yet. Network rent and transaction fees are paid by your wallet.</p>
   </div>;
 }
