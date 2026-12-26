@@ -81,7 +81,9 @@ export function SolanaWalletButton() {
     try {
       setError("");
       setPendingMobileWallet(target);
-      await connectWallet("walletconnect");
+      const walletConnect = connectors.find((item) => item.id === "walletconnect");
+      if (!walletConnect) throw new Error("WalletConnect is unavailable. Please try again.");
+      await connectWallet(walletConnect.id);
     } catch (cause) {
       setPendingMobileWallet("");
       setError(cause instanceof Error ? cause.message : "Wallet connection failed.");
