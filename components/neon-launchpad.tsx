@@ -57,13 +57,15 @@ export function NeonLaunchpad() {
       {mobileMenu&&<nav className="neon-mobile-menu">{nav.map(({id,label,icon:Icon})=><button key={id} onClick={()=>changeTab(id)}><Icon size={16}/>{label}</button>)}</nav>}
     </header>
 
-    <div className="neon-network-switch" aria-label="Choose network"><button className={network === "base" ? "active" : ""} onClick={() => setNetwork("base")}>BASE · SEPOLIA</button><button className={network === "solana" ? "active" : ""} onClick={() => setNetwork("solana")}>SOLANA · MAINNET</button></div>\n\n    <div className="neon-tab-pills">{nav.slice(0,4).map(({id,label,icon:Icon})=><button key={id} className={tab===id?"active":""} onClick={()=>changeTab(id)}><Icon size={13}/>{label}</button>)}</div>
+    <div className="neon-network-switch" aria-label="Choose network"><button className={network === "base" ? "active" : ""} onClick={() => setNetwork("base")}>BASE · SEPOLIA</button><button className={network === "solana" ? "active" : ""} onClick={() => setNetwork("solana")}>SOLANA · MAINNET</button></div>
+
+    <div className="neon-tab-pills">{nav.slice(0,4).map(({id,label,icon:Icon})=><button key={id} className={tab===id?"active":""} onClick={()=>changeTab(id)}><Icon size={13}/>{label}</button>)}</div>
 
     {tab==="deploy"&&<section className="neon-section">
       <div className="neon-section-title"><div><span className="neon-kicker">CREATE YOUR NEXT ASSET</span><h1>Token Generator</h1><p>{network === "base" ? "Launch a fixed-supply token on Base Sepolia." : "Solana Mainnet wallet connection is now available."}</p></div><span className="neon-index">01 / DEPLOY</span></div>
       <div className="neon-panel neon-form-panel"><div className="neon-panel-heading"><span><Rocket size={17}/></span><div><b>Deploy token</b><small>{network === "base" ? "BASE SEPOLIA · ERC-20" : "SOLANA MAINNET · SPL TOKEN"}</small></div><i className="neon-live-dot"/></div>
-        <div className="neon-fixed-supply"><span>Total supply</span><strong>1,000,000,000</strong><small>FIXED SUPPLY · 18 DECIMALS</small></div>
-        <CreateTokenForm factoryAddress={process.env.NEXT_PUBLIC_MINTOS_FACTORY_ADDRESS ?? "0x2f7ff87e87cf0ce49c7e629474060bef79996290"}/>
+        <div className="neon-fixed-supply"><span>Total supply</span><strong>1,000,000,000</strong><small>FIXED SUPPLY · {network === "base" ? "18" : "9"} DECIMALS</small></div>
+        {network === "base" ? <CreateTokenForm factoryAddress={process.env.NEXT_PUBLIC_MINTOS_FACTORY_ADDRESS ?? "0x2f7ff87e87cf0ce49c7e629474060bef79996290"}/> : <div className="solana-coming-panel"><b>Solana wallet foundation enabled</b><p>Connect Phantom or Solflare above. SPL token creation, on-chain metadata and marketplace registration are the next step. No transaction will be requested yet.</p><span>MAINNET WALLET READY · TOKEN CREATION NOT ENABLED</span></div>}
         <div className="neon-form-foot"><span><ImagePlus size={14}/> TOKEN ARTWORK</span><span>PNG / JPG / WEBP · MAX 2 MB</span></div>
       </div>
       <div className="neon-utility-banner"><Zap size={15}/><span><b>{network === "base" ? "BASE TESTNET" : "SOLANA MAINNET"}</b> · {network === "base" ? "Existing Base testnet engine remains available." : "Wallet connection is live; token deployment is not enabled yet."}</span></div>
