@@ -39,10 +39,7 @@ export function SolanaWalletButton() {
   }, [uri, pendingMobileWallet]);
 
   useEffect(() => {
-    if (!isConnected || !pendingMobileWallet) return;
-    setPendingMobileWallet("");
-    setShowPairing(false);
-    clearUri();
+    if (isConnected && pendingMobileWallet) clearUri();
   }, [isConnected, pendingMobileWallet, clearUri]);
 
   useEffect(() => {
@@ -105,6 +102,7 @@ export function SolanaWalletButton() {
     } finally {
       setOpen(false);
       setShowPairing(false);
+      setPendingMobileWallet("");
       clearUri();
     }
   }
@@ -152,7 +150,7 @@ export function SolanaWalletButton() {
         </div>}
       </div>
 
-      {showPairing && <div className="walletconnect-overlay" role="dialog" aria-modal="true" aria-label="Connect Solana wallet">
+      {showPairing && !isConnected && <div className="walletconnect-overlay" role="dialog" aria-modal="true" aria-label="Connect Solana wallet">
         <div className="walletconnect-dialog">
           <button className="walletconnect-close" type="button" onClick={() => { setShowPairing(false); setPendingMobileWallet(""); clearUri(); }} aria-label="Close"><X size={18}/></button>
           <span className="walletconnect-kicker">MINTOS · SOLANA</span>
