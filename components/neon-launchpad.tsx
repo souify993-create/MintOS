@@ -65,9 +65,9 @@ export function NeonLaunchpad() {
     {tab==="deploy"&&<section className="neon-section">
       <div className="neon-section-title"><div><span className="neon-kicker">CREATE YOUR NEXT ASSET</span><h1>Token Generator</h1><p>{network === "base" ? "Launch a fixed-supply token on Base Sepolia." : "Create and list a real SPL token on Solana Mainnet."}</p></div><span className="neon-index">01 / DEPLOY</span></div>
       <div className="neon-panel neon-form-panel"><div className="neon-panel-heading"><span><Rocket size={17}/></span><div><b>Deploy token</b><small>{network === "base" ? "BASE SEPOLIA · ERC-20" : "SOLANA MAINNET · SPL TOKEN"}</small></div><i className="neon-live-dot"/></div>
-        <div className="neon-fixed-supply"><span>Total supply</span><strong>1,000,000,000</strong><small>FIXED SUPPLY · {network === "base" ? "18" : "9"} DECIMALS</small></div>
+        {network === "base" && <div className="neon-fixed-supply"><span>Total supply</span><strong>1,000,000,000</strong><small>FIXED SUPPLY · 18 DECIMALS</small></div>}
         {network === "base" ? <CreateTokenForm factoryAddress={process.env.NEXT_PUBLIC_MINTOS_FACTORY_ADDRESS ?? "0x2f7ff87e87cf0ce49c7e629474060bef79996290"}/> : <SolanaCreateTokenForm/>}
-        <div className="neon-form-foot"><span><ImagePlus size={14}/> TOKEN ARTWORK</span><span>PNG / JPG / WEBP · MAX 2 MB</span></div>
+        {network === "base" && <div className="neon-form-foot"><span><ImagePlus size={14}/> TOKEN ARTWORK</span><span>PNG / JPG / WEBP · MAX 2 MB</span></div>}
       </div>
       <div className="neon-utility-banner"><Zap size={15}/><span><b>{network === "base" ? "BASE TESTNET" : "SOLANA MAINNET"}</b> · {network === "base" ? "Existing Base testnet engine remains available." : "SPL token creation is live; curve trading is not enabled yet."}</span></div>
     </section>}
