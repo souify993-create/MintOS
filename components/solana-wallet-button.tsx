@@ -6,7 +6,7 @@ import { useConnector, useWalletConnectUri, type WalletConnectorId } from "@sola
 import { QRCodeSVG } from "qrcode.react";
 import { ChevronDown, Copy, ExternalLink, LogOut, Wallet, X } from "lucide-react";
 
-const MAINNET_RPC = "https://api.mainnet-beta.solana.com";
+const MAINNET_RPC = "https://solana-mainnet.infura.io/v3/5cd36f697d3b42dc957a4549ebfd9fc0";
 const connection = new Connection(MAINNET_RPC, "confirmed");
 
 function isMobileBrowser() {
@@ -24,6 +24,7 @@ function trustWalletLink(uri: string) {
 export function SolanaWalletButton() {
   const [open, setOpen] = useState(false);
   const [balance, setBalance] = useState<string | null>(null);
+  const [balanceStatus, setBalanceStatus] = useState<"loading" | "ready" | "error">("loading");
   const [error, setError] = useState("");
   const [connectingId, setConnectingId] = useState("");
   const [showPairing, setShowPairing] = useState(false);
@@ -48,11 +49,18 @@ export function SolanaWalletButton() {
     const load = async () => {
       try {
         const lamports = await connection.getBalance(new PublicKey(address), "confirmed");
-        if (active) setBalance((lamports / 1_000_000_000).toFixed(4));
+        if (active) {
+          setBalance((lamports / 1_000_000_000).toFixed(4));
+          setBalanceStatus("ready");
+        }
       } catch {
-        if (active) setBalance(null);
+        if (active) {
+          setBalance(null);
+          setBalanceStatus("error");
+        }
       }
     };
+    setBalanceStatus("loading");
     void load();
     const timer = window.setInterval(() => void load(), 20000);
     return () => { active = false; window.clearInterval(timer); };
@@ -127,7 +135,7 @@ export function SolanaWalletButton() {
           {isConnected && address ? <>
             <div className="wallet-menu-heading">Solana Mainnet · {connector?.name ?? "Wallet"}</div>
             <div className="wallet-address">{address.slice(0, 8)}…{address.slice(-8)}</div>
-            <div className="wallet-balance-card"><span>SOL balance</span><strong>{balance === null ? "Loading…" : balance + " SOL"}</strong></div>
+            <div className="wallet-balance-card"><span>SOL balance</span><strong>{balanceStatus === "loading" ? "Loading…" : balanceStatus === "error" ? "Unavailable" : balance + " SOL"}</strong></div>
             <button className="wallet-menu-item" onClick={copyAddress}><Copy size={14}/>Copy address</button>
             <button className="wallet-menu-item danger" onClick={() => void disconnect()}><LogOut size={14}/>Disconnect</button>
           </> : <>
