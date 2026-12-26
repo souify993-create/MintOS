@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ArrowUpRight, ExternalLink, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, ExternalLink, ShieldCheck } from "lucide-react";
 import { isAddress } from "viem";
 import { createSupabaseBrowserClient } from "@/lib/supabase";
 import { SiteHeader } from "@/components/site-header";
