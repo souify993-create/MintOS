@@ -60,7 +60,6 @@ export function SolanaWalletButton() {
         }
       }
     };
-    setBalanceStatus("loading");
     void load();
     const timer = window.setInterval(() => void load(), 20000);
     return () => { active = false; window.clearInterval(timer); };
