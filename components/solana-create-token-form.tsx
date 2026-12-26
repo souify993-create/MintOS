@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Buffer } from "buffer";
 import { Connection, Keypair, PublicKey, SystemProgram, Transaction, TransactionInstruction } from "@solana/web3.js";
+import { useTransactionSigner } from "@solana/connector";
 import { ArrowUpRight, CheckCircle2, LoaderCircle } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase";
 
@@ -14,7 +15,7 @@ const SUPPLY = 1_000_000_000n;
 const DECIMALS = 9;
 const RAW_SUPPLY = SUPPLY * 10n ** BigInt(DECIMALS);
 
-type Provider = {
+type InjectedProvider = {
   publicKey?: PublicKey | null;
   connect: () => Promise<{ publicKey?: PublicKey } | void>;
   signAndSendTransaction: (transaction: Transaction) => Promise<{ signature: string } | string>;
@@ -28,6 +29,7 @@ function u64(value: bigint) {
 }
 
 export function SolanaCreateTokenForm() {
+  const { signer, address: connectedAddress } = useTransactionSigner();
   const [name, setName] = useState("");
   const [symbol, setSymbol] = useState("");
   const [busy, setBusy] = useState(false);
@@ -41,12 +43,20 @@ export function SolanaCreateTokenForm() {
     if (!name.trim() || !symbol.trim() || busy) return;
     setBusy(true); setError(""); setStatus("Connect your Solana wallet…"); setSignature(""); setMintAddress("");
     try {
-      const walletWindow = window as unknown as { phantom?: { solana?: Provider }; solflare?: Provider; solana?: Provider };
-      const provider = walletWindow.phantom?.solana ?? walletWindow.solflare ?? walletWindow.solana;
-      if (!provider) throw new Error("Open MintOS inside Phantom or Solflare wallet browser.");
-      const connected = await provider.connect();
-      const owner = connected?.publicKey ?? provider.publicKey;
-      if (!owner) throw new Error("Wallet address was not returned.");
+      let owner: PublicKey;
+      let injectedProvider: InjectedProvider | undefined;
+      if (signer && connectedAddress) {
+        owner = new PublicKey(connectedAddress);
+      } else {
+        const walletWindow = window as unknown as { phantom?: { solana?: InjectedProvider }; solflare?: InjectedProvider; solana?: InjectedProvider };
+        injectedProvider = walletWindow.phantom?.solana ?? walletWindow.solflare ?? walletWindow.solana;
+        if (!injectedProvider) throw new Error("Connect a Solana wallet first. Use WalletConnect from Chrome or Safari, or open MintOS in your wallet browser.");
+        const connected = await injectedProvider.connect();
+        const publicKey = connected?.publicKey ?? injectedProvider.publicKey;
+        if (!publicKey) throw new Error("Wallet address was not returned.");
+        owner = publicKey;
+      }
+
       const mint = Keypair.generate();
       const ata = PublicKey.findProgramAddressSync(
         [owner.toBuffer(), TOKEN_PROGRAM.toBuffer(), mint.publicKey.toBuffer()],
@@ -94,7 +104,9 @@ export function SolanaCreateTokenForm() {
       }));
       tx.partialSign(mint);
       setStatus("Approve token creation in your wallet…");
-      const sent = await provider.signAndSendTransaction(tx);
+      const sent = signer
+        ? await signer.signAndSendTransaction(tx)
+        : await injectedProvider!.signAndSendTransaction(tx);
       const sig = typeof sent === "string" ? sent : sent.signature;
       setSignature(sig);
       setStatus("Waiting for Solana confirmation…");

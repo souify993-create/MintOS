@@ -2,42 +2,34 @@
 
 import { useEffect, useState } from "react";
 import { Connection, PublicKey } from "@solana/web3.js";
-import { ChevronDown, Copy, LogOut, Wallet } from "lucide-react";
-
-type SolanaProvider = {
-  isPhantom?: boolean;
-  isSolflare?: boolean;
-  publicKey?: PublicKey | null;
-  connect: () => Promise<{ publicKey?: PublicKey } | void>;
-  disconnect: () => Promise<void>;
-};
-
-declare global {
-  interface Window {
-    phantom?: { solana?: SolanaProvider };
-    solflare?: SolanaProvider;
-    solana?: SolanaProvider;
-  }
-}
+import { useConnector, useWalletConnectUri, type WalletConnectorId } from "@solana/connector/react";
+import { QRCodeSVG } from "qrcode.react";
+import { ChevronDown, Copy, ExternalLink, LogOut, Wallet, X } from "lucide-react";
 
 const MAINNET_RPC = "https://api.mainnet-beta.solana.com";
 const connection = new Connection(MAINNET_RPC, "confirmed");
 
-function getWallets() {
-  if (typeof window === "undefined") return [];
-  const candidates = [
-    { name: "Phantom", provider: window.phantom?.solana ?? (window.solana?.isPhantom ? window.solana : undefined) },
-    { name: "Solflare", provider: window.solflare ?? (window.solana?.isSolflare ? window.solana : undefined) }
-  ];
-  return candidates.filter((item): item is { name: string; provider: SolanaProvider } => Boolean(item.provider));
+function isMobileBrowser() {
+  return typeof navigator !== "undefined" && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+}
+
+function metaMaskLink(uri: string) {
+  return "https://metamask.app.link/wc?uri=" + encodeURIComponent(uri);
+}
+
+function trustWalletLink(uri: string) {
+  return "https://link.trustwallet.com/wc?uri=" + encodeURIComponent(uri);
 }
 
 export function SolanaWalletButton() {
   const [open, setOpen] = useState(false);
-  const [wallet, setWallet] = useState<{ name: string; provider: SolanaProvider } | null>(null);
-  const [address, setAddress] = useState("");
   const [balance, setBalance] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const [connectingId, setConnectingId] = useState("");
+  const [showPairing, setShowPairing] = useState(false);
+  const { connectors, connectWallet, disconnectWallet, isConnected, isConnecting, account, connector } = useConnector();
+  const { uri, clearUri } = useWalletConnectUri();
+  const address = account ?? "";
 
   useEffect(() => {
     if (!address) return;
@@ -55,25 +47,29 @@ export function SolanaWalletButton() {
     return () => { active = false; window.clearInterval(timer); };
   }, [address]);
 
-  async function connect(name: string, provider: SolanaProvider) {
+  async function connect(id: WalletConnectorId) {
     try {
       setError("");
-      const result = await provider.connect();
-      const publicKey = result?.publicKey ?? provider.publicKey;
-      if (!publicKey) throw new Error("The wallet did not return a public address.");
-      setWallet({ name, provider });
-      setAddress(publicKey.toBase58());
+      setConnectingId(id);
       setOpen(false);
+      if (id === "walletconnect") setShowPairing(true);
+      await connectWallet(id);
+      setShowPairing(false);
+      clearUri();
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Wallet connection failed.");
+    } finally {
+      setConnectingId("");
     }
   }
 
   async function disconnect() {
-    try { await wallet?.provider.disconnect(); } finally {
-      setWallet(null);
-      setAddress("");
+    try {
+      await disconnectWallet();
+    } finally {
       setOpen(false);
+      setShowPairing(false);
+      clearUri();
     }
   }
 
@@ -81,25 +77,60 @@ export function SolanaWalletButton() {
     if (address) await navigator.clipboard.writeText(address);
   }
 
+  async function copyPairingUri() {
+    if (uri) await navigator.clipboard.writeText(uri);
+  }
+
+  const mobile = isMobileBrowser();
+
   return (
-    <div className="wallet-wrap">
-      <button className={"wallet-button" + (address ? " connected" : "")} type="button" onClick={() => setOpen(!open)}>
-        {address ? <><span className="wallet-status" />{address.slice(0, 4)}…{address.slice(-4)}<ChevronDown size={14}/></> : <><Wallet size={16}/>Connect Solana wallet<ChevronDown size={14}/></>}
-      </button>
-      {open && <div className="wallet-menu">
-        {address ? <>
-          <div className="wallet-menu-heading">Solana Mainnet · {wallet?.name}</div>
-          <div className="wallet-address">{address.slice(0, 8)}…{address.slice(-8)}</div>
-          <div className="wallet-balance-card"><span>SOL balance</span><strong>{balance === null ? "Loading…" : balance + " SOL"}</strong></div>
-          <button className="wallet-menu-item" onClick={copyAddress}><Copy size={14}/>Copy address</button>
-          <button className="wallet-menu-item danger" onClick={() => void disconnect()}><LogOut size={14}/>Disconnect</button>
-        </> : <>
-          <div className="wallet-menu-heading">Connect to Solana Mainnet</div>
-          {getWallets().map(({ name, provider }) => <button className="wallet-menu-item" key={name} onClick={() => void connect(name, provider)}>{name}<span>Connect</span></button>)}
-          {getWallets().length === 0 && <p className="wallet-menu-note">Install Phantom or Solflare, then reopen MintOS in that wallet&apos;s browser.</p>}
+    <>
+      <div className="wallet-wrap">
+        <button className={"wallet-button" + (isConnected ? " connected" : "")} type="button" onClick={() => setOpen(!open)}>
+          {isConnected && address ? <><span className="wallet-status" />{address.slice(0, 4)}…{address.slice(-4)}<ChevronDown size={14}/></> : <><Wallet size={16}/>{isConnecting ? "Connecting…" : "Connect Solana wallet"}<ChevronDown size={14}/></>}
+        </button>
+        {open && <div className="wallet-menu">
+          {isConnected && address ? <>
+            <div className="wallet-menu-heading">Solana Mainnet · {connector?.name ?? "Wallet"}</div>
+            <div className="wallet-address">{address.slice(0, 8)}…{address.slice(-8)}</div>
+            <div className="wallet-balance-card"><span>SOL balance</span><strong>{balance === null ? "Loading…" : balance + " SOL"}</strong></div>
+            <button className="wallet-menu-item" onClick={copyAddress}><Copy size={14}/>Copy address</button>
+            <button className="wallet-menu-item danger" onClick={() => void disconnect()}><LogOut size={14}/>Disconnect</button>
+          </> : <>
+            <div className="wallet-menu-heading">Connect to Solana Mainnet</div>
+            {connectors.map((item) => (
+              <button className="wallet-menu-item" key={item.id} disabled={!item.ready || isConnecting} onClick={() => void connect(item.id)}>
+                <span className="wallet-choice-name">{item.icon ? <img src={item.icon} alt="" width={20} height={20}/> : <Wallet size={16}/>} {item.name}</span>
+                <span>{connectingId === item.id ? "Connecting…" : "Connect"}</span>
+              </button>
+            ))}
+            {connectors.length === 0 && <p className="wallet-menu-note">No compatible wallet detected. Use MetaMask or Trust Wallet from the mobile options, or open MintOS inside your wallet app.</p>}
+            {error && <p className="wallet-error">{error}</p>}
+          </>}
+        </div>}
+      </div>
+
+      {showPairing && <div className="walletconnect-overlay" role="dialog" aria-modal="true" aria-label="Connect Solana wallet">
+        <div className="walletconnect-dialog">
+          <button className="walletconnect-close" type="button" onClick={() => { setShowPairing(false); clearUri(); }} aria-label="Close"><X size={18}/></button>
+          <span className="walletconnect-kicker">MINTOS · SOLANA</span>
+          <h3>Connect your wallet</h3>
+          {mobile ? <>
+            <p>Choose a wallet installed on this phone. Approve the connection in the wallet, then return to MintOS.</p>
+            {uri ? <>
+              <a className="walletconnect-open-wallet" href={metaMaskLink(uri)} target="_blank" rel="noreferrer"><Wallet size={16}/>Open MetaMask<ExternalLink size={14}/></a>
+              <a className="walletconnect-open-wallet secondary" href={trustWalletLink(uri)} target="_blank" rel="noreferrer"><Wallet size={16}/>Open Trust Wallet<ExternalLink size={14}/></a>
+              <button className="walletconnect-copy" type="button" onClick={() => void copyPairingUri()}><Copy size={14}/>Copy connection link</button>
+            </> : <p className="walletconnect-wait">Preparing wallet connection…</p>}
+          </> : <>
+            <p>Scan this code with MetaMask, Trust Wallet, or another compatible wallet.</p>
+            {uri ? <div className="walletconnect-qr"><QRCodeSVG value={uri} size={220} level="M"/></div> : <p className="walletconnect-wait">Preparing QR code…</p>}
+            <p className="walletconnect-hint">Keep this page open while you approve the connection.</p>
+          </>}
           {error && <p className="wallet-error">{error}</p>}
-        </>}
+          <button className="walletconnect-cancel" type="button" onClick={() => { setShowPairing(false); clearUri(); }}>Cancel</button>
+        </div>
       </div>}
-    </div>
+    </>
   );
 }
