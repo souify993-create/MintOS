@@ -11,7 +11,7 @@ type Stats={price_native:string|null;market_cap_native:string|null;volume_24h_na
 type Trade={tx_hash:string;trader_address:string;side:"buy"|"sell";token_amount_raw:string;occurred_at:string};
 function short(v?:string|null){return v?v.slice(0,8)+"…"+v.slice(-6):"—";}
 function amount(raw:string|null|undefined,decimals=18,digits=4){if(!raw)return"—";const n=Number(raw)/10**decimals;return Number.isFinite(n)?n.toLocaleString(undefined,{maximumFractionDigits:digits}):"—";}
-function native(v:string|null|undefined){if(v==null)return"—";const n=Number(v);return Number.isFinite(n)?n.toLocaleString(undefined,{maximumFractionDigits:6})+" ETH":"—";}
+function native(v:string|null|undefined){if(v==null)return"—";const n=Number(v);return Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:n>0&&n<0.000001?9:0,maximumFractionDigits:12})+" ETH":"—";}
 export function TokenDetail({address}:{address:string}){
  const supabase=useMemo(()=>createSupabaseBrowserClient(),[]);
  const [token,setToken]=useState<Token|null>(null),[stats,setStats]=useState<Stats|null>(null),[trades,setTrades]=useState<Trade[]>([]);
