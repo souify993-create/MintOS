@@ -14,7 +14,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       getDefaultConfig({
         appName: "MintOS",
         appUrl: "https://mintos-app.idhemzirah.workers.dev",
-        autoConnect: true,
+        autoConnect: false,
         enableMobile: true,
         walletConnect: {
           projectId: "687caa63762941c4e57bd991b4537cfd",
