@@ -16,16 +16,19 @@
     "cf:typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "dependencies": {
+    "@solana/connector": "^0.3.0",
+    "@solana/web3.js": "^1.98.4",
     "@supabase/ssr": "0.6.1",
     "@supabase/supabase-js": "2.89.0",
     "@tanstack/react-query": "5.83.0",
+    "@walletconnect/universal-provider": "^2.23.4",
     "lucide-react": "0.468.0",
     "next": "16.5.3",
+    "qrcode.react": "^4.2.0",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "viem": "^2.49.4",
-    "wagmi": "^2.19.5",
-    "@solana/web3.js": "^1.98.4"
+    "wagmi": "^2.19.5"
   },
   "devDependencies": {
     "@types/node": "22.15.30",
