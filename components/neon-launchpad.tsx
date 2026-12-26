@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ArrowDownUp, ArrowLeftRight, ChartNoAxesCombined, ChevronRight, Coins, Flame, History, ImagePlus, LayoutDashboard, Rocket, Settings, Wallet, Zap } from "lucide-react";
+import { Menu, X, ArrowDownUp, ArrowLeftRight, ChartNoAxesCombined, ChevronRight, Coins, Flame, History, ImagePlus, LayoutDashboard, Rocket, Settings, Wallet, Zap } from "lucide-react";
 import { useAccount, useBalance } from "wagmi";
 import { BrandLogo } from "@/components/brand-logo";
 import { WalletButton } from "@/components/wallet-button";
