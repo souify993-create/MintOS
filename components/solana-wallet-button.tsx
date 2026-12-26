@@ -96,7 +96,7 @@ export function SolanaWalletButton() {
         </> : <>
           <div className="wallet-menu-heading">Connect to Solana Mainnet</div>
           {getWallets().map(({ name, provider }) => <button className="wallet-menu-item" key={name} onClick={() => void connect(name, provider)}>{name}<span>Connect</span></button>)}
-          {getWallets().length === 0 && <p className="wallet-menu-note">Install Phantom or Solflare, then reopen MintOS in that wallet's browser.</p>}
+          {getWallets().length === 0 && <p className="wallet-menu-note">Install Phantom or Solflare, then reopen MintOS in that wallet&apos;s browser.</p>}
           {error && <p className="wallet-error">{error}</p>}
         </>}
       </div>}
