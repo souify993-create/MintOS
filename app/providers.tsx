@@ -56,7 +56,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <WagmiProvider config={wagmiConfig}>
       <QueryClientProvider client={queryClient}>
-        {solanaReady ? <AppProvider connectorConfig={solanaConfig}>{children}</AppProvider> : children}
+        {solanaReady ? <AppProvider connectorConfig={solanaConfig}>{children}</AppProvider> : null}
       </QueryClientProvider>
     </WagmiProvider>
   );
