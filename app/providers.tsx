@@ -16,7 +16,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
         appUrl: "https://mintos-app.idhemzirah.workers.dev",
         autoConnect: false,
         enableMobile: true,
-        walletConnect: true,
+        walletConnect: {
+          projectId: "687caa63762941c4e57bd991b4537cfd",
+        },
         wallets: {
           featured: ["Phantom", "Solflare", "Backpack", "Trust Wallet"],
         },
