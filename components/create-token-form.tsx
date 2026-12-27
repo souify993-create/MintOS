@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { decodeEventLog, isAddress } from "viem";
 import {
   useAccount,
@@ -41,7 +41,6 @@ export function CreateTokenForm({ factoryAddress }: CreateTokenFormProps) {
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [imageStatus, setImageStatus] = useState("");
-  const [createdTokenAddress, setCreatedTokenAddress] = useState<string | null>(null);
   const imageHandled = useRef<string | null>(null);
   const { address, isConnected } = useAccount();
   const chainId = useChainId();
@@ -62,8 +61,8 @@ export function CreateTokenForm({ factoryAddress }: CreateTokenFormProps) {
 
   const { signMessageAsync } = useSignMessage();
 
-  useEffect(() => {
-    if (!isConfirmed || !receipt) return;
+  const createdTokenAddress = useMemo(() => {
+    if (!isConfirmed || !receipt) return null;
     try {
       const creationLog = receipt.logs.find((log) => {
         try {
@@ -73,16 +72,16 @@ export function CreateTokenForm({ factoryAddress }: CreateTokenFormProps) {
           return false;
         }
       });
-      if (!creationLog) throw new Error("TokenCreated event was not found.");
+      if (!creationLog) return null;
       const decoded = decodeEventLog({
         abi: MINTOS_FACTORY_ABI,
         eventName: "TokenCreated",
         topics: creationLog.topics,
         data: creationLog.data
       });
-      setCreatedTokenAddress(decoded.args.token);
+      return decoded.args.token;
     } catch {
-      setCreatedTokenAddress(null);
+      return null;
     }
   }, [isConfirmed, receipt]);
 
@@ -156,7 +155,6 @@ export function CreateTokenForm({ factoryAddress }: CreateTokenFormProps) {
     event.preventDefault();
     if (!canSubmit || !factoryAddress) return;
     reset();
-    setCreatedTokenAddress(null);
     setImageStatus("");
     writeContract({
       address: factoryAddress as `0x${string}`,
