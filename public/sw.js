@@ -1,6 +1,6 @@
-const CACHE_NAME = "mintos-shell-v1";
+const CACHE_NAME = "mintos-shell-v2";
 const OFFLINE_URL = "/offline.html";
-const CORE_ASSETS = [OFFLINE_URL, "/mintos-icon.svg"];
+const CORE_ASSETS = [OFFLINE_URL, "/mintos-icon.svg", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)));
