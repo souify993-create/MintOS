@@ -31,7 +31,7 @@ export function NeonLaunchpad() {
   const [historyCount, setHistoryCount] = useState(0);
 
   useEffect(() => {
-    if (!supabase || !address) { setCreated([]); setHistoryCount(0); return; }
+    if (!supabase || !address) return;
     let active = true;
     const load = async () => {
       const [tokens, trades] = await Promise.all([
@@ -66,7 +66,7 @@ export function NeonLaunchpad() {
         {tab === "curves" && <>
           <div className="terminal-page-heading"><div><div className="terminal-eyebrow"><span className="terminal-live-dot"/> MINTOS MARKETPLACE <span className="terminal-eyebrow-divider">/</span> {network === "base" ? "BASE SEPOLIA" : "SOLANA MAINNET"}</div><h1>Discover tokens</h1><p>Explore new launches, follow the market and find your next onchain opportunity.</p></div><button type="button" className="terminal-primary-button" onClick={() => changeTab("deploy")}><Plus size={16}/> Create token</button></div>
           <div className="terminal-market-stats"><article><span><Activity size={14}/> MARKET STATUS</span><strong><i className="terminal-online-dot"/> Live index</strong><small>Auto refresh enabled</small></article><article><span><Flame size={14}/> NEW LAUNCHES</span><strong>Recently listed</strong><small>Latest indexed tokens first</small></article><article><span><ChartNoAxesCombined size={14}/> NETWORK</span><strong>{network === "base" ? "Base Sepolia" : "Solana Mainnet"}</strong><small>{network === "base" ? "Chain ID 84532" : "SPL Token Program"}</small></article><article><span><WalletCards size={14}/> YOUR WALLET</span><strong>{isConnected && address ? address.slice(0,5)+"…"+address.slice(-4) : "Not connected"}</strong><small>{network === "base" ? (balance.data ? Number(balance.data.formatted).toFixed(4)+" ETH" : "Connect to view balance") : "Connect Solana wallet"}</small></article></div>
-          <section className="terminal-panel terminal-market-panel"><div className="terminal-panel-heading"><div><span className="terminal-panel-kicker">MARKET OVERVIEW</span><h2>Token listings</h2></div><div className="terminal-panel-meta"><span className="terminal-live-dot"/> LIVE DATA <span className="terminal-panel-divider"/> SORTED BY NEWEST</div></div><TokenMarket chainKey={network} searchTerm={marketSearch}/></section>
+          <section className="terminal-panel terminal-market-panel"><div className="terminal-panel-heading"><div><span className="terminal-panel-kicker">MARKET OVERVIEW</span><h2>Token listings</h2></div><div className="terminal-panel-meta"><span className="terminal-live-dot"/> LIVE DATA <span className="terminal-panel-divider"/> SORTED BY NEWEST</div></div><TokenMarket chainKey={network} searchTerm={marketSearch} onSearchTermChange={setMarketSearch}/></section>
           <div className="terminal-disclaimer"><Zap size={14}/> Market data is indexed from MintOS launches. On-chain values remain authoritative.</div>
         </>}
         {tab === "deploy" && <>
