@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Activity, ArrowDownUp, ArrowUpRight, ChevronDown, CircleHelp, Flame, Globe2, Menu, Plus, Search, Sparkles, Wallet, X } from "lucide-react";
+import { Activity, ArrowDownUp, ArrowUpRight, ChevronDown, Flame, Globe2, Menu, Plus, Search, Sparkles, Wallet, X } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
 import { WalletButton } from "@/components/wallet-button";
 import { SolanaWalletButton } from "@/components/solana-wallet-button";
