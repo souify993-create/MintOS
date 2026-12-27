@@ -15,7 +15,7 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#080d18",
     categories: ["finance", "business"],
     icons: [
-      { src: "/mintos-icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any maskable" }
+      { src: "/mintos-icon.svg", sizes: "any", type: "image/svg+xml", purpose: "maskable" }
     ]
   };
 }
