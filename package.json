@@ -18,7 +18,8 @@
     "@supabase/supabase-js": "2.89.0",
     "lucide-react": "0.468.0",
     "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "react-dom": "19.2.3",
+    "buffer": "6.0.3"
   },
   "devDependencies": {
     "@types/react": "19.2.7",
