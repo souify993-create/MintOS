@@ -1,2 +1,3 @@
 drop policy if exists "Wallet-submitted launch records" on public.tokens;
-revoke insert on public.tokens from anon, authenticated;
+revoke all on table public.tokens from anon, authenticated;
+grant select on table public.tokens to anon, authenticated;
