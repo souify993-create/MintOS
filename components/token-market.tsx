@@ -157,10 +157,15 @@ export function TokenMarket({ chainKey = "base", searchTerm = "", onSearchTermCh
                   <span><strong>{token.name}</strong><small>{token.symbol}</small></span>
                 </a>
               )}
-              <div className="live-token-address"><small>PRICE</small><strong>{chainKey === "base" ? price(token.token_stats?.[0]?.price_native) : "—"}</strong></div>
-              <div className="live-token-address"><small>24H VOLUME</small><strong>{chainKey === "base" ? eth(token.token_stats?.[0]?.volume_24h_native) : "—"}</strong></div>
-              <div className="live-token-address"><small>MARKET CAP</small><strong>{chainKey === "base" ? eth(token.token_stats?.[0]?.market_cap_native) : "—"}</strong></div>
-              <div className="live-token-address"><small>PROGRESS</small><strong>{token.token_stats?.[0] ? Math.min(100, Math.max(0, Number(token.token_stats[0].graduation_progress) || 0)).toFixed(1) + "%" : "—"}</strong></div>
+              {chainKey === "base" ? <>
+                <div className="live-token-address"><small>PRICE</small><strong>{price(token.token_stats?.[0]?.price_native)}</strong></div>
+                <div className="live-token-address"><small>24H VOLUME</small><strong>{eth(token.token_stats?.[0]?.volume_24h_native)}</strong></div>
+                <div className="live-token-address"><small>MARKET CAP</small><strong>{eth(token.token_stats?.[0]?.market_cap_native)}</strong></div>
+                <div className="live-token-address"><small>PROGRESS</small><strong>{token.token_stats?.[0] ? Math.min(100, Math.max(0, Number(token.token_stats[0].graduation_progress) || 0)).toFixed(1) + "%" : "—"}</strong></div>
+              </> : <>
+                <div className="live-token-address"><small>CREATOR</small><strong>{short(token.creator_address)}</strong></div>
+                <div className="live-token-address"><small>CREATED</small><strong>{new Date(token.created_at).toLocaleDateString()}</strong></div>
+              </>}
               <a className="token-explorer-link" href={chainKey === "base" ? `https://sepolia.basescan.org/token/${token.token_address}` : `https://explorer.solana.com/address/${token.token_address}`} target="_blank" rel="noreferrer">{chainKey === "base" ? "BaseScan ↗" : "Solana Explorer ↗"}</a>
             </article>
           ))}
