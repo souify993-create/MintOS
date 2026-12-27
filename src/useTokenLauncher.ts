@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Buffer } from "buffer";
 import { useConnection,useWallet } from "@solana/wallet-adapter-react";
 import { Keypair, PublicKey, SystemProgram, Transaction, TransactionInstruction, SYSVAR_RENT_PUBKEY } from "@solana/web3.js";
 import { TOKEN_PROGRAM_ID, MINT_SIZE, getMinimumBalanceForRentExemptMint, createInitializeMintInstruction, getAssociatedTokenAddress, createAssociatedTokenAccountInstruction, createMintToInstruction, createSetAuthorityInstruction, AuthorityType } from "@solana/spl-token";
@@ -10,7 +11,7 @@ function borshString(s:string){const b=encoder.encode(s);return [...u32(b.length
 function metadataInstruction(mint:PublicKey,authority:PublicKey,payer:PublicKey,updateAuthority:PublicKey,name:string,symbol:string,uri:string){
  const [metadata]=PublicKey.findProgramAddressSync([encoder.encode("metadata"),METADATA_PROGRAM_ID.toBuffer(),mint.toBuffer()],METADATA_PROGRAM_ID);
  const data=new Uint8Array([33,...borshString(name),...borshString(symbol),...borshString(uri),0,0,0,0,0,0,0]);
- return new TransactionInstruction({programId:METADATA_PROGRAM_ID,keys:[{pubkey:metadata,isSigner:false,isWritable:true},{pubkey:mint,isSigner:false,isWritable:false},{pubkey:authority,isSigner:true,isWritable:false},{pubkey:payer,isSigner:true,isWritable:true},{pubkey:updateAuthority,isSigner:false,isWritable:false},{pubkey:SystemProgram.programId,isSigner:false,isWritable:false},{pubkey:SYSVAR_RENT_PUBKEY,isSigner:false,isWritable:false}],data});
+ return new TransactionInstruction({programId:METADATA_PROGRAM_ID,keys:[{pubkey:metadata,isSigner:false,isWritable:true},{pubkey:mint,isSigner:false,isWritable:false},{pubkey:authority,isSigner:true,isWritable:false},{pubkey:payer,isSigner:true,isWritable:true},{pubkey:updateAuthority,isSigner:false,isWritable:false},{pubkey:SystemProgram.programId,isSigner:false,isWritable:false},{pubkey:SYSVAR_RENT_PUBKEY,isSigner:false,isWritable:false}],data:Buffer.from(data)});
 }
 export function useTokenLauncher(){
  const {connection}=useConnection();const wallet=useWallet();const [busy,setBusy]=useState(false);const [status,setStatus]=useState("");
