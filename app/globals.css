@@ -1093,10 +1093,10 @@ a{color:inherit}
 }
 
 
-/* Preserve the original MintOS wordmark and symbol exactly. */
-.brand-mint,.brand-os,
-.neon-brand-row .brand-mint,.neon-brand-row .brand-os,
-.neon-footer .brand-mint,.neon-footer .brand-os,
-.token-detail-shell .mintos-topbar .brand-mint,
-.token-detail-shell .mintos-topbar .brand-os{color:#ff4057!important}
-.brand-symbol,.neon-brand-row .brand-symbol,.neon-footer .brand-symbol{color:#ff4057}
+/* Preserve the original MintOS logo colors while updating the product UI. */
+.brand-mint,.neon-brand-row .brand-mint,.neon-footer .brand-mint,
+.token-detail-shell .mintos-topbar .brand-mint{color:#b50e55!important}
+.brand-os,.neon-brand-row .brand-os,.neon-footer .brand-os,
+.token-detail-shell .mintos-topbar .brand-os{color:#f3a8c6!important}
+.brand-symbol,.neon-brand-row .brand-symbol,.neon-footer .brand-symbol,
+.token-detail-shell .mintos-topbar .brand-symbol{color:#edf2ff!important}
