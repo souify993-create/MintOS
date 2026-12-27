@@ -1,5 +1,5 @@
-import { NeonLaunchpad } from "@/components/neon-launchpad";
+import { MintOSReferenceHome } from "@/components/mintos-reference-home";
 
 export default function Home() {
-  return <NeonLaunchpad />;
+  return <MintOSReferenceHome />;
 }
