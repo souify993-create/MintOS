@@ -1,48 +1,27 @@
-name: Deploy MintOS to Cloudflare
-
+name: Deploy MintOS PWA
 on:
   workflow_run:
     workflows: ["MintOS CI"]
-    branches: ["feat/base-mvp-foundation"]
+    branches: [feat/base-mvp-foundation]
     types: [completed]
-
 permissions:
   contents: read
-
 jobs:
   deploy:
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
     steps:
-      - name: Checkout verified commit
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
-
-      - name: Setup Foundry
-        uses: foundry-rs/foundry-toolchain@v1
-        with:
-            version: stable
-
-      - name: Build and export contract artifact
-        run: |
-          forge build
-          node scripts/export-factory-artifact.mjs
-
-      - name: Build Cloudflare Worker
-        run: npm run cf:build
-
-      - name: Deploy mintos-app Worker
-        uses: cloudflare/wrangler-action@v3
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+        env:
+          VITE_SUPABASE_URL: https://vxyxmlcpgerstiznwsrz.supabase.co
+          VITE_SUPABASE_ANON_KEY: sb_publishable_z7V0hmQbgg1fXk4zV0v0IA_Kd5mYXSY
+      - uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: "030c92fded335f2ca85742c827be444c"
