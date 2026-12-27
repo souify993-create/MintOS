@@ -39,8 +39,15 @@ export function useTokenLauncher(){
    tx.feePayer=wallet.publicKey;tx.recentBlockhash=(await connection.getLatestBlockhash()).blockhash;tx.partialSign(mint);
    setStatus("Approve token creation in your wallet…");const signature=await wallet.sendTransaction(tx,connection);
    setStatus("Confirming on Solana…");await connection.confirmTransaction(signature,"confirmed");
-   const {error}=await supabase.from("tokens").insert({mint_address:mint.publicKey.toBase58(),name:input.name,symbol:input.symbol,description:input.description,logo_url:imageUrl,total_supply:input.supply,creator_address:wallet.publicKey.toBase58(),metadata_uri:metadataUri,creation_signature:signature});if(error)throw error;
-   setStatus("Token created successfully.");return{signature,mint:mint.publicKey.toBase58()};
+   if(!wallet.signMessage)throw new Error("This wallet does not support message signing required to verify the launch.");
+   const mintAddress=mint.publicKey.toBase58();const creatorAddress=wallet.publicKey.toBase58();
+   const message=`MintOS token registration\nmint:${mintAddress}\ncreator:${creatorAddress}\ntx:${signature}`;
+   setStatus("Verify launch ownership in your wallet…");
+   const signed=await wallet.signMessage(new TextEncoder().encode(message));
+   const walletSignature=btoa(Array.from(signed).map(v=>String.fromCharCode(v)).join(""));
+   const {data,error}=await supabase.functions.invoke("register-token",{body:{mint_address:mintAddress,name:input.name,symbol:input.symbol,description:input.description,logo_url:imageUrl,total_supply:input.supply,creator_address:creatorAddress,metadata_uri:metadataUri,creation_signature:signature,message,wallet_signature:walletSignature}});
+   if(error)throw error;if(data?.error)throw new Error(data.error);
+   setStatus("Token created and verified successfully.");return{signature,mint:mintAddress};
   }finally{setBusy(false);}
  }
  return{launch,busy,status};
