@@ -406,3 +406,76 @@ body{background:radial-gradient(ellipse at 50% -20%,#554a3e 0,#3b3631 45%,#332f2
   .token-detail-shell .token-chart-foot{gap:8px;flex-wrap:wrap}
   .token-detail-shell .token-detail-panel dd{overflow-wrap:anywhere}
 }
+
+
+/* Token creation forms — consistent warm theme and clear mobile controls */
+.mintos-create-form .create-token-panel{
+  background:transparent;
+  color:#f7f4ef;
+}
+.mintos-create-form .create-token-panel-head p,
+.mintos-create-form .create-token-footnote,
+.mintos-create-form .create-token-hint{color:#c0b7aa}
+.mintos-create-form .create-token-form label>span,
+.mintos-create-form .token-image-field>label{color:#e5d8c6}
+.mintos-create-form .create-token-form input,
+.mintos-create-form .create-token-form textarea{
+  min-height:43px;
+  background:#332e29;
+  border:1px solid rgba(230,198,135,.24);
+  border-radius:6px;
+  color:#f7f4ef;
+}
+.mintos-create-form .create-token-form input:focus,
+.mintos-create-form .create-token-form textarea:focus{
+  border-color:#d4a24c;
+  box-shadow:0 0 0 2px rgba(212,162,76,.13);
+}
+.mintos-create-form .create-token-form input::placeholder{color:#a99b89}
+.mintos-create-form .create-token-form label small{color:#c0b7aa}
+.mintos-create-form .token-image-drop{
+  min-height:68px;
+  background:#39332e;
+  border:1px dashed rgba(230,198,135,.38);
+  border-radius:7px;
+  color:#f3e7d5;
+}
+.mintos-create-form .token-image-drop small{color:#c0b7aa}
+.mintos-create-form .create-token-submit{
+  min-height:44px;
+  border-radius:6px;
+  background:linear-gradient(135deg,#e8c47f,#c9933f);
+  border-color:#d4a24c;
+  color:#211910;
+}
+.mintos-create-form .create-token-submit:disabled{opacity:.48}
+.mintos-create-form .token-image-status{
+  background:#3b4436;
+  color:#d8e9c8;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+.mintos-create-form .create-token-error{
+  background:#4a302e;
+  color:#ffd2ca;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+.mintos-create-form .create-token-result{
+  border-color:rgba(230,198,135,.22);
+  color:#f3e7d5;
+  overflow-wrap:anywhere;
+}
+.mintos-create-form .create-token-result a{color:#f0c879}
+.mintos-create-form .factory-notice{
+  background:#443b30;
+  border-color:rgba(230,198,135,.25);
+  color:#f3e7d5;
+}
+@media(max-width:650px){
+  .mintos-create-form .create-token-panel-head{gap:9px;align-items:flex-start}
+  .mintos-create-form .create-token-panel-head h3{font-size:18px}
+  .mintos-create-form .create-token-form{gap:13px}
+  .mintos-create-form .create-token-result{align-items:flex-start;flex-direction:column}
+  .mintos-create-form .create-token-result a{min-height:30px;display:inline-flex;align-items:center}
+}
