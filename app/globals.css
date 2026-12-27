@@ -358,3 +358,10 @@ body{background:radial-gradient(ellipse at 50% -20%,#554a3e 0,#3b3631 45%,#332f2
 .mintos-home-market .market-data-note{grid-column:1/-1;padding:2px 0 0}
 .mintos-home-market .live-token-list>.primary-button{grid-column:1/-1}
 @media(max-width:760px){.mintos-home-lower{grid-template-columns:1fr;gap:9px}.mintos-chart-empty{min-height:190px}.mintos-home-market .live-token-list{grid-template-columns:1fr;padding:8px}.mintos-home-market .live-token-row{grid-template-columns:1fr 1fr;padding:11px}.mintos-wallet-summary-body>strong{font-size:21px}}
+
+/* Wallet details panel */
+.mintos-wallet-balance{display:grid;gap:8px;margin:14px 17px 0;padding:15px;background:#39332e;border:1px solid #79664e;border-radius:7px;min-width:0}
+.mintos-wallet-balance>span{font-size:8px;font-weight:800;letter-spacing:.8px;color:#d2bd98}
+.mintos-wallet-balance>strong{font-size:13px;color:#f5ead9;overflow-wrap:anywhere;margin-bottom:5px}
+.mintos-wallet-balance>small{font-size:9px;line-height:1.6;color:#c1b39f}
+@media(max-width:650px){.mintos-wallet-balance{margin:12px 11px 0;padding:12px}.mintos-wallet-balance>strong{font-size:12px}}
