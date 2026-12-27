@@ -332,3 +332,29 @@ body{background:radial-gradient(ellipse at 50% -20%,#554a3e 0,#3b3631 45%,#332f2
 @media(max-width:370px){.mintos-header .brand-word{display:none}.mintos-header-actions .wallet-button{font-size:8px}.mintos-hero-content{padding:25px 15px}.mintos-hero h1{font-size:37px}.mintos-hero-rocket{font-size:78px}.mintos-promo button{font-size:7px}}
 
 .brand-symbol g:last-child{fill:#d4a24c;stroke:#f2d69c}
+
+
+/* Home dashboard modules from the supplied MintOS reference */
+.mintos-home-lower{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.8fr);gap:13px;margin-top:14px}
+.mintos-chart-empty{position:relative;min-height:225px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:hidden;padding:22px;text-align:center;color:#e6c687}
+.mintos-chart-empty>svg{position:relative;z-index:1}
+.mintos-chart-empty>b{position:relative;z-index:1;color:#f3e8d7;font-size:12px}
+.mintos-chart-empty>p{position:relative;z-index:1;max-width:390px;margin:0 0 6px;color:#c2b39e;font-size:9px;line-height:1.7}
+.mintos-chart-grid{position:absolute;inset:15px 17px;display:flex;flex-direction:column;justify-content:space-between;opacity:.55}
+.mintos-chart-grid span{border-top:1px dashed #9e8764}
+.mintos-wallet-summary .mintos-panel-head>svg{color:#e6c687}
+.mintos-wallet-summary-body{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:17px}
+.mintos-wallet-status{display:flex;align-items:center;gap:7px;color:#c5b69f;font-size:8px;font-weight:800;letter-spacing:.8px}
+.mintos-wallet-status i{width:7px;height:7px;border-radius:50%;background:#a08e77}.mintos-wallet-status i.connected{background:#79c99a;box-shadow:0 0 8px #79c99a}
+.mintos-wallet-summary-body>strong{font-size:23px;letter-spacing:-.5px}.mintos-wallet-summary-body>small{font-size:9px;color:#c2b39e;overflow-wrap:anywhere}
+.mintos-home-market .live-token-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:11px}
+.mintos-home-market .live-token-row{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:13px;background:#514940;border:1px solid #79664e;border-radius:6px;min-width:0}
+.mintos-home-market .live-token-identity{grid-column:1/-1;min-width:0}
+.mintos-home-market .live-token-address{min-width:0}
+.mintos-home-market .live-token-address small{font-size:7px;letter-spacing:.6px;color:#c0b29d}
+.mintos-home-market .live-token-address strong{font-size:10px;color:#f3e7d5;overflow-wrap:anywhere}
+.mintos-home-market .live-token-identity strong{font-size:11px}.mintos-home-market .live-token-identity small{font-size:9px}
+.mintos-home-market .token-explorer-link{display:none}
+.mintos-home-market .market-data-note{grid-column:1/-1;padding:2px 0 0}
+.mintos-home-market .live-token-list>.primary-button{grid-column:1/-1}
+@media(max-width:760px){.mintos-home-lower{grid-template-columns:1fr;gap:9px}.mintos-chart-empty{min-height:190px}.mintos-home-market .live-token-list{grid-template-columns:1fr;padding:8px}.mintos-home-market .live-token-row{grid-template-columns:1fr 1fr;padding:11px}.mintos-wallet-summary-body>strong{font-size:21px}}
