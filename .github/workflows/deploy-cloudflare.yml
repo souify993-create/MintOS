@@ -1,22 +1,18 @@
 name: Deploy MintOS PWA
 on:
-  workflow_run:
-    workflows: ["MintOS CI"]
+  push:
     branches: [feat/base-mvp-foundation]
-    types: [completed]
 permissions:
   contents: read
 jobs:
   deploy:
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.workflow_run.head_sha }}
       - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm }
+        with: { node-version: 22 }
       - run: npm install --no-audit --no-fund
+      - run: npm run typecheck
       - run: npm run build
         env:
           VITE_SUPABASE_URL: https://vxyxmlcpgerstiznwsrz.supabase.co
