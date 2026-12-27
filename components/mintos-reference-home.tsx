@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useAccount, useBalance } from "wagmi";
+import { baseSepolia } from "wagmi/chains";
 import { Activity, ArrowDownUp, ArrowUpRight, ChevronDown, Flame, Globe2, Menu, Plus, Rocket, Search, Sparkles, Wallet, X } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
 import { WalletButton } from "@/components/wallet-button";
@@ -29,7 +30,7 @@ export function MintOSReferenceHome() {
   const [search, setSearch] = useState("");
   const [moreOpen, setMoreOpen] = useState(false);
   const { address, isConnected } = useAccount();
-  const balance = useBalance({ address, query: { enabled: Boolean(address && chain === "base"), refetchInterval: 15000 } });
+  const balance = useBalance({ address, chainId: baseSepolia.id, query: { enabled: Boolean(address && chain === "base"), refetchInterval: 15000 } });
   const wallet = chain === "base" ? <WalletButton /> : <SolanaWalletButton />;
   const go = (next: View) => { setView(next); setMenuOpen(false); setMoreOpen(false); window.scrollTo({ top: 0, behavior: "smooth" }); };
 
