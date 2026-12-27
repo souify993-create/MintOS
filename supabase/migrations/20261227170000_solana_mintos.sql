@@ -18,10 +18,6 @@ create table if not exists public.tokens (
 alter table public.tokens enable row level security;
 grant select on public.tokens to anon, authenticated;
 create policy "Public can view launched tokens" on public.tokens for select to anon, authenticated using (true);
-grant insert on public.tokens to anon, authenticated;
-create policy "Wallet-submitted launch records" on public.tokens for insert to anon, authenticated with check (
- length(mint_address) between 32 and 44 and length(creator_address) between 32 and 44 and creation_signature <> '' and total_supply > 0
-);
 insert into storage.buckets (id,name,public,file_size_limit,allowed_mime_types)
 values ('token-images','token-images',true,5242880,array['image/png','image/jpeg','image/webp','image/gif'])
 on conflict (id) do update set public=true,file_size_limit=5242880,allowed_mime_types=excluded.allowed_mime_types;
