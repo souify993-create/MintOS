@@ -77,7 +77,7 @@ export function TokenPriceChart({ trades, decimals, symbol }: Props) {
     <section className="token-chart-panel">
       <div className="token-chart-top">
         <div>
-          <span className="token-chart-label">LIVE MARKET CHART · CANDLESTICKS</span>
+          <span className="token-chart-label">INDEXED PRICE HISTORY · CANDLESTICKS</span>
           <div className="token-chart-current">{latest ? formatPrice(latest.close) : "—"} <small>ETH / {symbol}</small></div>
           {change !== null && <span className={change >= 0 ? "chart-change-up" : "chart-change-down"}>{change >= 0 ? "+" : ""}{change.toFixed(2)}% in selected period</span>}
         </div>
