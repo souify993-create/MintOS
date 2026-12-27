@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Activity, ArrowDownUp, ArrowUpRight, ChevronDown, Flame, Globe2, Menu, Plus, Search, Sparkles, Wallet, X } from "lucide-react";
+import { Activity, ArrowDownUp, ArrowUpRight, ChevronDown, Flame, Globe2, Menu, Plus, Rocket, Search, Sparkles, Wallet, X } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
 import { WalletButton } from "@/components/wallet-button";
 import { SolanaWalletButton } from "@/components/solana-wallet-button";
@@ -68,7 +68,7 @@ export function MintOSReferenceHome() {
     <div className="mintos-page">
       {view === "home" && <>
         <section className="mintos-hero">
-          <div className="mintos-hero-image" role="img" aria-label="MintOS rocket launch banner placeholder"><div className="mintos-hero-orbit"/><div className="mintos-hero-rocket">🚀</div></div>
+          <div className="mintos-hero-image" role="img" aria-label="MintOS rocket launch banner placeholder"><div className="mintos-hero-orbit"/><div className="mintos-hero-rocket"><Rocket size={126} strokeWidth={1.1}/></div></div>
           <div className="mintos-hero-content"><span className="mintos-kicker"><Sparkles size={13}/> THE ONCHAIN TOKEN LAUNCHPAD</span><h1>MintOS</h1><h2>Create. Trade. <span>Earn.</span></h2><p>The next generation meme token platform on Solana and Base. Create your token, explore launches and follow the market.</p><div className="mintos-hero-actions"><button className="mintos-gold-button" onClick={() => go("markets")}>Explore Market <ArrowUpRight size={16}/></button><button className="mintos-outline-button" onClick={() => go("create")}><Plus size={16}/> Create Token</button></div></div>
           <div className="mintos-hero-bottom"><span><i/> BUILT FOR THE COMMUNITY</span><span>BASE · SOLANA</span></div>
         </section>
