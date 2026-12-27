@@ -19,7 +19,7 @@ export default function TokenList({onTrade}:{onTrade:(mint:string)=>void}){
     const pairs=(result.pairs||[]).filter((p:any)=>p.chainId==="solana");
     const best=new Map<string,any>();
     for(const pair of pairs){const key=String(pair.baseToken?.address||"");const previous=best.get(key);if(!previous||Number(pair.liquidity?.usd||0)>Number(previous.liquidity?.usd||0))best.set(key,pair);}
-    if(active)setRows(tokens.map(t=>{const p=best.get(t.mint_address);return p?{...t,priceUsd:p.priceUsd,priceChange24h:Number(p.priceChange?.h24||0),liquidityUsd:Number(p.liquidity?.usd||0),marketCapUsd:Number(p.marketCap||p.fdv||0)}:t;}));
+    if(active)setRows(tokens.map(t=>{const p=best.get(t.mint_address);return p?{...t,priceUsd:p.priceUsd,priceChange24h:Number(p.priceChange?.h24||0),liquidityUsd:Number(p.liquidity?.usd||0),marketCapUsd:Number(p.marketCap||p.fdv||0),volume_24h:Number(p.volume?.h24||0),raydium_pool_address:p.dexId==="raydium"?(p.pairAddress||null):t.raydium_pool_address}:t;}));
    }catch{/* Market data is optional; token launches remain visible if the provider is unavailable. */}
   };
   load();
