@@ -540,3 +540,79 @@ body{background:radial-gradient(ellipse at 50% -20%,#554a3e 0,#3b3631 45%,#332f2
   .mintos-panel .live-token-identity strong{font-size:9px}
   .mintos-panel .live-token-address strong{font-size:8px}
 }
+
+
+/* Wallet navigation and network selector — warm MintOS theme */
+.mintos-mobile-network-label{
+  padding:12px 11px 5px;
+  color:#d4a24c;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.mintos-mobile-menu button.mintos-mobile-network-selected{
+  color:#f2d49a;
+  background:rgba(212,162,76,.12);
+}
+.mintos-wallet-networks{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+  margin:0 17px 16px;
+}
+.mintos-wallet-networks button{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
+  min-height:48px;
+  padding:9px 10px;
+  border:1px solid rgba(230,198,135,.2);
+  border-radius:7px;
+  background:#39332e;
+  color:#e8dece;
+  text-align:left;
+  font-size:10px;
+  font-weight:700;
+  cursor:pointer;
+}
+.mintos-wallet-networks button.selected{
+  border-color:#bd9559;
+  background:#514332;
+  color:#f4d59b;
+  box-shadow:inset 0 0 0 1px rgba(212,162,76,.15);
+}
+.mintos-wallet-networks button i,
+.mintos-mobile-network-label i{
+  width:7px;height:7px;border-radius:50%;display:inline-block;flex:none;
+}
+.mintos-wallet-networks button i.base{background:#8ca6ff}
+.mintos-wallet-networks button i.sol{background:#a78bfa}
+.mintos-wallet-networks button small{
+  width:100%;
+  padding-left:14px;
+  color:#c0b7aa;
+  font-size:8px;
+  font-weight:500;
+}
+.mintos-reference .wallet-menu{
+  background:#39332e;
+  border-color:rgba(230,198,135,.3);
+  box-shadow:0 16px 38px #100b08aa;
+  color:#f3e7d5;
+}
+.mintos-reference .wallet-address{background:#2d2824;color:#e4d4bd}
+.mintos-reference .wallet-balance-card{border-color:rgba(230,198,135,.18)}
+.mintos-reference .wallet-balance-card span,
+.mintos-reference .wallet-balance-card small,
+.mintos-reference .wallet-menu-note,
+.mintos-reference .wallet-menu-foot{color:#c0b7aa}
+.mintos-reference .wallet-menu-item{border-color:rgba(230,198,135,.14);color:#f0e4d2}
+.mintos-reference .wallet-menu-item:hover{background:#514940}
+.mintos-reference .wallet-menu-item.danger{color:#f19a91}
+.mintos-reference .wallet-error{color:#ffaaa1}
+@media(max-width:650px){
+  .mintos-wallet-networks{margin:0 11px 13px;gap:7px}
+  .mintos-wallet-networks button{padding:8px;font-size:9px}
+  .mintos-reference .wallet-menu{right:0;width:min(255px,calc(100vw - 26px))}
+}
