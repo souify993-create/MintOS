@@ -41,7 +41,7 @@ Deno.serve(async (request: Request) => {
     if (!tx || tx.meta?.err) return json({ error: "The token creation transaction is not confirmed successfully." }, 400);
     const keys = tx.transaction?.message?.accountKeys || [];
     const addresses = keys.map((k: any) => typeof k === "string" ? k : k.pubkey);
-    if (!addresses.includes(mint_address) || !addresses.includes("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA")) {
+    if (!addresses.includes(mint_address) || !addresses.includes(creator_address) || !addresses.includes("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA")) {
       return json({ error: "The transaction does not contain the submitted SPL token mint." }, 400);
     }
 
