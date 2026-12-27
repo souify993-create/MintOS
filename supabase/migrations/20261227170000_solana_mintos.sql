@@ -8,6 +8,9 @@ create table if not exists public.tokens (
  total_supply numeric not null,
  creator_address text not null,
  metadata_uri text,
+ raydium_pool_address text,
+ market_cap_sol numeric not null default 0,
+ volume_24h numeric not null default 0,
  creation_signature text not null unique,
  is_live boolean not null default false,
  created_at timestamptz not null default now()
