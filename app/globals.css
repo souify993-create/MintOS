@@ -638,3 +638,30 @@ body{background:radial-gradient(ellipse at 50% -20%,#554a3e 0,#3b3631 45%,#332f2
   font-size:9px;
   line-height:1.7;
 }
+
+/* Base Sepolia trade panel — readable quotes and transaction feedback */
+.token-detail-shell .curve-trade-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.token-detail-shell .curve-trade-side{display:grid;align-content:start;gap:10px;min-width:0;padding:13px;background:#403a34;border:1px solid rgba(230,198,135,.16);border-radius:7px}
+.token-detail-shell .curve-trade-side>label{display:grid;gap:7px;color:#e5d8c6;font-size:10px;font-weight:700}
+.token-detail-shell .curve-trade-side input,.token-detail-shell .slippage-custom-wrap input{width:100%;min-width:0;min-height:41px;padding:9px 10px;background:#302b26;border:1px solid rgba(230,198,135,.25);border-radius:5px;color:#f7f4ef;font-size:12px}
+.token-detail-shell .curve-trade-quote{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:8px;border-bottom:1px solid rgba(230,198,135,.12);font-size:9px}
+.token-detail-shell .curve-trade-quote span{color:#c0b7aa}
+.token-detail-shell .curve-trade-quote strong{color:#f3e7d5;text-align:right;overflow-wrap:anywhere}
+.token-detail-shell .curve-trade-side .primary-button{width:100%;min-height:40px}
+.token-detail-shell .slippage-control{margin:13px 0;padding:11px;background:#403a34;border:1px solid rgba(230,198,135,.16);border-radius:7px}
+.token-detail-shell .slippage-heading{display:flex;justify-content:space-between;gap:10px;margin-bottom:9px;color:#e5d8c6;font-size:9px}
+.token-detail-shell .slippage-options{display:flex;flex-wrap:wrap;gap:7px}
+.token-detail-shell .slippage-options button{padding:7px 10px;border:1px solid rgba(230,198,135,.2);border-radius:5px;background:#302b26;color:#d7c8b2;font-size:9px}
+.token-detail-shell .slippage-options button.selected{border-color:#bd9559;background:#514332;color:#f4d59b}
+.token-detail-shell .slippage-custom-wrap{display:flex;align-items:center;gap:8px;margin-top:9px;color:#e5d8c6;font-size:10px}
+.token-detail-shell .curve-trade-tx{margin:12px 0;padding:12px;background:#3b4436;border:1px solid rgba(140,190,120,.3);border-radius:6px;color:#e5efd9;font-size:10px;line-height:1.7;overflow-wrap:anywhere}
+.token-detail-shell .curve-trade-tx.failed{background:#4a302e;border-color:rgba(255,140,125,.35);color:#ffd2ca}
+.token-detail-shell .curve-trade-tx a{color:#f0c879;font-weight:700}
+.token-detail-shell .curve-trade-tx p{margin:6px 0 0;font-size:9px}
+.token-detail-shell .curve-trade-error{padding:10px;background:#4a302e;border:1px solid rgba(255,140,125,.25);border-radius:6px;color:#ffd2ca;font-size:9px;line-height:1.6;overflow-wrap:anywhere}
+.token-detail-shell .curve-trade-notice{padding:10px;background:#443b30;border:1px solid rgba(230,198,135,.25);border-radius:6px;color:#f3e7d5;font-size:10px;line-height:1.6}
+.token-detail-shell .curve-wallet-balances{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.token-detail-shell .curve-wallet-balances>div{display:grid;gap:5px;padding:11px;background:#403a34;border-radius:6px;min-width:0}
+.token-detail-shell .curve-wallet-balances span{font-size:8px;color:#c0b7aa;letter-spacing:.5px}
+.token-detail-shell .curve-wallet-balances strong{font-size:11px;color:#f3e7d5;overflow-wrap:anywhere}
+@media(max-width:650px){.token-detail-shell .curve-trade-grid{grid-template-columns:1fr;gap:9px}.token-detail-shell .curve-trade-side{padding:11px}.token-detail-shell .curve-wallet-balances{gap:6px}.token-detail-shell .curve-wallet-balances>div{padding:9px}}
