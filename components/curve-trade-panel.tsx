@@ -107,7 +107,8 @@ export function CurveTradePanel({ vaultAddress, tokenAddress, tokenSymbol, token
 
   return (
     <section className="curve-trade-panel">
-      <div className="token-panel-heading"><h2>Trade {tokenSymbol}</h2><span>BASE SEPOLIA</span></div>
+      <div className="token-panel-heading"><h2>Trade {tokenSymbol}</h2><span>BASE SEPOLIA TESTNET</span></div>
+      <p className="curve-trade-muted">Testnet only: use test ETH, not real ETH. Trades are real wallet-approved transactions on Base Sepolia; your wallet also pays the network gas fee.</p>
       {graduatedQuery.data ? <p className="curve-trade-notice">This curve has graduated. Trading on the curve is closed.</p> : null}
       {wrongNetwork ? <button className="primary-button curve-trade-network" type="button" onClick={() => switchChain({ chainId: CHAIN_ID })} disabled={isSwitching}>{isSwitching ? "Switching…" : "Switch to Base Sepolia"}</button> : null}
       {isConnected ? <div className="curve-wallet-balances"><div><span>YOUR ETH BALANCE</span><strong>{wrongNetwork ? "Switch network" : ethBalanceQuery.data?.formatted ? Number(ethBalanceQuery.data.formatted).toLocaleString(undefined, { maximumFractionDigits: 5 }) + " ETH" : "Loading…"}</strong></div><div><span>YOUR {tokenSymbol} BALANCE</span><strong>{wrongNetwork ? "Switch network" : display(balanceQuery.data, tokenDecimals, 4) + " " + tokenSymbol}</strong></div></div> : null}
@@ -126,22 +127,22 @@ export function CurveTradePanel({ vaultAddress, tokenAddress, tokenSymbol, token
           <div className="curve-trade-quote"><span>Estimated tokens</span><strong>{buyQuery.data ? display(buyQuery.data[2], tokenDecimals, 2) + " " + tokenSymbol : "—"}</strong></div>
           <div className="curve-trade-quote"><span>Platform fee (1%)</span><strong>{buyQuery.data ? display(buyQuery.data[0], 18, 6) + " ETH" : "—"}</strong></div>
           <div className="curve-trade-quote"><span>Minimum tokens (after slippage)</span><strong>{buyQuery.data && validSlippage ? display(minTokensOut, tokenDecimals, 2) + " " + tokenSymbol : "—"}</strong></div>
-          <button className="primary-button" type="button" onClick={beginBuy} disabled={!isConnected || wrongNetwork || busy || graduatedQuery.data === true || !buyQuery.data || !validSlippage || Boolean(buyQuery.error)}>{busy && action === "buy" ? "Confirming…" : "Buy"}</button>
+          <button className="primary-button" type="button" onClick={beginBuy} disabled={!isConnected || wrongNetwork || busy || graduatedQuery.data === true || !buyQuery.data || !validSlippage || Boolean(buyQuery.error)}>{isPending && action === "buy" ? "Confirm in wallet…" : isConfirming && action === "buy" ? "Buying…" : "Buy"}</button>
         </div>
         <div className="curve-trade-side">
           <label>Sell {tokenSymbol}<input inputMode="decimal" value={sellAmount} onChange={e => setSellAmount(e.target.value)} placeholder="Token amount" /></label>
           <div className="curve-trade-quote"><span>Estimated ETH</span><strong>{sellQuery.data ? display(sellQuery.data[2], 18, 6) + " ETH" : "—"}</strong></div>
           <div className="curve-trade-quote"><span>Platform fee (1%)</span><strong>{sellQuery.data ? display(sellQuery.data[1], 18, 6) + " ETH" : "—"}</strong></div>
           <div className="curve-trade-quote"><span>Minimum ETH (after slippage)</span><strong>{sellQuery.data && validSlippage ? display(minEthOut, 18, 6) + " ETH" : "—"}</strong></div>
-          <button className="primary-button" type="button" onClick={beginSell} disabled={!isConnected || wrongNetwork || busy || graduatedQuery.data === true || !sellQuery.data || !hasSellBalance || !validSlippage || Boolean(sellQuery.error)}>{busy && (action === "approve" || action === "sell") ? action === "approve" ? "Approving…" : "Selling…" : needsApproval ? "Approve tokens" : "Sell"}</button>
+          <button className="primary-button" type="button" onClick={beginSell} disabled={!isConnected || wrongNetwork || busy || graduatedQuery.data === true || !sellQuery.data || !hasSellBalance || !validSlippage || Boolean(sellQuery.error)}>{isPending && action === "approve" ? "Confirm approval…" : isPending && action === "sell" ? "Confirm sale…" : isConfirming && action === "approve" ? "Approving…" : isConfirming && action === "sell" ? "Selling…" : needsApproval ? "Approve tokens" : "Sell"}</button>
           
         </div>
       </div>
       {!isConnected ? <p className="curve-trade-muted">Connect your wallet to buy or sell. A quote preview is read-only.</p> : null}
       {isConnected && !wrongNetwork && !graduatedQuery.data ? <p className="curve-trade-muted">Quotes update from the vault&apos;s current on-chain reserves. Selling requires a one-time token approval for the amount entered.</p> : null}
-      {hash ? <p className="curve-trade-tx">{isConfirmed ? "Transaction confirmed" : "Transaction submitted"} · <a href={`https://sepolia.basescan.org/tx/${hash}`} target="_blank" rel="noreferrer">View on BaseScan ↗</a>{action === "approve" && isConfirmed ? " · Approval complete; press Sell again." : ""}</p> : null}
-      {(error || receiptError || buyQuery.error || sellQuery.error) ? <p className="curve-trade-error">{(error || receiptError)?.message?.slice(0, 180) || "The quote is unavailable for this amount or the curve is closed."}</p> : null}
-      {busy ? <p className="curve-trade-muted"><LoaderCircle className="spin-icon" size={14}/> Waiting for wallet / network confirmation…</p> : null}
+      {hash ? <div className={`curve-trade-tx ${receiptError ? "failed" : isConfirmed ? "confirmed" : ""}`} role="status"><strong>{receiptError ? "Transaction failed" : isConfirmed ? action === "approve" ? "Approval confirmed" : "Transaction confirmed" : isConfirming ? "Submitted · waiting for network confirmation" : "Transaction submitted"}</strong> · <a href={`https://sepolia.basescan.org/tx/${hash}`} target="_blank" rel="noreferrer">View transaction on BaseScan ↗</a>{action === "approve" && isConfirmed ? <p>Approval complete. Press Sell again to submit your sale.</p> : null}{receiptError ? <p>{receiptError.message.slice(0, 180)}</p> : null}</div> : null}
+      {(error || buyQuery.error || sellQuery.error) ? <p className="curve-trade-error">{error?.message?.slice(0, 180) || "The quote is unavailable for this amount or the curve is closed."}</p> : null}
+      {busy ? <p className="curve-trade-muted"><LoaderCircle className="spin-icon" size={14}/> {isPending ? "Confirm this transaction in your wallet…" : "Waiting for Base Sepolia to confirm…"}</p> : null}
     </section>
   );
 }

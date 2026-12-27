@@ -280,3 +280,388 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 @media(max-width:1100px){.terminal-sidebar{width:205px}.terminal-main{margin-left:205px}.terminal-content{padding:27px 23px 42px}.terminal-topbar{padding:0 23px;gap:16px}.terminal-market-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.live-token-row{grid-template-columns:minmax(150px,1.7fr) repeat(3,minmax(85px,1fr));}.live-token-row .live-token-address:nth-of-type(4),.live-token-row .token-explorer-link{display:none}}
 @media(max-width:760px){body{font-size:12px}.terminal-sidebar{display:none}.terminal-main{margin-left:0;padding-bottom:76px}.terminal-topbar{height:60px;padding:0 14px;gap:11px}.terminal-breadcrumb{font-size:10px}.terminal-global-search{display:none}.terminal-top-actions{gap:7px}.terminal-network-pill{font-size:8px;padding:6px 7px}.terminal-topbar .wallet-button{height:32px;padding:0 8px;font-size:9px}.terminal-mobile-menu{display:none}.terminal-mobile-panel{display:grid;position:fixed;z-index:50;top:60px;left:10px;right:10px;padding:8px;background:#171d23;border:1px solid #303a44;border-radius:8px;box-shadow:0 15px 35px #0009}.terminal-mobile-panel button{display:flex;align-items:center;gap:10px;padding:12px;border:0;background:none;text-align:left;color:#dce3e9}.terminal-content{padding:23px 13px 28px}.terminal-page-heading{align-items:flex-start;margin-bottom:18px}.terminal-page-heading h1{font-size:25px;margin:8px 0 6px}.terminal-page-heading p{font-size:10px;line-height:1.6;max-width:300px}.terminal-page-heading>.terminal-primary-button{min-height:33px;padding:0 9px;font-size:9px}.terminal-market-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}.terminal-market-stats article{min-height:83px;padding:10px}.terminal-market-stats article>span{font-size:8px}.terminal-market-stats article strong{font-size:12px}.terminal-market-stats article small{font-size:8px}.terminal-panel-heading{min-height:58px;padding:11px 12px}.terminal-panel-heading h2{font-size:12px}.terminal-panel-meta{font-size:7px;gap:5px}.terminal-market-panel .market-toolbar{display:flex;flex-wrap:wrap;padding:10px 11px;gap:8px}.terminal-market-panel .market-tabs{gap:14px}.terminal-market-panel .filter-tab{font-size:9px}.terminal-market-panel .search-field{width:100%;min-width:0}.terminal-market-panel .search-field input{width:100%;flex:1}.live-token-row{grid-template-columns:minmax(120px,1.3fr) minmax(75px,.8fr) minmax(75px,.8fr);gap:7px;padding:10px 11px;min-height:60px}.live-token-row .live-token-address:nth-of-type(3),.live-token-row .live-token-address:nth-of-type(4),.live-token-row .token-explorer-link{display:none}.live-token-avatar{width:30px;height:30px}.live-token-identity{gap:7px}.live-token-identity strong{font-size:10px}.live-token-identity small,.live-token-address small{font-size:8px}.live-token-address strong{font-size:9px}.market-data-note{padding:9px 11px;font-size:8px}.terminal-create-layout{grid-template-columns:1fr;gap:11px}.terminal-info-panel{padding:15px}.terminal-info-icon{margin-bottom:9px}.terminal-info-panel h3{font-size:13px}.terminal-supply-strip{margin:12px 12px 0;padding:10px;gap:8px;flex-wrap:wrap}.terminal-supply-strip strong{font-size:13px}.terminal-supply-strip small{margin-left:auto}.terminal-create-panel .create-token-panel{padding:15px 12px}.terminal-create-panel .create-token-panel-head h3{font-size:16px}.terminal-trade-empty{min-height:210px;padding:20px 15px;align-items:flex-start;gap:13px}.terminal-trade-symbol{width:42px;height:42px}.terminal-trade-empty h2{font-size:14px}.terminal-trade-empty p{font-size:10px}.terminal-footer{padding:12px 14px;gap:10px;flex-wrap:wrap}.terminal-footer .brand{font-size:16px}.terminal-footer .brand-symbol{width:22px;height:22px}.terminal-footer>span,.terminal-footer>small{font-size:8px}.terminal-footer>small{width:100%;margin:0}.terminal-mobile-nav{position:fixed;z-index:70;left:8px;right:8px;bottom:max(7px,env(safe-area-inset-bottom));height:58px;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:5px;background:#151a20f5;border:1px solid #343d46;border-radius:9px;box-shadow:0 8px 28px #0009;backdrop-filter:blur(16px)}.terminal-mobile-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;border-radius:5px;background:transparent;color:#85909c;font-size:8px}.terminal-mobile-nav button.active{background:#293128;color:var(--accent)}.terminal-mobile-nav button span{white-space:nowrap}.site-shell{padding:0 13px 35px}.token-detail-shell .topbar{height:60px;margin-bottom:13px}.token-detail-shell .desktop-nav,.token-detail-shell .top-actions .create-link{display:none}.token-detail-shell .mobile-menu{display:block;background:none;border:0;color:#dce3e9}.token-detail-hero{padding:13px;align-items:flex-start;flex-direction:column;gap:10px}.token-detail-identity{gap:10px}.token-detail-avatar{width:43px;height:43px}.token-detail-identity h1{font-size:18px}.token-detail-identity p{font-size:9px}.token-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.token-stat-grid article{padding:11px}.token-stat-grid strong{font-size:15px}.token-chart-panel,.curve-trade-panel,.token-detail-panel{padding:12px}.token-chart-current{font-size:17px}.token-chart-plot{height:190px}.token-chart-ranges button{padding:4px 5px;font-size:8px}.token-chart-foot{font-size:7px}.token-detail-grid{grid-template-columns:1fr;gap:10px}.token-detail-panel dl>div{gap:8px}.token-detail-panel dd{font-size:8px}.token-trade-row{grid-template-columns:38px 1fr 80px 15px;font-size:8px}.sim-shell{padding:0 13px}.sim-intro{padding:35px 0 20px}.sim-intro h1{font-size:30px}.sim-controls{grid-template-columns:1fr}.sim-metrics{grid-template-columns:repeat(2,1fr)}.pwa-install-prompt{left:10px;right:10px;bottom:76px;max-width:none}}
 @media(max-width:370px){.terminal-network-pill{display:none}.terminal-page-heading h1{font-size:22px}.terminal-market-stats article strong{font-size:11px}.live-token-row{grid-template-columns:minmax(105px,1.2fr) minmax(65px,.8fr) minmax(65px,.8fr);gap:5px}.terminal-market-panel .market-tabs{gap:10px}}
+
+
+/* MintOS warm charcoal + champagne-gold reference experience */
+:root{color-scheme:dark;--bg:#37322e;--surface:#49423c;--surface-2:#514940;--surface-3:#5a5147;--line:rgba(214,202,186,.22);--line-soft:rgba(214,202,186,.14);--text:#f7f4ef;--muted:#c0b7aa;--subtle:#968b7d;--accent:#d4a24c;--accent-ink:#1c1712;--green:#75c99a;--red:#e77d78;--blue:#9bb8e8}
+html,body{background:#37322e;color:var(--text)}
+body{background:radial-gradient(ellipse at 50% -20%,#554a3e 0,#3b3631 45%,#332f2c 100%);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.brand{gap:10px;font-size:23px;letter-spacing:-.9px}.brand-symbol{color:#e6c687}.brand-mint{color:#f7f4ef}.brand-os{color:#e6c687}.footer-brand{font-size:18px}
+.mintos-reference{min-height:100vh;padding-bottom:0;background:transparent}
+.mintos-ticker{height:29px;overflow:hidden;background:#292522;border-bottom:1px solid rgba(230,198,135,.22);white-space:nowrap}
+.mintos-ticker-track{height:100%;width:max-content;display:flex;align-items:center;gap:24px;padding-left:22px;animation:mintosTicker 38s linear infinite;color:#d7c8b2;font-size:9px;font-weight:750;letter-spacing:.75px}
+.mintos-ticker-track span{display:flex;align-items:center;gap:8px}.mintos-ticker-track b{color:#9b7a45;font-size:8px}.mintos-ticker-track i,.mintos-live-label i{width:6px;height:6px;background:#78c997;border-radius:50%;display:inline-block;box-shadow:0 0 8px #78c997}.mintos-ticker-track em{font-style:normal;color:#e6c687}
+@keyframes mintosTicker{to{transform:translateX(-50%)}}
+.mintos-header{height:76px;position:sticky;top:0;z-index:60;background:#312c28ed;border-bottom:1px solid rgba(214,202,186,.19);backdrop-filter:blur(16px)}
+.mintos-header-inner{height:100%;max-width:1440px;margin:auto;padding:0 30px;display:flex;align-items:center;gap:35px}
+.mintos-main-nav{height:100%;display:flex;align-items:center;gap:27px;flex:1}
+.mintos-main-nav>button,.mintos-more-wrap>button{height:100%;display:flex;align-items:center;gap:5px;padding:0 2px;border:0;border-bottom:2px solid transparent;background:none;color:#c4b9aa;font-size:11px;font-weight:650;cursor:pointer}
+.mintos-main-nav>button:hover,.mintos-more-wrap>button:hover,.mintos-main-nav>button.selected,.mintos-more-wrap>button.selected{color:#f7f0e4;border-bottom-color:#d4a24c}
+.mintos-more-wrap{height:100%;position:relative}.mintos-dropdown{position:absolute;top:calc(100% - 1px);right:0;width:190px;padding:7px;background:#39322d;border:1px solid rgba(230,198,135,.25);border-radius:7px;box-shadow:0 18px 40px #160f0b99}
+.mintos-dropdown button{width:100%;padding:10px;text-align:left;border:0;border-radius:4px;background:none;color:#eee3d4;font-size:10px;cursor:pointer}.mintos-dropdown button:hover{background:#514538}.mintos-dropdown-label{padding:10px 10px 4px;color:#a99a84;font-size:8px;letter-spacing:1px;font-weight:750}
+.mintos-header-actions{display:flex;align-items:center;gap:12px}.mintos-chain-pill{display:flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid rgba(214,202,186,.2);border-radius:5px;color:#e4d8c7;font-size:8px;font-weight:750;letter-spacing:.6px;white-space:nowrap}.mintos-chain-pill i{width:7px;height:7px;border-radius:50%;background:#7899ed}.mintos-chain-pill i.sol{background:#a18aef}
+.mintos-header .wallet-button{background:linear-gradient(135deg,#e8c47f,#c9933f);border:1px solid #e4bd73;color:#211910;font-weight:800;border-radius:5px;min-height:35px}.mintos-header .wallet-button.connected{background:#51463a;color:#f5e7d0;border-color:#9d8051}
+.mintos-menu-toggle,.mintos-mobile-menu{display:none}
+.mintos-page{max-width:1360px;margin:0 auto;padding:28px 30px 60px}
+.mintos-hero{position:relative;min-height:350px;overflow:hidden;display:flex;align-items:center;border:1px solid rgba(230,198,135,.25);border-radius:11px;background:linear-gradient(100deg,#292521 0%,#39312b 48%,#524331 100%);box-shadow:0 16px 44px #17110c40}
+.mintos-hero-image{position:absolute;inset:0 0 0 43%;overflow:hidden;background:radial-gradient(ellipse at 62% 52%,#b77c3d55 0,transparent 55%),linear-gradient(120deg,#3b332c,#5c4835 58%,#28231f)}
+.mintos-hero-image:before,.mintos-hero-image:after{content:"";position:absolute;border:1px solid #e8c7832e;border-radius:50%;width:330px;height:330px;right:12%;top:0;transform:rotate(-24deg)}.mintos-hero-image:after{width:440px;height:440px;right:0;top:-50px}
+.mintos-hero-orbit{position:absolute;width:500px;height:180px;border:1px solid #edc98666;border-radius:50%;right:0;top:80px;transform:rotate(-25deg);box-shadow:0 0 35px #d49c4b18}
+.mintos-hero-rocket{position:absolute;right:23%;top:50%;transform:translateY(-50%) rotate(-20deg);font-size:125px;filter:drop-shadow(0 18px 22px #100b08aa)}
+.mintos-hero-content{position:relative;z-index:2;max-width:580px;padding:48px 45px}.mintos-kicker{display:inline-flex;align-items:center;gap:7px;color:#d8b574;font-size:9px;font-weight:800;letter-spacing:1.15px}
+.mintos-hero h1{font-size:49px;line-height:1;letter-spacing:-2px;margin:17px 0 5px;font-weight:800}.mintos-hero h2{font-size:27px;letter-spacing:-.8px;margin:0 0 12px}.mintos-hero h2 span{color:#e6c687}.mintos-hero-content>p{max-width:460px;color:#c7bbaa;font-size:12px;line-height:1.8;margin:0}
+.mintos-hero-actions{display:flex;gap:10px;margin-top:23px}.mintos-gold-button,.mintos-outline-button{min-height:39px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:5px;font-size:10px;font-weight:800;cursor:pointer}.mintos-gold-button{background:linear-gradient(135deg,#edcf91,#c99442);border:1px solid #e2bd77;color:#241b10}.mintos-outline-button{background:#ffffff08;border:1px solid #bba47c;color:#f0e2ca}
+.mintos-hero-bottom{position:absolute;bottom:0;left:0;right:0;height:35px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#211d1a88;border-top:1px solid #e8d2ad22;color:#d4c3a9;font-size:8px;font-weight:800;letter-spacing:1px}.mintos-hero-bottom span:first-child{display:flex;align-items:center;gap:8px}.mintos-hero-bottom i{width:6px;height:6px;border-radius:50%;background:#7dc798}
+.mintos-promo{display:flex;align-items:center;gap:13px;margin:15px 0 31px;padding:13px 16px;border:1px solid #b58c4d55;border-radius:7px;background:linear-gradient(90deg,#55432f,#40372e)}
+.mintos-promo-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:6px;background:#d4a24c22;color:#e6c687}.mintos-promo>div:nth-child(2){display:flex;flex-direction:column;gap:3px;flex:1}.mintos-promo b{font-size:11px;color:#f2e5d1}.mintos-promo span{font-size:9px;color:#c4b49e}.mintos-promo button,.mintos-text-link{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:#e6c687;font-size:9px;font-weight:750;cursor:pointer}
+.mintos-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:13px}.mintos-section-heading h2,.mintos-page-title h1{font-size:25px;letter-spacing:-.8px;margin:5px 0}.mintos-section-heading p,.mintos-page-title p{margin:0;color:#b5aa9c;font-size:10px}
+.mintos-panel{background:rgba(74,69,65,.88);border:1px solid rgba(214,202,186,.22);border-radius:8px;overflow:hidden;box-shadow:0 9px 28px #1c171333}
+.mintos-panel-head{min-height:65px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(214,202,186,.16)}.mintos-panel-head h3{font-size:14px;margin:4px 0 0}.mintos-live-label{display:flex;align-items:center;gap:7px;color:#d2c2a9;font-size:8px;font-weight:800;letter-spacing:.6px}
+.mintos-home-market .market-toolbar{background:#514940;border-color:#6b5d4c}.mintos-home-market .filter-tab{color:#d0c4b4}.mintos-home-market .filter-tab.selected{color:#f3d99f;box-shadow:inset 0 -2px #d4a24c}.mintos-home-market .search-field{background:#3d3731;border-color:#78684f}.mintos-home-market .search-field input{color:#f7f4ef}.live-token-row{border-color:#6b5f52}.live-token-row:hover{background:#5a5046}.live-token-identity strong,.live-token-address strong{color:#f2e9dc}.live-token-identity small,.live-token-address small{color:#c0b29e}.live-token-avatar,.terminal-token-avatar{background-color:#665643;border-color:#8d744d;color:#f1d79e}.market-data-note{color:#c1b39f}.empty-market{color:#f4eadc}.empty-market p{color:#c1b39f}.empty-market a{color:#f0c878}
+.mintos-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:17px}.mintos-feature-card{padding:18px;background:rgba(74,69,65,.8);border:1px solid rgba(214,202,186,.18);border-radius:8px}.mintos-feature-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:7px;background:#d4a24c20;color:#e6c687;margin-bottom:14px}.mintos-feature-card h3{font-size:14px;margin:6px 0}.mintos-feature-card p{min-height:40px;color:#c1b5a5;font-size:10px;line-height:1.7}.mintos-feature-card button{display:flex;align-items:center;gap:6px;padding:0;border:0;background:none;color:#e6c687;font-size:9px;font-weight:750;cursor:pointer}
+.mintos-page-title{margin:10px 0 22px}.mintos-page-title h1{font-size:30px;margin:8px 0}.mintos-search{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:11px 13px;background:#49423c;border:1px solid #897454;border-radius:6px;color:#e6c687}.mintos-search input{flex:1;min-width:0;border:0;outline:0;background:none;color:#f7f4ef;font-size:11px}.mintos-search input::placeholder{color:#b5a995}
+.mintos-create-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:15px;align-items:start}.mintos-create-form .create-token-panel{padding:18px}.mintos-create-form .create-token-panel-head h3{color:#f7f4ef}.mintos-create-form .create-token-form input,.mintos-create-form .create-token-form textarea{background:#39332e;border-color:#80705b;color:#f7f4ef}.mintos-create-form .create-token-form label>span{color:#e1d3bd}.mintos-create-form .primary-button{background:linear-gradient(135deg,#edcf91,#c99442);border-color:#d4a24c;color:#241b10}.mintos-create-form .neon-fixed-supply{background:#3b392f;border-color:#877149}.mintos-create-form .neon-fixed-supply span{color:#d9c9ac}.mintos-supply{margin:15px 18px 0;padding:13px;display:flex;align-items:center;gap:12px;background:#3c382f;border:1px solid #8a7047;border-radius:6px}.mintos-supply span{font-size:8px;color:#d5c4a7;font-weight:800;letter-spacing:.7px}.mintos-supply strong{margin-left:auto;font-size:16px}.mintos-supply small{font-size:8px;color:#c2b08f}
+.mintos-side-note{padding:18px;background:#494239;border:1px solid #8b7047;border-radius:8px}.mintos-side-note>svg{color:#e6c687}.mintos-side-note h3{font-size:14px;margin:10px 0 6px}.mintos-side-note p,.mintos-side-note small{color:#c8b9a4;font-size:9px;line-height:1.75}.mintos-side-note>div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #77654d;font-size:9px}.mintos-side-note>div span{color:#c6b69d}.mintos-side-note>div b{color:#f0d69c}
+.mintos-wallet-panel{padding-bottom:18px}.mintos-wallet-panel>p{padding:0 17px;color:#c9bca9;font-size:10px}.mintos-wallet-connect{padding:5px 17px}.mintos-wallet-info{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}.mintos-wallet-info>div{display:grid;grid-template-columns:25px 1fr;gap:3px 9px;padding:16px;background:#49423c;border:1px solid #78674f;border-radius:7px}.mintos-wallet-info svg{grid-row:span 2;color:#e6c687}.mintos-wallet-info b{font-size:10px}.mintos-wallet-info span{font-size:9px;color:#c1b39f}
+.mintos-external-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.mintos-external-card{display:flex;align-items:center;gap:11px;padding:16px;background:#49423c;border:1px solid rgba(214,202,186,.2);border-radius:7px;transition:transform .15s,border-color .15s}.mintos-external-card:hover{transform:translateY(-2px);border-color:#d4a24c}.mintos-external-card>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:3px}.mintos-external-card b{font-size:11px}.mintos-external-card small{font-size:9px;color:#c2b39c}.mintos-external-card>svg{color:#e6c687}.mintos-external-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:6px;background:#d4a24c22;color:#e6c687}
+.mintos-coming{min-height:280px;display:grid;place-items:center;text-align:center;padding:25px}.mintos-coming>div{max-width:450px}.mintos-coming svg{color:#e6c687}.mintos-coming h2{font-size:17px}.mintos-coming p{font-size:10px;line-height:1.8;color:#c1b39f}
+.mintos-footer{min-height:70px;display:flex;align-items:center;gap:17px;padding:13px max(30px,calc((100vw - 1360px)/2));border-top:1px solid rgba(214,202,186,.18);background:#2c2824;color:#b7a995}.mintos-footer>span{font-size:9px}.mintos-footer>span:nth-of-type(2){margin-left:auto;color:#d5bd91;font-weight:750;letter-spacing:.7px}.mintos-footer>a{display:flex;align-items:center;gap:4px;color:#e6c687;font-size:9px}
+.mintos-bottom-nav{display:none}
+@media(max-width:900px){.mintos-header-inner{gap:20px;padding:0 18px}.mintos-main-nav{gap:16px}.mintos-main-nav>button,.mintos-more-wrap>button{font-size:10px}.mintos-chain-pill{display:none}.mintos-page{padding:23px 18px 45px}.mintos-hero{min-height:320px}.mintos-hero-content{padding:38px 30px}.mintos-hero-rocket{right:14%;font-size:105px}.mintos-external-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.mintos-ticker{height:25px}.mintos-ticker-track{font-size:8px;gap:17px}.mintos-header{height:62px}.mintos-header-inner{padding:0 13px;gap:10px}.mintos-header .brand{font-size:20px}.mintos-header .brand-symbol{width:28px;height:28px}.mintos-main-nav{display:none}.mintos-header-actions{margin-left:auto}.mintos-header-actions .wallet-button{min-height:32px;padding:7px 9px;font-size:9px}.mintos-menu-toggle{display:grid;place-items:center;width:33px;height:33px;border:1px solid #79664a;border-radius:5px;background:#4a4034;color:#e6c687}.mintos-mobile-menu{position:absolute;top:62px;left:9px;right:9px;display:grid;padding:7px;background:#39322d;border:1px solid #8a704b;border-radius:7px;box-shadow:0 18px 40px #100b08aa}.mintos-mobile-menu button{padding:11px;border:0;border-bottom:1px solid #594a39;background:none;color:#f0e4d2;text-align:left;font-size:11px}.mintos-page{padding:14px 11px 94px}.mintos-hero{min-height:365px;align-items:flex-start}.mintos-hero-image{inset:0;background:radial-gradient(ellipse at 80% 43%,#bd864b55,transparent 55%),linear-gradient(125deg,#332d28,#51402f)}.mintos-hero-image:before{width:260px;height:260px;right:-35px;top:45px}.mintos-hero-image:after{width:340px;height:340px;right:-95px;top:10px}.mintos-hero-rocket{right:11%;top:55%;font-size:95px;opacity:.72}.mintos-hero-content{padding:29px 19px;max-width:100%}.mintos-hero h1{font-size:42px;margin-top:16px}.mintos-hero h2{font-size:23px}.mintos-hero-content>p{max-width:290px;font-size:10px}.mintos-hero-bottom{height:30px;padding:0 10px;font-size:7px}.mintos-promo{padding:10px;margin:10px 0 23px;gap:9px}.mintos-promo-icon{width:30px;height:30px}.mintos-promo b{font-size:9px}.mintos-promo span{font-size:8px;line-height:1.5}.mintos-promo button{font-size:8px;white-space:nowrap}.mintos-section-heading{align-items:flex-end}.mintos-section-heading h2{font-size:21px}.mintos-section-heading p{font-size:9px}.mintos-text-link{font-size:8px;white-space:nowrap}.mintos-panel-head{min-height:57px;padding:10px 11px}.mintos-panel-head h3{font-size:12px}.mintos-home-market .market-toolbar{padding:9px 10px;gap:8px}.mintos-home-market .market-tabs{gap:11px}.mintos-home-market .filter-tab{font-size:8px}.mintos-home-market .search-field{width:100%}.mintos-home-market .search-field input{width:100%}.mintos-feature-grid{grid-template-columns:1fr;gap:9px;margin-top:11px}.mintos-feature-card{padding:14px}.mintos-feature-card p{min-height:0;margin-bottom:11px}.mintos-feature-icon{margin-bottom:9px}.mintos-page-title{margin:5px 0 17px}.mintos-page-title h1{font-size:25px}.mintos-page-title p{font-size:9px;line-height:1.7}.mintos-create-layout{grid-template-columns:1fr;gap:10px}.mintos-create-form .create-token-panel{padding:14px 11px}.mintos-supply{margin:11px 11px 0;gap:7px;flex-wrap:wrap;padding:10px}.mintos-supply strong{font-size:13px}.mintos-supply small{margin-left:auto}.mintos-side-note{padding:14px}.mintos-wallet-info{grid-template-columns:1fr;gap:9px}.mintos-external-grid{grid-template-columns:1fr;gap:8px}.mintos-external-card{padding:12px}.mintos-coming{min-height:245px}.mintos-footer{padding:12px 13px 83px;gap:10px;flex-wrap:wrap}.mintos-footer .brand{font-size:16px}.mintos-footer .brand-symbol{width:22px;height:22px}.mintos-footer>span{font-size:8px}.mintos-footer>span:nth-of-type(2){margin-left:auto}.mintos-footer>a{width:100%}.mintos-bottom-nav{position:fixed;z-index:80;left:7px;right:7px;bottom:max(6px,env(safe-area-inset-bottom));height:59px;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:5px;background:#292521f5;border:1px solid #786344;border-radius:9px;box-shadow:0 8px 28px #100b08aa;backdrop-filter:blur(16px)}.mintos-bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;border-radius:5px;background:transparent;color:#c0b29d;font-size:8px}.mintos-bottom-nav button svg{width:17px;height:17px}.mintos-bottom-nav button.active{background:#51412e;color:#f1d49b}.mintos-bottom-nav button span{white-space:nowrap}}
+@media(max-width:370px){.mintos-header .brand-word{display:none}.mintos-header-actions .wallet-button{font-size:8px}.mintos-hero-content{padding:25px 15px}.mintos-hero h1{font-size:37px}.mintos-hero-rocket{font-size:78px}.mintos-promo button{font-size:7px}}
+
+.brand-symbol g:last-child{fill:#d4a24c;stroke:#f2d69c}
+
+
+/* Home dashboard modules from the supplied MintOS reference */
+.mintos-home-lower{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.8fr);gap:13px;margin-top:14px}
+.mintos-chart-empty{position:relative;min-height:225px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:hidden;padding:22px;text-align:center;color:#e6c687}
+.mintos-chart-empty>svg{position:relative;z-index:1}
+.mintos-chart-empty>b{position:relative;z-index:1;color:#f3e8d7;font-size:12px}
+.mintos-chart-empty>p{position:relative;z-index:1;max-width:390px;margin:0 0 6px;color:#c2b39e;font-size:9px;line-height:1.7}
+.mintos-chart-grid{position:absolute;inset:15px 17px;display:flex;flex-direction:column;justify-content:space-between;opacity:.55}
+.mintos-chart-grid span{border-top:1px dashed #9e8764}
+.mintos-wallet-summary .mintos-panel-head>svg{color:#e6c687}
+.mintos-wallet-summary-body{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:17px}
+.mintos-wallet-status{display:flex;align-items:center;gap:7px;color:#c5b69f;font-size:8px;font-weight:800;letter-spacing:.8px}
+.mintos-wallet-status i{width:7px;height:7px;border-radius:50%;background:#a08e77}.mintos-wallet-status i.connected{background:#79c99a;box-shadow:0 0 8px #79c99a}
+.mintos-wallet-summary-body>strong{font-size:23px;letter-spacing:-.5px}.mintos-wallet-summary-body>small{font-size:9px;color:#c2b39e;overflow-wrap:anywhere}
+.mintos-home-market .live-token-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:11px}
+.mintos-home-market .live-token-row{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:13px;background:#514940;border:1px solid #79664e;border-radius:6px;min-width:0}
+.mintos-home-market .live-token-identity{grid-column:1/-1;min-width:0}
+.mintos-home-market .live-token-address{min-width:0}
+.mintos-home-market .live-token-address small{font-size:7px;letter-spacing:.6px;color:#c0b29d}
+.mintos-home-market .live-token-address strong{font-size:10px;color:#f3e7d5;overflow-wrap:anywhere}
+.mintos-home-market .live-token-identity strong{font-size:11px}.mintos-home-market .live-token-identity small{font-size:9px}
+.mintos-home-market .token-explorer-link{display:none}
+.mintos-home-market .market-data-note{grid-column:1/-1;padding:2px 0 0}
+.mintos-home-market .live-token-list>.primary-button{grid-column:1/-1}
+@media(max-width:760px){.mintos-home-lower{grid-template-columns:1fr;gap:9px}.mintos-chart-empty{min-height:190px}.mintos-home-market .live-token-list{grid-template-columns:1fr;padding:8px}.mintos-home-market .live-token-row{grid-template-columns:1fr 1fr;padding:11px}.mintos-wallet-summary-body>strong{font-size:21px}}
+
+/* Wallet details panel */
+.mintos-wallet-balance{display:grid;gap:8px;margin:14px 17px 0;padding:15px;background:#39332e;border:1px solid #79664e;border-radius:7px;min-width:0}
+.mintos-wallet-balance>span{font-size:8px;font-weight:800;letter-spacing:.8px;color:#d2bd98}
+.mintos-wallet-balance>strong{font-size:13px;color:#f5ead9;overflow-wrap:anywhere;margin-bottom:5px}
+.mintos-wallet-balance>small{font-size:9px;line-height:1.6;color:#c1b39f}
+@media(max-width:650px){.mintos-wallet-balance{margin:12px 11px 0;padding:12px}.mintos-wallet-balance>strong{font-size:12px}}
+
+
+/* Token detail page — match the warm charcoal and champagne-gold home theme */
+.token-detail-shell .token-detail-hero,
+.token-detail-shell .token-stat-grid article,
+.token-detail-shell .token-chart-panel,
+.token-detail-shell .curve-trade-panel,
+.token-detail-shell .token-detail-panel{
+  background:#49423c;
+  border-color:rgba(230,198,135,.2);
+  box-shadow:0 8px 24px #17110c18;
+}
+.token-detail-shell .token-detail-avatar{background-color:#5a5045;border-color:rgba(230,198,135,.28);color:#e6c687}
+.token-detail-shell .token-detail-identity h1 span,
+.token-detail-shell .token-detail-identity p,
+.token-detail-shell .token-stat-grid article span,
+.token-detail-shell .token-stat-grid article small,
+.token-detail-shell .token-chart-label,
+.token-detail-shell .token-chart-current small,
+.token-detail-shell .token-chart-foot,
+.token-detail-shell .token-detail-panel dt,
+.token-detail-shell .token-detail-disclaimer{color:#c0b7aa}
+.token-detail-shell .token-chart-ranges button{color:#d0c4b4}
+.token-detail-shell .token-chart-ranges button.selected{background:#5b4b36;color:#f0c879;border-color:#a7834d}
+.token-detail-shell .chart-grid-line{stroke:rgba(230,198,135,.16)}
+.token-detail-shell .chart-axis-label{fill:#c0b7aa}
+.token-detail-shell .token-detail-panel dl>div,
+.token-detail-shell .token-trade-row{border-color:rgba(230,198,135,.14)}
+.token-detail-shell .token-no-trades,
+.token-detail-shell .token-chart-empty{color:#f2e9dc}
+.token-detail-shell .token-no-trades p,
+.token-detail-shell .token-chart-empty p{color:#c0b7aa}
+.token-detail-shell .token-detail-panel dd{color:#f4eee5}
+.token-detail-shell .token-data-warning{color:#f0c879}
+@media(max-width:760px){
+  .token-detail-shell .token-detail-hero{padding:14px}
+  .token-detail-shell .token-chart-top{flex-direction:column;gap:10px}
+  .token-detail-shell .token-chart-ranges{width:100%;justify-content:flex-start}
+  .token-detail-shell .token-chart-foot{gap:8px;flex-wrap:wrap}
+  .token-detail-shell .token-detail-panel dd{overflow-wrap:anywhere}
+}
+
+
+/* Token creation forms — consistent warm theme and clear mobile controls */
+.mintos-create-form .create-token-panel{
+  background:transparent;
+  color:#f7f4ef;
+}
+.mintos-create-form .create-token-panel-head p,
+.mintos-create-form .create-token-footnote,
+.mintos-create-form .create-token-hint{color:#c0b7aa}
+.mintos-create-form .create-token-form label>span,
+.mintos-create-form .token-image-field>label{color:#e5d8c6}
+.mintos-create-form .create-token-form input,
+.mintos-create-form .create-token-form textarea{
+  min-height:43px;
+  background:#332e29;
+  border:1px solid rgba(230,198,135,.24);
+  border-radius:6px;
+  color:#f7f4ef;
+}
+.mintos-create-form .create-token-form input:focus,
+.mintos-create-form .create-token-form textarea:focus{
+  border-color:#d4a24c;
+  box-shadow:0 0 0 2px rgba(212,162,76,.13);
+}
+.mintos-create-form .create-token-form input::placeholder{color:#a99b89}
+.mintos-create-form .create-token-form label small{color:#c0b7aa}
+.mintos-create-form .token-image-drop{
+  min-height:68px;
+  background:#39332e;
+  border:1px dashed rgba(230,198,135,.38);
+  border-radius:7px;
+  color:#f3e7d5;
+}
+.mintos-create-form .token-image-drop small{color:#c0b7aa}
+.mintos-create-form .create-token-submit{
+  min-height:44px;
+  border-radius:6px;
+  background:linear-gradient(135deg,#e8c47f,#c9933f);
+  border-color:#d4a24c;
+  color:#211910;
+}
+.mintos-create-form .create-token-submit:disabled{opacity:.48}
+.mintos-create-form .token-image-status{
+  background:#3b4436;
+  color:#d8e9c8;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+.mintos-create-form .create-token-error{
+  background:#4a302e;
+  color:#ffd2ca;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+.mintos-create-form .create-token-result{
+  border-color:rgba(230,198,135,.22);
+  color:#f3e7d5;
+  overflow-wrap:anywhere;
+}
+.mintos-create-form .create-token-result a{color:#f0c879}
+.mintos-create-form .factory-notice{
+  background:#443b30;
+  border-color:rgba(230,198,135,.25);
+  color:#f3e7d5;
+}
+@media(max-width:650px){
+  .mintos-create-form .create-token-panel-head{gap:9px;align-items:flex-start}
+  .mintos-create-form .create-token-panel-head h3{font-size:18px}
+  .mintos-create-form .create-token-form{gap:13px}
+  .mintos-create-form .create-token-result{align-items:flex-start;flex-direction:column}
+  .mintos-create-form .create-token-result a{min-height:30px;display:inline-flex;align-items:center}
+}
+
+
+/* MintOS market — compact, readable token cards on phones */
+.mintos-panel .market-toolbar{
+  flex-wrap:wrap;
+  background:#403a34;
+  border-bottom-color:rgba(230,198,135,.16);
+}
+.mintos-panel .market-tabs{display:flex;align-items:center;gap:16px}
+.mintos-panel .filter-tab{border:0;background:transparent;color:#c0b7aa;padding:5px 0;font-size:10px;font-weight:700}
+.mintos-panel .filter-tab.selected{color:#f0c879;box-shadow:inset 0 -2px #d4a24c}
+.mintos-panel .filter-tab:disabled{opacity:.4}
+.mintos-panel .search-field{
+  display:flex;align-items:center;gap:8px;min-width:180px;
+  border:1px solid rgba(230,198,135,.22);border-radius:6px;
+  padding:8px 10px;color:#c0b7aa;background:#332e29;
+}
+.mintos-panel .search-field input{min-width:0;width:100%;background:transparent;border:0;outline:0;color:#f7f4ef;font-size:11px}
+.mintos-panel .search-field input::placeholder{color:#a99b89}
+.mintos-panel .live-token-row{border-bottom-color:rgba(230,198,135,.13)}
+.mintos-panel .live-token-row:hover{background:#514940}
+.mintos-panel .live-token-avatar{background-color:#5a5045;border-color:rgba(230,198,135,.24);color:#f0c879}
+.mintos-panel .live-token-identity strong,
+.mintos-panel .live-token-address strong{color:#f3e7d5}
+.mintos-panel .live-token-identity small,
+.mintos-panel .live-token-address small,
+.mintos-panel .market-data-note{color:#c0b7aa}
+.mintos-panel .token-explorer-link{color:#f0c879}
+.mintos-panel .empty-market{color:#f3e7d5}
+.mintos-panel .empty-market p{color:#c0b7aa}
+.mintos-panel .empty-market a{color:#f0c879}
+.mintos-panel .market-data-note{line-height:1.6}
+@media(max-width:760px){
+  .mintos-panel .market-toolbar{padding:10px 11px;gap:9px}
+  .mintos-panel .market-tabs{gap:14px}
+  .mintos-panel .filter-tab{font-size:9px}
+  .mintos-panel .search-field{width:100%;min-width:0}
+  .mintos-panel .live-token-list{padding:7px}
+  .mintos-panel .live-token-row{
+    grid-template-columns:minmax(0,1.3fr) minmax(78px,.8fr) minmax(78px,.8fr);
+    gap:8px;padding:11px 9px;min-height:66px;
+    background:#443d36;border:1px solid rgba(230,198,135,.13);
+    border-radius:7px;margin-bottom:7px;
+  }
+  .mintos-panel .live-token-row .live-token-address:nth-of-type(3),
+  .mintos-panel .live-token-row .live-token-address:nth-of-type(4),
+  .mintos-panel .live-token-row .token-explorer-link{display:none}
+  .mintos-panel .live-token-avatar{width:32px;height:32px}
+  .mintos-panel .live-token-identity{gap:7px}
+  .mintos-panel .live-token-identity strong{font-size:10px}
+  .mintos-panel .live-token-identity small,
+  .mintos-panel .live-token-address small{font-size:8px}
+  .mintos-panel .live-token-address strong{font-size:9px}
+  .mintos-panel .market-data-note{padding:8px 3px;font-size:8px}
+  .mintos-panel .live-token-list>.primary-button{width:100%}
+}
+@media(max-width:370px){
+  .mintos-panel .live-token-row{grid-template-columns:minmax(96px,1.2fr) minmax(66px,.8fr) minmax(66px,.8fr);gap:5px;padding:9px 7px}
+  .mintos-panel .live-token-identity strong{font-size:9px}
+  .mintos-panel .live-token-address strong{font-size:8px}
+}
+
+
+/* Wallet navigation and network selector — warm MintOS theme */
+.mintos-mobile-network-label{
+  padding:12px 11px 5px;
+  color:#d4a24c;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.mintos-mobile-menu button.mintos-mobile-network-selected{
+  color:#f2d49a;
+  background:rgba(212,162,76,.12);
+}
+.mintos-wallet-networks{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+  margin:0 17px 16px;
+}
+.mintos-wallet-networks button{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
+  min-height:48px;
+  padding:9px 10px;
+  border:1px solid rgba(230,198,135,.2);
+  border-radius:7px;
+  background:#39332e;
+  color:#e8dece;
+  text-align:left;
+  font-size:10px;
+  font-weight:700;
+  cursor:pointer;
+}
+.mintos-wallet-networks button.selected{
+  border-color:#bd9559;
+  background:#514332;
+  color:#f4d59b;
+  box-shadow:inset 0 0 0 1px rgba(212,162,76,.15);
+}
+.mintos-wallet-networks button i,
+.mintos-mobile-network-label i{
+  width:7px;height:7px;border-radius:50%;display:inline-block;flex:none;
+}
+.mintos-wallet-networks button i.base{background:#8ca6ff}
+.mintos-wallet-networks button i.sol{background:#a78bfa}
+.mintos-wallet-networks button small{
+  width:100%;
+  padding-left:14px;
+  color:#c0b7aa;
+  font-size:8px;
+  font-weight:500;
+}
+.mintos-reference .wallet-menu{
+  background:#39332e;
+  border-color:rgba(230,198,135,.3);
+  box-shadow:0 16px 38px #100b08aa;
+  color:#f3e7d5;
+}
+.mintos-reference .wallet-address{background:#2d2824;color:#e4d4bd}
+.mintos-reference .wallet-balance-card{border-color:rgba(230,198,135,.18)}
+.mintos-reference .wallet-balance-card span,
+.mintos-reference .wallet-balance-card small,
+.mintos-reference .wallet-menu-note,
+.mintos-reference .wallet-menu-foot{color:#c0b7aa}
+.mintos-reference .wallet-menu-item{border-color:rgba(230,198,135,.14);color:#f0e4d2}
+.mintos-reference .wallet-menu-item:hover{background:#514940}
+.mintos-reference .wallet-menu-item.danger{color:#f19a91}
+.mintos-reference .wallet-error{color:#ffaaa1}
+@media(max-width:650px){
+  .mintos-wallet-networks{margin:0 11px 13px;gap:7px}
+  .mintos-wallet-networks button{padding:8px;font-size:9px}
+  .mintos-reference .wallet-menu{right:0;width:min(255px,calc(100vw - 26px))}
+}
+
+
+/* Solana mainnet cost and transaction warning */
+.mintos-create-form .solana-mainnet-notice{
+  display:grid;
+  gap:6px;
+  margin:12px 0 14px;
+  padding:12px 13px;
+  border:1px solid rgba(212,162,76,.42);
+  border-left:3px solid #d4a24c;
+  border-radius:6px;
+  background:#40372c;
+}
+.mintos-create-form .solana-mainnet-notice strong{
+  color:#f2d49a;
+  font-size:10px;
+}
+.mintos-create-form .solana-mainnet-notice span{
+  color:#d8cbb8;
+  font-size:9px;
+  line-height:1.7;
+}
+
+/* Base Sepolia trade panel — readable quotes and transaction feedback */
+.token-detail-shell .curve-trade-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.token-detail-shell .curve-trade-side{display:grid;align-content:start;gap:10px;min-width:0;padding:13px;background:#403a34;border:1px solid rgba(230,198,135,.16);border-radius:7px}
+.token-detail-shell .curve-trade-side>label{display:grid;gap:7px;color:#e5d8c6;font-size:10px;font-weight:700}
+.token-detail-shell .curve-trade-side input,.token-detail-shell .slippage-custom-wrap input{width:100%;min-width:0;min-height:41px;padding:9px 10px;background:#302b26;border:1px solid rgba(230,198,135,.25);border-radius:5px;color:#f7f4ef;font-size:12px}
+.token-detail-shell .curve-trade-quote{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:8px;border-bottom:1px solid rgba(230,198,135,.12);font-size:9px}
+.token-detail-shell .curve-trade-quote span{color:#c0b7aa}
+.token-detail-shell .curve-trade-quote strong{color:#f3e7d5;text-align:right;overflow-wrap:anywhere}
+.token-detail-shell .curve-trade-side .primary-button{width:100%;min-height:40px}
+.token-detail-shell .slippage-control{margin:13px 0;padding:11px;background:#403a34;border:1px solid rgba(230,198,135,.16);border-radius:7px}
+.token-detail-shell .slippage-heading{display:flex;justify-content:space-between;gap:10px;margin-bottom:9px;color:#e5d8c6;font-size:9px}
+.token-detail-shell .slippage-options{display:flex;flex-wrap:wrap;gap:7px}
+.token-detail-shell .slippage-options button{padding:7px 10px;border:1px solid rgba(230,198,135,.2);border-radius:5px;background:#302b26;color:#d7c8b2;font-size:9px}
+.token-detail-shell .slippage-options button.selected{border-color:#bd9559;background:#514332;color:#f4d59b}
+.token-detail-shell .slippage-custom-wrap{display:flex;align-items:center;gap:8px;margin-top:9px;color:#e5d8c6;font-size:10px}
+.token-detail-shell .curve-trade-tx{margin:12px 0;padding:12px;background:#3b4436;border:1px solid rgba(140,190,120,.3);border-radius:6px;color:#e5efd9;font-size:10px;line-height:1.7;overflow-wrap:anywhere}
+.token-detail-shell .curve-trade-tx.failed{background:#4a302e;border-color:rgba(255,140,125,.35);color:#ffd2ca}
+.token-detail-shell .curve-trade-tx a{color:#f0c879;font-weight:700}
+.token-detail-shell .curve-trade-tx p{margin:6px 0 0;font-size:9px}
+.token-detail-shell .curve-trade-error{padding:10px;background:#4a302e;border:1px solid rgba(255,140,125,.25);border-radius:6px;color:#ffd2ca;font-size:9px;line-height:1.6;overflow-wrap:anywhere}
+.token-detail-shell .curve-trade-notice{padding:10px;background:#443b30;border:1px solid rgba(230,198,135,.25);border-radius:6px;color:#f3e7d5;font-size:10px;line-height:1.6}
+.token-detail-shell .curve-wallet-balances{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.token-detail-shell .curve-wallet-balances>div{display:grid;gap:5px;padding:11px;background:#403a34;border-radius:6px;min-width:0}
+.token-detail-shell .curve-wallet-balances span{font-size:8px;color:#c0b7aa;letter-spacing:.5px}
+.token-detail-shell .curve-wallet-balances strong{font-size:11px;color:#f3e7d5;overflow-wrap:anywhere}
+@media(max-width:650px){.token-detail-shell .curve-trade-grid{grid-template-columns:1fr;gap:9px}.token-detail-shell .curve-trade-side{padding:11px}.token-detail-shell .curve-wallet-balances{gap:6px}.token-detail-shell .curve-wallet-balances>div{padding:9px}}

@@ -9,9 +9,9 @@ concurrency:
 
 on:
   pull_request:
-    branches: [main, "feat/**"]
+    branches: [main, "feat/**", "design/**", "fix/**"]
   push:
-    branches: [main, "feat/**"]
+    branches: [main, "feat/**", "design/**", "fix/**"]
     paths-ignore:
       - "lib/generated/mintos-factory.json"
 

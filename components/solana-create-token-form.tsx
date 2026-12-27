@@ -114,15 +114,16 @@ export function SolanaCreateTokenForm() {
       setMintAddress(mint.publicKey.toBase58());
       setStatus("Token created. Adding it to the MintOS market…");
       const supabase = createSupabaseBrowserClient();
-      if (supabase) {
-        const { error: saveError } = await supabase.from("tokens").insert({
-          chain_key: "solana", chain_id: 101, token_address: mint.publicKey.toBase58(),
-          creator_address: owner.toBase58(), name: name.trim(), symbol: symbol.trim(),
-          decimals: DECIMALS, total_supply_raw: RAW_SUPPLY.toString(),
-          status: "active", is_listed: true, creation_tx_hash: sig
-        });
-        if (saveError) throw new Error("Token was created on Solana, but market registration failed: " + saveError.message);
+      if (!supabase) {
+        throw new Error("Token was created on Solana, but MintOS market storage is not configured. Keep the transaction signature so the listing can be recovered.");
       }
+      const { error: saveError } = await supabase.from("tokens").insert({
+        chain_key: "solana", chain_id: 101, token_address: mint.publicKey.toBase58(),
+        creator_address: owner.toBase58(), name: name.trim(), symbol: symbol.trim(),
+        decimals: DECIMALS, total_supply_raw: RAW_SUPPLY.toString(),
+        status: "active", is_listed: true, creation_tx_hash: sig
+      });
+      if (saveError) throw new Error("Token was created on Solana, but market registration failed: " + saveError.message);
       setStatus("Successfully created and listed on Solana Mainnet.");
       setName(""); setSymbol("");
     } catch (cause) {
@@ -133,6 +134,10 @@ export function SolanaCreateTokenForm() {
 
   return <div className="create-token-panel">
     <div className="create-token-panel-head"><div><span className="eyebrow">CREATE ON SOLANA MAINNET</span><h3>Launch your SPL token.</h3><p>1 billion tokens · 9 decimals · no creation fee from MintOS.</p></div><span className="testnet-tag">MAINNET</span></div>
+    <div className="solana-mainnet-notice" role="note">
+      <strong>Real Solana Mainnet transaction</strong>
+      <span>Your wallet pays the mint-account rent and network fee. The wallet confirmation screen shows the final amount before you approve. Only approve if the network and details are correct; confirmed token creation cannot be undone.</span>
+    </div>
     <form className="create-token-form" onSubmit={submit}>
       <label><span>Token name</span><input value={name} onChange={e=>setName(e.target.value)} maxLength={32} placeholder="e.g. MintOS Community" required /></label>
       <label><span>Symbol</span><input value={symbol} onChange={e=>setSymbol(e.target.value.toUpperCase())} maxLength={10} placeholder="e.g. MINT" required /></label>
