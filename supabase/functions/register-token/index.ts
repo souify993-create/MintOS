@@ -41,8 +41,11 @@ Deno.serve(async (request: Request) => {
     if (!tx || tx.meta?.err) return json({ error: "The token creation transaction is not confirmed successfully." }, 400);
     const keys = tx.transaction?.message?.accountKeys || [];
     const addresses = keys.map((k: any) => typeof k === "string" ? k : k.pubkey);
-    if (!addresses.includes(mint_address) || !addresses.includes(creator_address) || !addresses.includes("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA")) {
-      return json({ error: "The transaction does not contain the submitted SPL token mint." }, 400);
+    const instructions = tx.transaction?.message?.instructions || [];
+    const createdMint = instructions.some((ix: any) => ix.program === "system" && ix.parsed?.type === "createAccount" && ix.parsed?.info?.newAccount === mint_address);
+    const initializedMint = instructions.some((ix: any) => ix.program === "spl-token" && ix.parsed?.type === "initializeMint" && ix.parsed?.info?.mint === mint_address);
+    if (!addresses.includes(creator_address) || !addresses.includes("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA") || !createdMint || !initializedMint) {
+      return json({ error: "The submitted transaction is not the verified SPL token mint creation." }, 400);
     }
 
     const url = Deno.env.get("SUPABASE_URL");
