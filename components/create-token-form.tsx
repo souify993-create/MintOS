@@ -41,6 +41,7 @@ export function CreateTokenForm({ factoryAddress }: CreateTokenFormProps) {
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [imageStatus, setImageStatus] = useState("");
+  const [createdTokenAddress, setCreatedTokenAddress] = useState<string | null>(null);
   const imageHandled = useRef<string | null>(null);
   const { address, isConnected } = useAccount();
   const chainId = useChainId();
@@ -60,6 +61,31 @@ export function CreateTokenForm({ factoryAddress }: CreateTokenFormProps) {
   } = useWaitForTransactionReceipt({ hash });
 
   const { signMessageAsync } = useSignMessage();
+
+  useEffect(() => {
+    if (!isConfirmed || !receipt) return;
+    try {
+      const creationLog = receipt.logs.find((log) => {
+        try {
+          decodeEventLog({ abi: MINTOS_FACTORY_ABI, eventName: "TokenCreated", topics: log.topics, data: log.data });
+          return true;
+        } catch {
+          return false;
+        }
+      });
+      if (!creationLog) throw new Error("TokenCreated event was not found.");
+      const decoded = decodeEventLog({
+        abi: MINTOS_FACTORY_ABI,
+        eventName: "TokenCreated",
+        topics: creationLog.topics,
+        data: creationLog.data
+      });
+      setCreatedTokenAddress(decoded.args.token);
+    } catch {
+      setCreatedTokenAddress(null);
+    }
+  }, [isConfirmed, receipt]);
+
   const configuredAddress = Boolean(factoryAddress && isAddress(factoryAddress));
   const nameBytes = new TextEncoder().encode(name.trim()).length;
   const symbolBytes = new TextEncoder().encode(symbol.trim()).length;
@@ -130,6 +156,8 @@ export function CreateTokenForm({ factoryAddress }: CreateTokenFormProps) {
     event.preventDefault();
     if (!canSubmit || !factoryAddress) return;
     reset();
+    setCreatedTokenAddress(null);
+    setImageStatus("");
     writeContract({
       address: factoryAddress as `0x${string}`,
       abi: MINTOS_FACTORY_ABI,
@@ -188,6 +216,8 @@ export function CreateTokenForm({ factoryAddress }: CreateTokenFormProps) {
       {!isConnected && configuredAddress && <p className="create-token-hint">Connect your wallet to create a token.</p>}
       {imageStatus ? <p className="token-image-status" role="status">{imageStatus}</p> : null}
       {hash && <div className="create-token-result"><span>{isConfirmed ? <CheckCircle2 size={16} /> : <LoaderCircle size={16} className="spin-icon" />}{isConfirmed ? "Transaction confirmed" : "Transaction submitted"}</span><a href={`https://sepolia.basescan.org/tx/${hash}`} target="_blank" rel="noreferrer">View transaction <ArrowUpRight size={13} /></a></div>}
+      {createdTokenAddress && <div className="create-token-result"><span>Token · {createdTokenAddress.slice(0, 8)}…{createdTokenAddress.slice(-6)}</span><a href={`https://sepolia.basescan.org/token/${createdTokenAddress}`} target="_blank" rel="noreferrer">View token <ArrowUpRight size={13} /></a></div>}
+      {isConfirmed && createdTokenAddress && <p className="token-image-status" role="status">The token is confirmed on Base Sepolia. Its MintOS market listing appears after the indexer processes the confirmed event; refresh Markets if it is not visible yet.</p>}
       {(error || receiptError) && <p className="create-token-error">{friendlyTransactionError((error || receiptError)?.message)}</p>}
       <p className="create-token-footnote">MintOS charges no creation fee. You pay Base Sepolia testnet gas only. After a verified Base Sepolia deployment, each launch receives its own bonding-curve vault for testnet trading.</p>
     </div>
