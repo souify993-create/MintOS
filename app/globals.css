@@ -479,3 +479,64 @@ body{background:radial-gradient(ellipse at 50% -20%,#554a3e 0,#3b3631 45%,#332f2
   .mintos-create-form .create-token-result{align-items:flex-start;flex-direction:column}
   .mintos-create-form .create-token-result a{min-height:30px;display:inline-flex;align-items:center}
 }
+
+
+/* MintOS market — compact, readable token cards on phones */
+.mintos-panel .market-toolbar{
+  flex-wrap:wrap;
+  background:#403a34;
+  border-bottom-color:rgba(230,198,135,.16);
+}
+.mintos-panel .market-tabs{display:flex;align-items:center;gap:16px}
+.mintos-panel .filter-tab{border:0;background:transparent;color:#c0b7aa;padding:5px 0;font-size:10px;font-weight:700}
+.mintos-panel .filter-tab.selected{color:#f0c879;box-shadow:inset 0 -2px #d4a24c}
+.mintos-panel .filter-tab:disabled{opacity:.4}
+.mintos-panel .search-field{
+  display:flex;align-items:center;gap:8px;min-width:180px;
+  border:1px solid rgba(230,198,135,.22);border-radius:6px;
+  padding:8px 10px;color:#c0b7aa;background:#332e29;
+}
+.mintos-panel .search-field input{min-width:0;width:100%;background:transparent;border:0;outline:0;color:#f7f4ef;font-size:11px}
+.mintos-panel .search-field input::placeholder{color:#a99b89}
+.mintos-panel .live-token-row{border-bottom-color:rgba(230,198,135,.13)}
+.mintos-panel .live-token-row:hover{background:#514940}
+.mintos-panel .live-token-avatar{background-color:#5a5045;border-color:rgba(230,198,135,.24);color:#f0c879}
+.mintos-panel .live-token-identity strong,
+.mintos-panel .live-token-address strong{color:#f3e7d5}
+.mintos-panel .live-token-identity small,
+.mintos-panel .live-token-address small,
+.mintos-panel .market-data-note{color:#c0b7aa}
+.mintos-panel .token-explorer-link{color:#f0c879}
+.mintos-panel .empty-market{color:#f3e7d5}
+.mintos-panel .empty-market p{color:#c0b7aa}
+.mintos-panel .empty-market a{color:#f0c879}
+.mintos-panel .market-data-note{line-height:1.6}
+@media(max-width:760px){
+  .mintos-panel .market-toolbar{padding:10px 11px;gap:9px}
+  .mintos-panel .market-tabs{gap:14px}
+  .mintos-panel .filter-tab{font-size:9px}
+  .mintos-panel .search-field{width:100%;min-width:0}
+  .mintos-panel .live-token-list{padding:7px}
+  .mintos-panel .live-token-row{
+    grid-template-columns:minmax(0,1.3fr) minmax(78px,.8fr) minmax(78px,.8fr);
+    gap:8px;padding:11px 9px;min-height:66px;
+    background:#443d36;border:1px solid rgba(230,198,135,.13);
+    border-radius:7px;margin-bottom:7px;
+  }
+  .mintos-panel .live-token-row .live-token-address:nth-of-type(3),
+  .mintos-panel .live-token-row .live-token-address:nth-of-type(4),
+  .mintos-panel .live-token-row .token-explorer-link{display:none}
+  .mintos-panel .live-token-avatar{width:32px;height:32px}
+  .mintos-panel .live-token-identity{gap:7px}
+  .mintos-panel .live-token-identity strong{font-size:10px}
+  .mintos-panel .live-token-identity small,
+  .mintos-panel .live-token-address small{font-size:8px}
+  .mintos-panel .live-token-address strong{font-size:9px}
+  .mintos-panel .market-data-note{padding:8px 3px;font-size:8px}
+  .mintos-panel .live-token-list>.primary-button{width:100%}
+}
+@media(max-width:370px){
+  .mintos-panel .live-token-row{grid-template-columns:minmax(96px,1.2fr) minmax(66px,.8fr) minmax(66px,.8fr);gap:5px;padding:9px 7px}
+  .mintos-panel .live-token-identity strong{font-size:9px}
+  .mintos-panel .live-token-address strong{font-size:8px}
+}
