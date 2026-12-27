@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useAccount, useBalance } from "wagmi";
 import { Activity, ArrowDownUp, ArrowUpRight, ChevronDown, Flame, Globe2, Menu, Plus, Rocket, Search, Sparkles, Wallet, X } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
 import { WalletButton } from "@/components/wallet-button";
@@ -27,6 +28,8 @@ export function MintOSReferenceHome() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [moreOpen, setMoreOpen] = useState(false);
+  const { address, isConnected } = useAccount();
+  const balance = useBalance({ address, query: { enabled: Boolean(address && chain === "base"), refetchInterval: 15000 } });
   const wallet = chain === "base" ? <WalletButton /> : <SolanaWalletButton />;
   const go = (next: View) => { setView(next); setMenuOpen(false); setMoreOpen(false); window.scrollTo({ top: 0, behavior: "smooth" }); };
 
@@ -75,6 +78,10 @@ export function MintOSReferenceHome() {
         <section className="mintos-promo"><div className="mintos-promo-icon"><Flame size={20}/></div><div><b>Discover the next community token.</b><span>Browse launches indexed by MintOS. Verify every transaction onchain.</span></div><button onClick={() => go("markets")}>Explore tokens <ArrowUpRight size={15}/></button></section>
         <div className="mintos-section-heading"><div><span className="mintos-kicker">THE MARKETPLACE</span><h2>Top Tokens</h2><p>Recently created tokens from the selected network.</p></div><button className="mintos-text-link" onClick={() => go("markets")}>View all markets <ArrowUpRight size={15}/></button></div>
         <section className="mintos-panel mintos-home-market"><div className="mintos-panel-head"><div><span className="mintos-kicker">LIVE INDEX</span><h3>Explore launches</h3></div><span className="mintos-live-label"><i/> INDEXED DATA</span></div><TokenMarket chainKey={chain} searchTerm={search} onSearchTermChange={setSearch}/></section>
+        <section className="mintos-home-lower">
+          <article className="mintos-panel mintos-chart-preview"><div className="mintos-panel-head"><div><span className="mintos-kicker">MARKET ACTIVITY</span><h3>Token chart &amp; trading</h3></div><span className="mintos-live-label">ONCHAIN</span></div><div className="mintos-chart-empty"><div className="mintos-chart-grid"><span/><span/><span/><span/><span/></div><Activity size={24}/><b>Select a token to view its chart</b><p>Choose a Base token from the market list to open its indexed price history, live curve quote and buy/sell controls.</p><button className="mintos-gold-button" onClick={() => go("markets")}>Browse tokens <ArrowUpRight size={15}/></button></div></article>
+          <article className="mintos-panel mintos-wallet-summary"><div className="mintos-panel-head"><div><span className="mintos-kicker">YOUR WALLET</span><h3>Wallet overview</h3></div><Wallet size={18}/></div><div className="mintos-wallet-summary-body"><span className="mintos-wallet-status"><i className={isConnected ? "connected" : ""}/>{isConnected && address ? "WALLET CONNECTED" : "NOT CONNECTED"}</span><strong>{chain === "base" ? (balance.data ? Number(balance.data.formatted).toFixed(4) + " ETH" : "— ETH") : "SOL balance"}</strong><small>{chain === "base" && isConnected && address ? address.slice(0,7) + "…" + address.slice(-5) : chain === "base" ? "Connect a wallet to view your balance" : "Open the wallet menu to view your SOL balance"}</small><button className="mintos-outline-button" onClick={() => go("wallet")}>Open wallet <ArrowUpRight size={14}/></button></div></article>
+        </section>
         <section className="mintos-feature-grid"><article className="mintos-feature-card"><div className="mintos-feature-icon"><Plus/></div><span className="mintos-kicker">TOKEN FACTORY</span><h3>Launch your idea</h3><p>Create a fixed-supply token with a simple guided flow. Network fees are paid by your wallet.</p><button onClick={() => go("create")}>Create a token <ArrowUpRight size={15}/></button></article><article className="mintos-feature-card"><div className="mintos-feature-icon"><Wallet/></div><span className="mintos-kicker">YOUR ASSETS</span><h3>Connect your wallet</h3><p>Keep control of your assets and review your onchain wallet activity.</p><button onClick={() => go("wallet")}>Open wallet <ArrowUpRight size={15}/></button></article><article className="mintos-feature-card"><div className="mintos-feature-icon"><Globe2/></div><span className="mintos-kicker">ECOSYSTEM</span><h3>Explore external markets</h3><p>Find established launchpads and decentralized exchanges by network.</p><button onClick={() => go("external")}>View listings <ArrowUpRight size={15}/></button></article></section>
       </>}
       {view === "markets" && <><div className="mintos-page-title"><span className="mintos-kicker">DISCOVER · COMPARE · EXPLORE</span><h1>All Markets</h1><p>Browse tokens registered in the MintOS onchain index.</p></div><label className="mintos-search"><Search size={17}/><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search tokens, symbols or addresses"/></label><section className="mintos-panel"><div className="mintos-panel-head"><div><span className="mintos-kicker">MARKET OVERVIEW</span><h3>Token listings</h3></div><span className="mintos-live-label"><i/> LIVE INDEX</span></div><TokenMarket chainKey={chain} searchTerm={search} onSearchTermChange={setSearch}/></section></>}
