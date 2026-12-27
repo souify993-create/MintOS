@@ -365,3 +365,44 @@ body{background:radial-gradient(ellipse at 50% -20%,#554a3e 0,#3b3631 45%,#332f2
 .mintos-wallet-balance>strong{font-size:13px;color:#f5ead9;overflow-wrap:anywhere;margin-bottom:5px}
 .mintos-wallet-balance>small{font-size:9px;line-height:1.6;color:#c1b39f}
 @media(max-width:650px){.mintos-wallet-balance{margin:12px 11px 0;padding:12px}.mintos-wallet-balance>strong{font-size:12px}}
+
+
+/* Token detail page — match the warm charcoal and champagne-gold home theme */
+.token-detail-shell .token-detail-hero,
+.token-detail-shell .token-stat-grid article,
+.token-detail-shell .token-chart-panel,
+.token-detail-shell .curve-trade-panel,
+.token-detail-shell .token-detail-panel{
+  background:#49423c;
+  border-color:rgba(230,198,135,.2);
+  box-shadow:0 8px 24px #17110c18;
+}
+.token-detail-shell .token-detail-avatar{background-color:#5a5045;border-color:rgba(230,198,135,.28);color:#e6c687}
+.token-detail-shell .token-detail-identity h1 span,
+.token-detail-shell .token-detail-identity p,
+.token-detail-shell .token-stat-grid article span,
+.token-detail-shell .token-stat-grid article small,
+.token-detail-shell .token-chart-label,
+.token-detail-shell .token-chart-current small,
+.token-detail-shell .token-chart-foot,
+.token-detail-shell .token-detail-panel dt,
+.token-detail-shell .token-detail-disclaimer{color:#c0b7aa}
+.token-detail-shell .token-chart-ranges button{color:#d0c4b4}
+.token-detail-shell .token-chart-ranges button.selected{background:#5b4b36;color:#f0c879;border-color:#a7834d}
+.token-detail-shell .chart-grid-line{stroke:rgba(230,198,135,.16)}
+.token-detail-shell .chart-axis-label{fill:#c0b7aa}
+.token-detail-shell .token-detail-panel dl>div,
+.token-detail-shell .token-trade-row{border-color:rgba(230,198,135,.14)}
+.token-detail-shell .token-no-trades,
+.token-detail-shell .token-chart-empty{color:#f2e9dc}
+.token-detail-shell .token-no-trades p,
+.token-detail-shell .token-chart-empty p{color:#c0b7aa}
+.token-detail-shell .token-detail-panel dd{color:#f4eee5}
+.token-detail-shell .token-data-warning{color:#f0c879}
+@media(max-width:760px){
+  .token-detail-shell .token-detail-hero{padding:14px}
+  .token-detail-shell .token-chart-top{flex-direction:column;gap:10px}
+  .token-detail-shell .token-chart-ranges{width:100%;justify-content:flex-start}
+  .token-detail-shell .token-chart-foot{gap:8px;flex-wrap:wrap}
+  .token-detail-shell .token-detail-panel dd{overflow-wrap:anywhere}
+}
