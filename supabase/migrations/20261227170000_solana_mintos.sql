@@ -22,5 +22,6 @@ create policy "Wallet-submitted launch records" on public.tokens for insert to a
 insert into storage.buckets (id,name,public,file_size_limit,allowed_mime_types)
 values ('token-images','token-images',true,5242880,array['image/png','image/jpeg','image/webp','image/gif'])
 on conflict (id) do update set public=true,file_size_limit=5242880,allowed_mime_types=excluded.allowed_mime_types;
+drop policy if exists "MintOS public token image uploads" on storage.objects;
 create policy "Public read token images" on storage.objects for select to anon, authenticated using (bucket_id='token-images');
 create policy "Public upload token images" on storage.objects for insert to anon, authenticated with check (bucket_id='token-images');
