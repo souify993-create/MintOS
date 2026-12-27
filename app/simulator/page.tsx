@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand-logo";
 import { formatEther, parseEther } from "viem";
 import {
   createInitialCurveState,
@@ -130,7 +131,7 @@ export default function SimulatorPage() {
   return (
     <main className="sim-shell">
       <header className="sim-topbar">
-        <Link href="/" className="sim-brand"><span className="sim-brand-mark">M</span> MintOS <span>ECONOMICS LAB</span></Link>
+        <div className="sim-brand"><BrandLogo/><span>ECONOMICS LAB</span></div>
         <Link href="/" className="sim-back">← Back to marketplace</Link>
       </header>
 
