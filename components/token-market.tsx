@@ -39,7 +39,7 @@ function eth(value?: string | number | null, native = "ETH") {
   return Number.isFinite(amount) ? amount.toLocaleString(undefined, { maximumFractionDigits: 5 }) + " " + native : "—";
 }
 
-export function TokenMarket({ chainKey = "base" }: { chainKey?: "base" | "solana" }) {
+export function TokenMarket({ chainKey = "base", searchTerm = "", onSearchTermChange }: { chainKey?: "base" | "solana"; searchTerm?: string; onSearchTermChange: (value: string) => void }) {
   const supabase = useMemo(() => createSupabaseBrowserClient(), []);
   const [tokens, setTokens] = useState<TokenListing[]>([]);
   const [loading, setLoading] = useState(Boolean(supabase));
@@ -47,7 +47,7 @@ export function TokenMarket({ chainKey = "base" }: { chainKey?: "base" | "solana
   const [hasMore, setHasMore] = useState(false);
   const [offset, setOffset] = useState(0);
   const [error, setError] = useState<string | null>(null);
-  const [search, setSearch] = useState("");
+  const search = searchTerm;
 
   useEffect(() => {
     if (!supabase) return;
@@ -101,7 +101,7 @@ export function TokenMarket({ chainKey = "base" }: { chainKey?: "base" | "solana
   }, [supabase, search, offset, chainKey]);
 
   const changeSearch = (value: string) => {
-    setSearch(value);
+    onSearchTermChange(value);
     setOffset(0);
     setTokens([]);
     setError(null);
