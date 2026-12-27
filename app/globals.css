@@ -616,3 +616,25 @@ body{background:radial-gradient(ellipse at 50% -20%,#554a3e 0,#3b3631 45%,#332f2
   .mintos-wallet-networks button{padding:8px;font-size:9px}
   .mintos-reference .wallet-menu{right:0;width:min(255px,calc(100vw - 26px))}
 }
+
+
+/* Solana mainnet cost and transaction warning */
+.mintos-create-form .solana-mainnet-notice{
+  display:grid;
+  gap:6px;
+  margin:12px 0 14px;
+  padding:12px 13px;
+  border:1px solid rgba(212,162,76,.42);
+  border-left:3px solid #d4a24c;
+  border-radius:6px;
+  background:#40372c;
+}
+.mintos-create-form .solana-mainnet-notice strong{
+  color:#f2d49a;
+  font-size:10px;
+}
+.mintos-create-form .solana-mainnet-notice span{
+  color:#d8cbb8;
+  font-size:9px;
+  line-height:1.7;
+}
